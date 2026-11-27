@@ -1,8 +1,8 @@
 export class AocMap {
   private data: string[][];
 
-  constructor(data: string) {
-    this.data = data.split('\n').map((l) => l.split(''));
+  constructor(data: string, splitColumnsBy = '') {
+    this.data = data.split('\n').map((l) => l.trim().split(splitColumnsBy).filter((v) => v !== ''));
   }
 
   get values(): string[][] {
