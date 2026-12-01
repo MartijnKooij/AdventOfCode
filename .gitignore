@@ -329,3 +329,6 @@ ASALocalRun/
 
 # MFractors (Xamarin productivity tool) working folder 
 .mfractor/
+
+# Puzzle text fetched by scripts/aoc.mjs, Advent of Code asks not to republish it
+puzzle.md

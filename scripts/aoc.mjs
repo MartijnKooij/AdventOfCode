@@ -1,0 +1,158 @@
+#!/usr/bin/env node
+import { spawnSync } from 'node:child_process';
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const userAgent = 'personal advent-of-code helper script (node fetch)';
+
+const usage = () => {
+  console.log(`Usage:
+  node scripts/aoc.mjs prepare <day> [year]   create src/dayXX, fetch input.txt and puzzle.md
+  node scripts/aoc.mjs puzzle <day> [year]    fetch puzzle.md again (part 2 shows after part 1 is solved)
+  node scripts/aoc.mjs run <day> [year]       build and run the day once (tests, and the real input when onlyTests is false)
+
+[year] defaults to the current year.`);
+  process.exit(1);
+};
+
+const [command, dayArg, yearArg] = process.argv.slice(2);
+const day = Number(dayArg);
+const year = yearArg ? Number(yearArg) : new Date().getFullYear();
+if (!command || !Number.isInteger(day) || day < 1 || day > 25) usage();
+
+const yearDir = path.join(repoRoot, String(year));
+const dayName = `day${String(day).padStart(2, '0')}`;
+const dayDir = path.join(yearDir, 'src', dayName);
+
+if (!fs.existsSync(yearDir)) {
+  console.error(`No folder for ${year}. Set up the year first, see CONTRIBUTING.md.`);
+  process.exit(1);
+}
+
+const readSessionKey = () => {
+  const envFile = path.join(yearDir, '.env');
+  const match = fs.existsSync(envFile) && fs.readFileSync(envFile, 'utf8').match(/^AOC_SESSION_KEY=(.+)$/m);
+  if (!match) {
+    console.error(`No AOC_SESSION_KEY in ${year}/.env`);
+    process.exit(1);
+  }
+  return match[1].trim();
+};
+
+const fetchText = async (url) => {
+  const res = await fetch(url, {
+    headers: { cookie: `session=${readSessionKey()}`, 'User-Agent': userAgent },
+  });
+  if (res.status === 404) throw new Error(`${url} is not available yet (404)`);
+  if (res.status === 400 || res.status === 500) throw new Error(`${url} refused the session key (${res.status}), renew AOC_SESSION_KEY in ${year}/.env`);
+  if (!res.ok) throw new Error(`${url} answered ${res.status}`);
+  return res.text();
+};
+
+const decodeEntities = (text) =>
+  text
+    .replace(/&lt;/g, '<')
+    .replace(/&gt;/g, '>')
+    .replace(/&quot;/g, '"')
+    .replace(/&#39;/g, "'")
+    .replace(/&amp;/g, '&');
+
+const htmlToMarkdown = (html) => {
+  const blocks = [];
+  const withPlaceholders = html.replace(/<pre><code>([\s\S]*?)<\/code><\/pre>/g, (_, code) => {
+    blocks.push('```\n' + decodeEntities(code.replace(/<[^>]+>/g, '')).replace(/\n$/, '') + '\n```');
+    return `\n@@BLOCK${blocks.length - 1}@@\n`;
+  });
+
+  const markdown = decodeEntities(
+    withPlaceholders
+      .replace(/<h2[^>]*>([\s\S]*?)<\/h2>/g, '\n## $1\n\n')
+      .replace(/<a [^>]*href="([^"]*)"[^>]*>([\s\S]*?)<\/a>/g, '[$2]($1)')
+      .replace(/<\/?em[^>]*>/g, '**')
+      .replace(/<\/?code>/g, '`')
+      .replace(/<li>/g, '- ')
+      .replace(/<\/li>/g, '\n')
+      .replace(/<\/p>/g, '\n\n')
+      .replace(/<[^>]+>/g, ''),
+  );
+
+  return markdown
+    .replace(/@@BLOCK(\d+)@@/g, (_, i) => blocks[Number(i)])
+    .replace(/\n{3,}/g, '\n\n')
+    .trim();
+};
+
+const fetchPuzzle = async () => {
+  const html = await fetchText(`https://adventofcode.com/${year}/day/${day}`);
+  // AoC answers 200 with the logged-out page when the session cookie is expired.
+  if (!html.includes('<div class="user">')) {
+    throw new Error(`adventofcode.com did not accept the session key, renew AOC_SESSION_KEY in ${year}/.env`);
+  }
+  const parts = [...html.matchAll(/<article class="day-desc">([\s\S]*?)<\/article>/g)].map((m) => htmlToMarkdown(m[1]));
+  const answers = [...html.matchAll(/<p>Your puzzle answer was <code>([^<]*)<\/code>/g)].map((m) => m[1]);
+
+  const sections = parts.map((part, i) => {
+    const answer = answers[i] ? `\n\n> Solved. The accepted answer for part ${i + 1} is \`${decodeEntities(answers[i])}\`.` : '';
+    return part + answer;
+  });
+
+  const status = parts.length === 1 ? 'Only part 1 is visible. Part 2 shows after part 1 is solved.' : 'Both parts are visible.';
+  const content = `# Advent of Code ${year} day ${day}\n\n_${status}_\n\n${sections.join('\n\n')}\n`;
+  fs.writeFileSync(path.join(dayDir, 'puzzle.md'), content);
+  console.log(`Saved ${year}/src/${dayName}/puzzle.md (${parts.length} part${parts.length === 1 ? '' : 's'}, ${answers.length} solved)`);
+};
+
+const fetchInput = async () => {
+  const inputPath = path.join(dayDir, 'input.txt');
+  if (fs.existsSync(inputPath) && fs.statSync(inputPath).size > 0) {
+    console.log(`${year}/src/${dayName}/input.txt is already there`);
+    return;
+  }
+  const body = await fetchText(`https://adventofcode.com/${year}/day/${day}/input`);
+  fs.writeFileSync(inputPath, body.replace(/\n$/, ''));
+  console.log(`Saved ${year}/src/${dayName}/input.txt`);
+};
+
+const createDayFromTemplate = () => {
+  if (fs.existsSync(dayDir)) {
+    console.log(`${year}/src/${dayName} is already there`);
+    return;
+  }
+  fs.cpSync(path.join(yearDir, 'src', 'template'), dayDir, { recursive: true });
+  fs.writeFileSync(path.join(dayDir, 'input.txt'), '');
+  fs.writeFileSync(
+    path.join(dayDir, 'README.md'),
+    `# 🎄 Advent of Code ${year} - day ${day} 🎄\n\n## Info\n\nTask description: [link](https://adventofcode.com/${year}/day/${day})\n\n## Notes\n\n...`,
+  );
+  console.log(`Created ${year}/src/${dayName} from the template`);
+};
+
+const run = () => {
+  const build = spawnSync(
+    'npx',
+    ['esbuild', `src/${dayName}/index.ts`, '--format=esm', `--outdir=dist/${dayName}`, '--platform=node', '--target=node16', '--sourcemap', '--log-level=warning'],
+    { cwd: yearDir, stdio: 'inherit' },
+  );
+  if (build.status !== 0) process.exit(build.status ?? 1);
+  const result = spawnSync('yarn', ['node', `dist/${dayName}/index.js`], { cwd: yearDir, stdio: 'inherit' });
+  process.exit(result.status ?? 1);
+};
+
+try {
+  if (command === 'prepare') {
+    createDayFromTemplate();
+    await fetchInput();
+    await fetchPuzzle();
+  } else if (command === 'puzzle') {
+    await fetchPuzzle();
+  } else if (command === 'run') {
+    run();
+  } else {
+    usage();
+  }
+} catch (error) {
+  console.error(error.message);
+  process.exit(1);
+}

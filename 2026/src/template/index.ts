@@ -19,7 +19,7 @@ run({
     tests: [
       {
         input: ``,
-        expected: '',
+        expected: 0,
       },
     ],
     solution: part1,
