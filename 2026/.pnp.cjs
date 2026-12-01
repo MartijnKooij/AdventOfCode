@@ -31,7 +31,8 @@ const RAW_RUNTIME_STATE =
           ["@types/node", "npm:16.18.126"],\
           ["aoc2026", "workspace:."],\
           ["aocrunner", "npm:1.10.0"],\
-          ["prettier", "npm:2.8.8"]\
+          ["prettier", "npm:2.8.8"],\
+          ["typescript", "patch:typescript@npm%3A6.0.3#optional!builtin<compat/typescript>::version=6.0.3&hash=5786d5"]\
         ],\
         "linkType": "SOFT"\
       }]\
@@ -158,7 +159,8 @@ const RAW_RUNTIME_STATE =
           ["@types/node", "npm:16.18.126"],\
           ["aoc2026", "workspace:."],\
           ["aocrunner", "npm:1.10.0"],\
-          ["prettier", "npm:2.8.8"]\
+          ["prettier", "npm:2.8.8"],\
+          ["typescript", "patch:typescript@npm%3A6.0.3#optional!builtin<compat/typescript>::version=6.0.3&hash=5786d5"]\
         ],\
         "linkType": "SOFT"\
       }]\
@@ -1423,6 +1425,13 @@ const RAW_RUNTIME_STATE =
         "packageLocation": "../../../../.yarn/berry/cache/typescript-patch-32ada147aa-10c0.zip/node_modules/typescript/",\
         "packageDependencies": [\
           ["typescript", "patch:typescript@npm%3A4.9.5#optional!builtin<compat/typescript>::version=4.9.5&hash=289587"]\
+        ],\
+        "linkType": "HARD"\
+      }],\
+      ["patch:typescript@npm%3A6.0.3#optional!builtin<compat/typescript>::version=6.0.3&hash=5786d5", {\
+        "packageLocation": "../../../../.yarn/berry/cache/typescript-patch-bfb0cdd3b9-10c0.zip/node_modules/typescript/",\
+        "packageDependencies": [\
+          ["typescript", "patch:typescript@npm%3A6.0.3#optional!builtin<compat/typescript>::version=6.0.3&hash=5786d5"]\
         ],\
         "linkType": "HARD"\
       }]\

@@ -4,7 +4,7 @@
   "description": "Advent of Code 2026 - solutions",
   "type": "module",
   "scripts": {
-    "start": "aocrunner day",
+    "start": "NODE_OPTIONS=\"$NODE_OPTIONS --no-deprecation\" aocrunner day",
     "build": "aocrunner build",
     "format": "prettier -w src",
     "update:readme": "aocrunner update:readme"
@@ -17,7 +17,8 @@
   "devDependencies": {
     "@types/node": "^16.11.6",
     "aocrunner": "^1.10.0",
-    "prettier": "^2.8.0"
+    "prettier": "^2.8.0",
+    "typescript": "^6"
   },
   "engines": {
     "node": ">=16.13.0"

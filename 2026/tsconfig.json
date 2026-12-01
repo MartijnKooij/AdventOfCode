@@ -4,11 +4,12 @@
     "module": "es2020",
     "removeComments": true,
     "declaration": true,
+    "rootDir": "./src",
     "outDir": "./dist",
     "preserveConstEnums": true,
     "strict": true,
     "allowSyntheticDefaultImports": true,
-    "moduleResolution": "node",
+    "moduleResolution": "bundler",
     "forceConsistentCasingInFileNames": true,
     "importHelpers": true
   },
