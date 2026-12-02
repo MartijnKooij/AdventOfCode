@@ -69,9 +69,12 @@ test for the suspect case, then go back to step 3.
 ## Explanation format
 
 Martijn wants to learn from each puzzle. Write it ELI5: plain words, short sentences, and every
-technical term gets a one-line meaning the first time. Short enough to read in full (120 to 250
+technical term gets a one-line meaning the first time. Short enough to read in full (150 to 300
 words), concrete enough to teach the trick.
 
+- **The story**: 2 to 4 sentences that retell the puzzle story in your own words: where we are,
+  who needs help, what goes wrong, and the question they ask. The README is committed, so retell
+  and keep quotes from `puzzle.md` out.
 - **The puzzle in one line**: what we compute.
 - **The idea**: the insight that makes it work, with the name of the technique (for example
   "interval merging: sort the ranges, then glue each one to the previous one when they overlap").
@@ -79,4 +82,4 @@ words), concrete enough to teach the trick.
 - **Walk through the example**: run the idea on the small example with the real numbers.
 - **The trap** (when there is one): the brute force that is too slow, the off-by-one, the overflow.
 
-For part 2, start with what changed from part 1 and why the part 1 approach did or did not survive.
+For part 2, the story tells only the twist the Elves add. Then start with what changed from part 1 and why the part 1 approach did or did not survive.
