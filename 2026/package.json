@@ -6,6 +6,7 @@
   "scripts": {
     "start": "NODE_OPTIONS=\"$NODE_OPTIONS --no-deprecation\" aocrunner day",
     "build": "aocrunner build",
+    "typecheck": "tsc --noEmit",
     "format": "prettier -w src",
     "update:readme": "aocrunner update:readme"
   },

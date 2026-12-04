@@ -1,0 +1,14 @@
+{
+  "nodeCount": 68,
+  "edgeCount": 97,
+  "languages": [
+    "typescript"
+  ],
+  "totalCount": 68,
+  "readyCount": 0,
+  "staleCount": 0,
+  "dirty": false,
+  "syncing": false,
+  "syncedAt": "2026-12-04T08:07:28.820Z",
+  "lastFile": "SKILL.md"
+}

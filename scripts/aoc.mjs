@@ -11,9 +11,11 @@ const usage = () => {
   console.log(`Usage:
   node scripts/aoc.mjs prepare <day> [year]   create src/dayXX, fetch input.txt and puzzle.md
   node scripts/aoc.mjs puzzle <day> [year]    fetch puzzle.md again (part 2 shows after part 1 is solved)
-  node scripts/aoc.mjs run <day> [year]       build and run the day once (tests, and the real input when onlyTests is false)
+  node scripts/aoc.mjs run <day> [year]       type-check the year (when package.json has a typecheck script), build and
+                                              run the day once (tests, and the real input when onlyTests is false), then
+                                              print the stored result, solved and attempts of both parts
 
-[year] defaults to the current year.`);
+[year] defaults to the current year. The script works from any folder.`);
   process.exit(1);
 };
 
@@ -129,7 +131,26 @@ const createDayFromTemplate = () => {
   console.log(`Created ${year}/src/${dayName} from the template`);
 };
 
+const typecheck = () => {
+  const packageJson = JSON.parse(fs.readFileSync(path.join(yearDir, 'package.json'), 'utf8'));
+  if (!packageJson.scripts?.typecheck) return;
+  const check = spawnSync('yarn', ['typecheck'], { cwd: yearDir, stdio: 'inherit' });
+  if (check.status !== 0) {
+    console.error(`Type check failed for ${year}, fix the errors above first`);
+    process.exit(check.status ?? 1);
+  }
+};
+
+const printStoredResults = () => {
+  const stored = JSON.parse(fs.readFileSync(path.join(yearDir, '.aocrunner.json'), 'utf8')).days[day - 1];
+  for (const part of ['part1', 'part2']) {
+    const { solved, result, attempts } = stored[part];
+    console.log(`Stored ${part}: result ${result}, solved ${solved}, attempts ${JSON.stringify(attempts)}`);
+  }
+};
+
 const run = () => {
+  typecheck();
   const build = spawnSync(
     'npx',
     ['esbuild', `src/${dayName}/index.ts`, '--format=esm', `--outdir=dist/${dayName}`, '--platform=node', '--target=node16', '--sourcemap', '--log-level=warning'],
@@ -137,6 +158,7 @@ const run = () => {
   );
   if (build.status !== 0) process.exit(build.status ?? 1);
   const result = spawnSync('yarn', ['node', `dist/${dayName}/index.js`], { cwd: yearDir, stdio: 'inherit' });
+  printStoredResults();
   process.exit(result.status ?? 1);
 };
 

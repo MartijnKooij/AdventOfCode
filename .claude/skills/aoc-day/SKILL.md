@@ -12,8 +12,8 @@ solves one part. The pass ends at the hand-over: Martijn sends the answer.
 
 ## 1. Find where we are
 
-Run `node scripts/aoc.mjs prepare <day> [year]`. Then read `<year>/src/dayXX/puzzle.md`,
-`<year>/src/dayXX/index.ts` and the day's entry in `<year>/.aocrunner.json`.
+Run `node scripts/aoc.mjs prepare <day> [year]`. Its last line shows how many parts are solved.
+Then read `<year>/src/dayXX/puzzle.md` and `<year>/src/dayXX/index.ts`.
 
 - Part 1 not solved: work on part 1.
 - Part 1 solved and `puzzle.md` shows one part: run `node scripts/aoc.mjs puzzle <day> [year]`,
@@ -27,22 +27,32 @@ Done when you can say which part you work on, and the full puzzle text for that 
 Copy every example from `puzzle.md` that has a known answer into the `tests` of the part, with
 `expected` as a number (or a bigint). Set `onlyTests: true`. Run `node scripts/aoc.mjs run <day> [year]`.
 
-Done when each example is in the file and the run shows the new tests as failed, not as an error.
+Done when each example is in the file and the run shows each new test **red**: failed, not an
+error. A small part is no exception: see red before you write the solution.
 
 ## 3. Solve the examples
 
 Write `parseInput` and the part. Pick the simplest approach that fits the size of the real input
 (look at `input.txt`: line count, number sizes). Run after each change.
 
-Done when every test of the part passes and part 1 still passes.
+From about day 6 on, part 2 often keeps the rules of part 1 and turns one number up by a huge
+factor: more steps or rounds, a bigger grid, a longer string, more items. That number is the
+**scale knob**.
+
+- Part 1: simple and brute force are fine. Find the scale knob, and make it a parameter when that
+  costs nothing.
+- Part 2: before you reuse part 1, estimate the work: the new knob value times the cost of one step.
+  Above about 10^8 simple steps, find the better idea first (the list in step 4).
+
+Done when every test of the part is **green** and part 1 stays green.
 
 ## 4. Solve the real input
 
 Set `onlyTests: false` and run. A run longer than about 10 seconds means the approach does not
-scale: stop it, find the better idea (memoization, math, interval logic, a better search), and go
+scale: stop it, find the better idea (memoization, cycle detection, math, interval logic, a better search), and go
 back to step 3.
 
-Done when the result is plausible: a whole number, not `undefined` or `NaN`, not in `attempts`,
+Done when the result is plausible: a whole number, not `undefined` or `NaN`, not in the `attempts` the run prints,
 and in line with any hint in `puzzle.md` or from the user ("too high").
 
 ## 5. Explain
@@ -55,8 +65,9 @@ Write the explanation (format below) under `## Notes` in `<year>/src/dayXX/READM
 Show Martijn, in this order:
 
 1. The answer.
-2. The explanation from step 5.
-3. The send instruction: "Type `s` in `yarn start <day>` (start it in `<year>/` if it is not open)."
+2. The test record: the new tests went red, then green.
+3. The explanation from step 5.
+4. The send instruction: "Type `s` in `yarn start <day>` (start it in `<year>/` if it is not open)."
 
 Then stop. Part 2 starts when Martijn says part 1 is accepted.
 
@@ -81,5 +92,6 @@ words), concrete enough to teach the trick.
 - **How the code does it**: 3 to 6 numbered steps that name the functions and data structures.
 - **Walk through the example**: run the idea on the small example with the real numbers.
 - **The trap** (when there is one): the brute force that is too slow, the off-by-one, the overflow.
+  In part 1, also name the scale knob and how the work grows when part 2 turns it up.
 
 For part 2, the story tells only the twist the Elves add. Then start with what changed from part 1 and why the part 1 approach did or did not survive.

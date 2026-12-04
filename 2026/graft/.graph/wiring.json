@@ -1,0 +1,1597 @@
+{
+  "meta": {
+    "version": 1,
+    "nodeCount": 68,
+    "edgeCount": 97,
+    "languages": [
+      "typescript"
+    ],
+    "scopes": [
+      {
+        "prefix": "",
+        "label": "",
+        "markers": [
+          "package.json"
+        ]
+      }
+    ]
+  },
+  "nodes": [
+    {
+      "id": "src/day01/index.ts",
+      "name": "index.ts",
+      "kind": "file",
+      "path": "src/day01/index.ts",
+      "span": "L1-L108",
+      "signature": null,
+      "exported": true,
+      "origin": "ast",
+      "body_hash": "eb68682b153eec58bb1665723fda50162ea2cb1fc9216041b647d9970e1817c4",
+      "chars": 1285,
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "src/day01/index.ts#countIds",
+      "name": "countIds",
+      "kind": "function",
+      "path": "src/day01/index.ts",
+      "span": "L6-L12",
+      "signature": "countIds = (ids: number[])",
+      "exported": false,
+      "origin": "ast",
+      "body_hash": "72f437512e37e218febd9206fd5f4fcf47064c752a4e5afc85d6f50aa19e4aa1",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "src/day01/index.ts#multiplyIds",
+      "name": "multiplyIds",
+      "kind": "function",
+      "path": "src/day01/index.ts",
+      "span": "L14-L20",
+      "signature": "multiplyIds = (pairs: [number, number][])",
+      "exported": false,
+      "origin": "ast",
+      "body_hash": "810180b9477ccb906a3b14a7725225c6b4836b52b7a61943e68c518648db9fab",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "src/day01/index.ts#parseInput",
+      "name": "parseInput",
+      "kind": "function",
+      "path": "src/day01/index.ts",
+      "span": "L3-L4",
+      "signature": "parseInput = (rawInput: string)",
+      "exported": false,
+      "origin": "ast",
+      "body_hash": "8eb47388983e4c533a9006273aa448441765ded911a9c66049fb1957bf5a33c1",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "src/day01/index.ts#part1",
+      "name": "part1",
+      "kind": "function",
+      "path": "src/day01/index.ts",
+      "span": "L22-L30",
+      "signature": "part1 = (rawInput: string)",
+      "exported": false,
+      "origin": "ast",
+      "body_hash": "d90f19918c7dd1721d52c9ce5c5852e284ab52da41494acbab59ad0e5a15d0fd",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "src/day01/index.ts#part2",
+      "name": "part2",
+      "kind": "function",
+      "path": "src/day01/index.ts",
+      "span": "L32-L40",
+      "signature": "part2 = (rawInput: string)",
+      "exported": false,
+      "origin": "ast",
+      "body_hash": "0ac488f6275004c425865117882487241d5156922a0cc1a29e5febb05322edc9",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "src/day02/index.ts",
+      "name": "index.ts",
+      "kind": "file",
+      "path": "src/day02/index.ts",
+      "span": "L1-L72",
+      "signature": null,
+      "exported": true,
+      "origin": "ast",
+      "body_hash": "ce56e985a24a4b1e8bed82a79c39c005b182cecea9e7342528d0fe45a94ee165",
+      "chars": 1486,
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "src/day02/index.ts#parseInput",
+      "name": "parseInput",
+      "kind": "function",
+      "path": "src/day02/index.ts",
+      "span": "L5-L9",
+      "signature": "parseInput = (rawInput: string)",
+      "exported": false,
+      "origin": "ast",
+      "body_hash": "dc5f7840885d5dda2461366270c1b4539a4d564c70af789231f656aeedc52eca",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "src/day02/index.ts#part1",
+      "name": "part1",
+      "kind": "function",
+      "path": "src/day02/index.ts",
+      "span": "L11-L23",
+      "signature": "part1 = (rawInput: string)",
+      "exported": false,
+      "origin": "ast",
+      "body_hash": "874b7c15da4d04c4938480f435cece91dcbcdbc91823a7808f8239250ae1aa86",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "src/day02/index.ts#part2",
+      "name": "part2",
+      "kind": "function",
+      "path": "src/day02/index.ts",
+      "span": "L25-L48",
+      "signature": "part2 = (rawInput: string)",
+      "exported": false,
+      "origin": "ast",
+      "body_hash": "5a1cadd29a8da039c392f2150a812ac31cff3d70afc23acc7e27e2fc4bb4337e",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "src/day03/index.ts",
+      "name": "index.ts",
+      "kind": "file",
+      "path": "src/day03/index.ts",
+      "span": "L1-L225",
+      "signature": null,
+      "exported": true,
+      "origin": "ast",
+      "body_hash": "cbdd3b061091883421709c65aeb6688c50df25034ac45914595dcb62139379f9",
+      "chars": 3171,
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "src/day03/index.ts#parseInput",
+      "name": "parseInput",
+      "kind": "function",
+      "path": "src/day03/index.ts",
+      "span": "L4-L4",
+      "signature": "parseInput = (rawInput: string)",
+      "exported": false,
+      "origin": "ast",
+      "body_hash": "2b52da9aa0f4c102737f057e330d67d8b000f12cd421c29abe8dd7488da2038c",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "src/day03/index.ts#part1",
+      "name": "part1",
+      "kind": "function",
+      "path": "src/day03/index.ts",
+      "span": "L6-L29",
+      "signature": "part1 = (rawInput: string)",
+      "exported": false,
+      "origin": "ast",
+      "body_hash": "9a7ce4d60ec757c1be9d31203d84edbc499ff7b44e0a82453b42dfb9a2e5375f",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "src/day03/index.ts#part2",
+      "name": "part2",
+      "kind": "function",
+      "path": "src/day03/index.ts",
+      "span": "L31-L56",
+      "signature": "part2 = (rawInput: string)",
+      "exported": false,
+      "origin": "ast",
+      "body_hash": "61f0ead16513500682cb0b28fa2a4c236be3e0d8d4f0eb5e800676bdeed86c3a",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "src/day04/index.ts",
+      "name": "index.ts",
+      "kind": "file",
+      "path": "src/day04/index.ts",
+      "span": "L1-L112",
+      "signature": null,
+      "exported": true,
+      "origin": "ast",
+      "body_hash": "1a8ffd6a01af4649436fc42d53178a4db8aa25faeec8f184087a85d3cae425c5",
+      "chars": 2077,
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "src/day04/index.ts#fitsPeriod",
+      "name": "fitsPeriod",
+      "kind": "function",
+      "path": "src/day04/index.ts",
+      "span": "L9-L19",
+      "signature": "fitsPeriod = (barcode: string, period: number)",
+      "exported": false,
+      "origin": "ast",
+      "body_hash": "b2c21442f31a4401651e05294edad8ded51d39314a1d8bb4b89d170442cca9a8",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "src/day04/index.ts#parseInput",
+      "name": "parseInput",
+      "kind": "function",
+      "path": "src/day04/index.ts",
+      "span": "L3-L7",
+      "signature": "parseInput = (rawInput: string)",
+      "exported": false,
+      "origin": "ast",
+      "body_hash": "ff37066544aa0d2bc42cd061681feccc926d806dba26390bb20f45c6c834be71",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "src/day04/index.ts#part1",
+      "name": "part1",
+      "kind": "function",
+      "path": "src/day04/index.ts",
+      "span": "L28-L36",
+      "signature": "part1 = (rawInput: string)",
+      "exported": false,
+      "origin": "ast",
+      "body_hash": "90ca94dd22aa48cf967cba142b4d0a0428ab11d0a1979923d53dbce947af0a15",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "src/day04/index.ts#part2",
+      "name": "part2",
+      "kind": "function",
+      "path": "src/day04/index.ts",
+      "span": "L38-L42",
+      "signature": "part2 = (rawInput: string)",
+      "exported": false,
+      "origin": "ast",
+      "body_hash": "fa52c84e2a718d1a1375649377e98dfbf50e6ffb228cccf54119ba609553d41a",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "src/day04/index.ts#shortestInstructions",
+      "name": "shortestInstructions",
+      "kind": "function",
+      "path": "src/day04/index.ts",
+      "span": "L21-L26",
+      "signature": "shortestInstructions = (barcode: string)",
+      "exported": false,
+      "origin": "ast",
+      "body_hash": "e6b644ae1c7b457c5fc4afe0f5b9a816c43431cf8d0fe7e308e35db81e4f8680",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "src/template/index.ts",
+      "name": "index.ts",
+      "kind": "file",
+      "path": "src/template/index.ts",
+      "span": "L1-L39",
+      "signature": null,
+      "exported": true,
+      "origin": "ast",
+      "body_hash": "28b4130478f75506395d5fe65a571313b0f60c2b0bbbf4a0958fb3458f12bf78",
+      "chars": 558,
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "src/template/index.ts#parseInput",
+      "name": "parseInput",
+      "kind": "function",
+      "path": "src/template/index.ts",
+      "span": "L3-L3",
+      "signature": "parseInput = (rawInput: string)",
+      "exported": false,
+      "origin": "ast",
+      "body_hash": "05d8c85e111ff0f27cff9fc5dc9cc9bed345fcf55d61d887de30500344436145",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "src/template/index.ts#part1",
+      "name": "part1",
+      "kind": "function",
+      "path": "src/template/index.ts",
+      "span": "L5-L9",
+      "signature": "part1 = (rawInput: string)",
+      "exported": false,
+      "origin": "ast",
+      "body_hash": "494da3c6ffc8a492ff867cb31a0ad6b2589539ac184c205506afd4f7d4b0b759",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "src/template/index.ts#part2",
+      "name": "part2",
+      "kind": "function",
+      "path": "src/template/index.ts",
+      "span": "L11-L15",
+      "signature": "part2 = (rawInput: string)",
+      "exported": false,
+      "origin": "ast",
+      "body_hash": "29b0282c3bb71481afca12a4bd8b5176e99a5913f831c26a1ad3adb5ba7050de",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "src/utils/functions.ts",
+      "name": "functions.ts",
+      "kind": "file",
+      "path": "src/utils/functions.ts",
+      "span": "L1-L7",
+      "signature": null,
+      "exported": true,
+      "origin": "ast",
+      "body_hash": "4edeeca37f684eb39b2683dc36872271743e923e31b81604f49ed3765bd95484",
+      "chars": 143,
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "src/utils/functions.ts#manhattanDistance",
+      "name": "manhattanDistance",
+      "kind": "function",
+      "path": "src/utils/functions.ts",
+      "span": "L1-L6",
+      "signature": "manhattanDistance = ( x1: number, x2: number, y1: number, y2: number, ): number",
+      "exported": true,
+      "origin": "ast",
+      "body_hash": "da84bd7ffd3016267f527aa765afcaa077fd33433cfff1b546afd3c1fe1f4c8d",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "src/utils/index.ts",
+      "name": "index.ts",
+      "kind": "file",
+      "path": "src/utils/index.ts",
+      "span": "L1-L32",
+      "signature": null,
+      "exported": true,
+      "origin": "ast",
+      "body_hash": "3caa99e94874f8a559474a686fdf1ce97fffd56df8480bb97f75e5215831dd7f",
+      "chars": 776,
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "src/utils/map.ts",
+      "name": "map.ts",
+      "kind": "file",
+      "path": "src/utils/map.ts",
+      "span": "L1-L100",
+      "signature": null,
+      "exported": true,
+      "origin": "ast",
+      "body_hash": "01254ddb3504e5c2d26abe2b867baa8594588f133a23d02ea341baaef0f871e0",
+      "chars": 2171,
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "src/utils/map.ts#AocMap",
+      "name": "AocMap",
+      "kind": "class",
+      "path": "src/utils/map.ts",
+      "span": "L1-L99",
+      "signature": "class AocMap",
+      "exported": true,
+      "origin": "ast",
+      "body_hash": "b8d1b8e0af496673972016ab5251822c5495b2705d899bc332aef51bba0e1d7e",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "src/utils/map.ts#AocMap.columns",
+      "name": "columns",
+      "kind": "method",
+      "path": "src/utils/map.ts",
+      "span": "L16-L18",
+      "signature": "get columns()",
+      "exported": true,
+      "origin": "ast",
+      "body_hash": "536f69a7eb75b5656a30e1724d2514bbc86661b476dba7bec1da0af295a254fe",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null,
+      "owner": "AocMap"
+    },
+    {
+      "id": "src/utils/map.ts#AocMap.constructor",
+      "name": "constructor",
+      "kind": "method",
+      "path": "src/utils/map.ts",
+      "span": "L4-L6",
+      "signature": "constructor(data: string, splitColumnsBy = '')",
+      "exported": true,
+      "origin": "ast",
+      "body_hash": "3a830bbe23fd00d3d92c7f06b65fed87c0d6502b0635844463862394ff83fd58",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null,
+      "owner": "AocMap"
+    },
+    {
+      "id": "src/utils/map.ts#AocMap.find",
+      "name": "find",
+      "kind": "method",
+      "path": "src/utils/map.ts",
+      "span": "L58-L68",
+      "signature": "find(value: string)",
+      "exported": true,
+      "origin": "ast",
+      "body_hash": "865dca92bfa2008fd144f3cc5577db3db3271a44920997ab316ccd10ca4c3add",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null,
+      "owner": "AocMap"
+    },
+    {
+      "id": "src/utils/map.ts#AocMap.get",
+      "name": "get",
+      "kind": "method",
+      "path": "src/utils/map.ts",
+      "span": "L20-L22",
+      "signature": "get(x: number, y: number)",
+      "exported": true,
+      "origin": "ast",
+      "body_hash": "e90e13bac0ae23a9decd13ca7b0b26ab263e25835e3636bfe91bceef31bb5b30",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null,
+      "owner": "AocMap"
+    },
+    {
+      "id": "src/utils/map.ts#AocMap.getSurrounding",
+      "name": "getSurrounding",
+      "kind": "method",
+      "path": "src/utils/map.ts",
+      "span": "L32-L45",
+      "signature": "getSurrounding(x: number, y: number)",
+      "exported": true,
+      "origin": "ast",
+      "body_hash": "7926a4baf95d772b7cf877c5b031d843b997ee08c79883068c5d13dbe21f849a",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null,
+      "owner": "AocMap"
+    },
+    {
+      "id": "src/utils/map.ts#AocMap.insertColumn",
+      "name": "insertColumn",
+      "kind": "method",
+      "path": "src/utils/map.ts",
+      "span": "L84-L88",
+      "signature": "insertColumn(columnIndex: number, value: string)",
+      "exported": true,
+      "origin": "ast",
+      "body_hash": "b81e498c693a6d8bc9d0136bf736b455c48bac8680b0ea071da364fc44735de6",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null,
+      "owner": "AocMap"
+    },
+    {
+      "id": "src/utils/map.ts#AocMap.insertColumns",
+      "name": "insertColumns",
+      "kind": "method",
+      "path": "src/utils/map.ts",
+      "span": "L94-L98",
+      "signature": "insertColumns(columnIndex: number, value: string, columns: number)",
+      "exported": true,
+      "origin": "ast",
+      "body_hash": "57416538e1ad3d04b75ce418876d23f3c3cf9d8d6f999f5d9b4c9e0e9562ff31",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null,
+      "owner": "AocMap"
+    },
+    {
+      "id": "src/utils/map.ts#AocMap.insertRow",
+      "name": "insertRow",
+      "kind": "method",
+      "path": "src/utils/map.ts",
+      "span": "L74-L76",
+      "signature": "insertRow(rowIndex: number, value: string)",
+      "exported": true,
+      "origin": "ast",
+      "body_hash": "c630a7e294d5a27578df45740508fd60bdc93179aad8972d60cce497a79079df",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null,
+      "owner": "AocMap"
+    },
+    {
+      "id": "src/utils/map.ts#AocMap.insertRows",
+      "name": "insertRows",
+      "kind": "method",
+      "path": "src/utils/map.ts",
+      "span": "L78-L82",
+      "signature": "insertRows(rowIndex: number, value: string, rows: number)",
+      "exported": true,
+      "origin": "ast",
+      "body_hash": "6650d052f76e7c28278343dcd8483161572f99c6bda4b0f922a593ef08458c6f",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null,
+      "owner": "AocMap"
+    },
+    {
+      "id": "src/utils/map.ts#AocMap.replaceRow",
+      "name": "replaceRow",
+      "kind": "method",
+      "path": "src/utils/map.ts",
+      "span": "L90-L92",
+      "signature": "replaceRow(rowIndex: number, value: string[])",
+      "exported": true,
+      "origin": "ast",
+      "body_hash": "771b59011d32bb957bed109441f1221b3b2a6c021935303cad74ef7e3058a8ba",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null,
+      "owner": "AocMap"
+    },
+    {
+      "id": "src/utils/map.ts#AocMap.rows",
+      "name": "rows",
+      "kind": "method",
+      "path": "src/utils/map.ts",
+      "span": "L12-L14",
+      "signature": "get rows()",
+      "exported": true,
+      "origin": "ast",
+      "body_hash": "c64ab95dfe8962a05284629867fae7b8f76f16309d0b9b9cb2387aa3642785c1",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null,
+      "owner": "AocMap"
+    },
+    {
+      "id": "src/utils/map.ts#AocMap.set",
+      "name": "set",
+      "kind": "method",
+      "path": "src/utils/map.ts",
+      "span": "L47-L49",
+      "signature": "set(x: number, y: number, value: string)",
+      "exported": true,
+      "origin": "ast",
+      "body_hash": "73de2e702a9c4bcd1a0100f989793a6fc296eb8988edb7a94815d1fbdd9a69bc",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null,
+      "owner": "AocMap"
+    },
+    {
+      "id": "src/utils/map.ts#AocMap.toString",
+      "name": "toString",
+      "kind": "method",
+      "path": "src/utils/map.ts",
+      "span": "L70-L72",
+      "signature": "toString()",
+      "exported": true,
+      "origin": "ast",
+      "body_hash": "333ff1610284c7b2ecc119dda4d3821837cdd88c9699819d22fd568584ee4cef",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null,
+      "owner": "AocMap"
+    },
+    {
+      "id": "src/utils/map.ts#AocMap.tryGet",
+      "name": "tryGet",
+      "kind": "method",
+      "path": "src/utils/map.ts",
+      "span": "L24-L30",
+      "signature": "tryGet(x: number, y: number)",
+      "exported": true,
+      "origin": "ast",
+      "body_hash": "c18748f6b64cd5f3dd1617a02ad060e289f73be44e71fb9f1534af5741beb596",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null,
+      "owner": "AocMap"
+    },
+    {
+      "id": "src/utils/map.ts#AocMap.trySet",
+      "name": "trySet",
+      "kind": "method",
+      "path": "src/utils/map.ts",
+      "span": "L51-L56",
+      "signature": "trySet(x: number, y: number, value: string)",
+      "exported": true,
+      "origin": "ast",
+      "body_hash": "f368cc09d5e51e5026011be73798d381b1ea705b19f76f91ad1b4aea9a6aba42",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null,
+      "owner": "AocMap"
+    },
+    {
+      "id": "src/utils/map.ts#AocMap.values",
+      "name": "values",
+      "kind": "method",
+      "path": "src/utils/map.ts",
+      "span": "L8-L10",
+      "signature": "get values(): string[][]",
+      "exported": true,
+      "origin": "ast",
+      "body_hash": "39de78693d281a2288cc8488482a6d137f0fccc4bf968d1273c5072d93563c30",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null,
+      "owner": "AocMap"
+    },
+    {
+      "id": "src/utils/node-list.ts",
+      "name": "node-list.ts",
+      "kind": "file",
+      "path": "src/utils/node-list.ts",
+      "span": "L1-L80",
+      "signature": null,
+      "exported": true,
+      "origin": "ast",
+      "body_hash": "126620abef668b46a12b9d28776ee9617a718b6bc6089b498e1f43aa38c0f891",
+      "chars": 1833,
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "src/utils/node-list.ts#ILinkedList",
+      "name": "ILinkedList",
+      "kind": "interface",
+      "path": "src/utils/node-list.ts",
+      "span": "L3-L10",
+      "signature": "interface ILinkedList<T>",
+      "exported": true,
+      "origin": "ast",
+      "body_hash": "f6812229e608c19f8a4c232ec6077a50ba2da15fadcedcc604151b85a57ec856",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "src/utils/node-list.ts#ILinkedList.deleteNode",
+      "name": "deleteNode",
+      "kind": "method",
+      "path": "src/utils/node-list.ts",
+      "span": "L6-L6",
+      "signature": "deleteNode(node: Node<T>): void",
+      "exported": true,
+      "origin": "ast",
+      "body_hash": "d74231f37ac9c083786e033c20effe9b76578f75daa201311d77430c174d6e64",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null,
+      "owner": "ILinkedList"
+    },
+    {
+      "id": "src/utils/node-list.ts#ILinkedList.insertAtEnd",
+      "name": "insertAtEnd",
+      "kind": "method",
+      "path": "src/utils/node-list.ts",
+      "span": "L5-L5",
+      "signature": "insertAtEnd(data: T): Node<T>",
+      "exported": true,
+      "origin": "ast",
+      "body_hash": "5e9842d8b1b6a94cf0a9b8263b8a85dcaef5669ba5b30260e00f6c39448c473b",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null,
+      "owner": "ILinkedList"
+    },
+    {
+      "id": "src/utils/node-list.ts#ILinkedList.insertInBegin",
+      "name": "insertInBegin",
+      "kind": "method",
+      "path": "src/utils/node-list.ts",
+      "span": "L4-L4",
+      "signature": "insertInBegin(data: T): Node<T>",
+      "exported": true,
+      "origin": "ast",
+      "body_hash": "5d0334d01e38f750c35188bbde5a18ee2cc15b4a90979381fe83c8c96eac9975",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null,
+      "owner": "ILinkedList"
+    },
+    {
+      "id": "src/utils/node-list.ts#ILinkedList.search",
+      "name": "search",
+      "kind": "method",
+      "path": "src/utils/node-list.ts",
+      "span": "L9-L9",
+      "signature": "search(comparator: (data: T) => boolean): Node<T> | null",
+      "exported": true,
+      "origin": "ast",
+      "body_hash": "45f732e95fd8b7d20aacbaaf0632c6d8038f27f486d7dffedc9d60571ce5cc74",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null,
+      "owner": "ILinkedList"
+    },
+    {
+      "id": "src/utils/node-list.ts#ILinkedList.size",
+      "name": "size",
+      "kind": "method",
+      "path": "src/utils/node-list.ts",
+      "span": "L8-L8",
+      "signature": "size(): number",
+      "exported": true,
+      "origin": "ast",
+      "body_hash": "3aaadf8ca70d5b097a6e2a0c84455c6fb86e9cad3be296bbfe2ae5b37394389c",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null,
+      "owner": "ILinkedList"
+    },
+    {
+      "id": "src/utils/node-list.ts#ILinkedList.traverse",
+      "name": "traverse",
+      "kind": "method",
+      "path": "src/utils/node-list.ts",
+      "span": "L7-L7",
+      "signature": "traverse(): T[]",
+      "exported": true,
+      "origin": "ast",
+      "body_hash": "51314c77dc8c06725aff766660c7afa897746080a42928f0e018dad01c4575f5",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null,
+      "owner": "ILinkedList"
+    },
+    {
+      "id": "src/utils/node-list.ts#LinkedList",
+      "name": "LinkedList",
+      "kind": "class",
+      "path": "src/utils/node-list.ts",
+      "span": "L12-L79",
+      "signature": "class LinkedList<T> implements ILinkedList<T>",
+      "exported": true,
+      "origin": "ast",
+      "body_hash": "f64a364e8a6df057d3751262f073072c8b55785103921bbdcb3b5f685f6f25ad",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "src/utils/node-list.ts#LinkedList.deleteNode",
+      "name": "deleteNode",
+      "kind": "method",
+      "path": "src/utils/node-list.ts",
+      "span": "L43-L50",
+      "signature": "public deleteNode(node: Node<T>): void",
+      "exported": true,
+      "origin": "ast",
+      "body_hash": "e5bdaa1da2b7ed3899918ba047d34afdb19b06d460ba06567c140e86f24438a1",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null,
+      "owner": "LinkedList"
+    },
+    {
+      "id": "src/utils/node-list.ts#LinkedList.insertAtEnd",
+      "name": "insertAtEnd",
+      "kind": "method",
+      "path": "src/utils/node-list.ts",
+      "span": "L15-L29",
+      "signature": "public insertAtEnd(data: T): Node<T>",
+      "exported": true,
+      "origin": "ast",
+      "body_hash": "2c37176247184de8041def6489558ca012921b88cb32b13d7a86163e5a062d7a",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null,
+      "owner": "LinkedList"
+    },
+    {
+      "id": "src/utils/node-list.ts#LinkedList.insertAtEnd.getLast",
+      "name": "getLast",
+      "kind": "function",
+      "path": "src/utils/node-list.ts",
+      "span": "L20-L22",
+      "signature": "getLast = (node: Node<T>): Node<T>",
+      "exported": true,
+      "origin": "ast",
+      "body_hash": "8eef566f1d98a1e41f37b0bfa3cf69d2c220189bb45110ccb975b363537f0d75",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "src/utils/node-list.ts#LinkedList.insertInBegin",
+      "name": "insertInBegin",
+      "kind": "method",
+      "path": "src/utils/node-list.ts",
+      "span": "L31-L41",
+      "signature": "public insertInBegin(data: T): Node<T>",
+      "exported": true,
+      "origin": "ast",
+      "body_hash": "d05a47a69cdb2e3a5f8dff678528151e2899f359155a9c47984b03384716a723",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null,
+      "owner": "LinkedList"
+    },
+    {
+      "id": "src/utils/node-list.ts#LinkedList.search",
+      "name": "search",
+      "kind": "method",
+      "path": "src/utils/node-list.ts",
+      "span": "L52-L61",
+      "signature": "public search(comparator: (data: T) => boolean): Node<T> | null",
+      "exported": true,
+      "origin": "ast",
+      "body_hash": "cc2b9a02655c6493acd8c4d5748f13789ebce8a15f1a2542573d9e032e9f7507",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null,
+      "owner": "LinkedList"
+    },
+    {
+      "id": "src/utils/node-list.ts#LinkedList.search.checkNext",
+      "name": "checkNext",
+      "kind": "function",
+      "path": "src/utils/node-list.ts",
+      "span": "L53-L58",
+      "signature": "checkNext = (node: Node<T>): Node<T> | null",
+      "exported": true,
+      "origin": "ast",
+      "body_hash": "c7d4eb78ef708f1f3ee6728263f295988546a146dda5d782c36c8e47804145c6",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "src/utils/node-list.ts#LinkedList.size",
+      "name": "size",
+      "kind": "method",
+      "path": "src/utils/node-list.ts",
+      "span": "L76-L78",
+      "signature": "public size(): number",
+      "exported": true,
+      "origin": "ast",
+      "body_hash": "feab845e729d8a26accbaf465e16c9a13de56be46f66f7193c49d2a02e3e1fe3",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null,
+      "owner": "LinkedList"
+    },
+    {
+      "id": "src/utils/node-list.ts#LinkedList.traverse",
+      "name": "traverse",
+      "kind": "method",
+      "path": "src/utils/node-list.ts",
+      "span": "L63-L74",
+      "signature": "public traverse(): T[]",
+      "exported": true,
+      "origin": "ast",
+      "body_hash": "697513e302857fddcb4016667f2371995d90d9962494e5a3e3b9a9728ed64ad5",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null,
+      "owner": "LinkedList"
+    },
+    {
+      "id": "src/utils/node-list.ts#LinkedList.traverse.addToArray",
+      "name": "addToArray",
+      "kind": "function",
+      "path": "src/utils/node-list.ts",
+      "span": "L69-L72",
+      "signature": "addToArray = (node: Node<T>): T[]",
+      "exported": true,
+      "origin": "ast",
+      "body_hash": "d8c303b889cb1a67fa07780b93d3faa9d9566d2a4f7dc8ea00e601e4647f313a",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "src/utils/node.ts",
+      "name": "node.ts",
+      "kind": "file",
+      "path": "src/utils/node.ts",
+      "span": "L1-L6",
+      "signature": null,
+      "exported": true,
+      "origin": "ast",
+      "body_hash": "abedca906b8cbbf33793b9345b8c4bfafae39c2fa140bc4c12bb73a24cecb009",
+      "chars": 134,
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "src/utils/node.ts#Node",
+      "name": "Node",
+      "kind": "class",
+      "path": "src/utils/node.ts",
+      "span": "L1-L5",
+      "signature": "class Node<T>",
+      "exported": true,
+      "origin": "ast",
+      "body_hash": "d809ab52630678b29a86d5a1c3c09f3533682752337692bafb295e6d82f1733e",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "src/utils/node.ts#Node.constructor",
+      "name": "constructor",
+      "kind": "method",
+      "path": "src/utils/node.ts",
+      "span": "L4-L4",
+      "signature": "constructor(public data: T)",
+      "exported": true,
+      "origin": "ast",
+      "body_hash": "05b150523c20e1ee5168c13625447fcccebe904976850fc6dc420aec28db28e1",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null,
+      "owner": "Node"
+    },
+    {
+      "id": "src/utils/point.ts",
+      "name": "point.ts",
+      "kind": "file",
+      "path": "src/utils/point.ts",
+      "span": "L1-L2",
+      "signature": null,
+      "exported": true,
+      "origin": "ast",
+      "body_hash": "432d3f5dbd42a9dea53a4c9074a45e2e98a2116d12bf65cbac125f5011ef47ac",
+      "chars": 46,
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "src/utils/point.ts#Point",
+      "name": "Point",
+      "kind": "type",
+      "path": "src/utils/point.ts",
+      "span": "L1-L1",
+      "signature": "type Point = { x: number; y: number };",
+      "exported": true,
+      "origin": "ast",
+      "body_hash": "ed9e7503b5c27184b4cb9d3523a4f223740d24a26c71957fd7a10d78a467d3a9",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    }
+  ],
+  "edges": [
+    {
+      "source": "src/day01/index.ts",
+      "target": "src/day01/index.ts#countIds",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "src/day01/index.ts",
+      "target": "src/day01/index.ts#multiplyIds",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "src/day01/index.ts",
+      "target": "src/day01/index.ts#parseInput",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "src/day01/index.ts",
+      "target": "src/day01/index.ts#part1",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "src/day01/index.ts",
+      "target": "src/day01/index.ts#part2",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "src/day01/index.ts",
+      "target": "aocrunner",
+      "relation": "imports",
+      "confidence": "extracted"
+    },
+    {
+      "source": "src/day01/index.ts#part1",
+      "target": "src/day01/index.ts#countIds",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "src/day01/index.ts#part1",
+      "target": "src/day01/index.ts#multiplyIds",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "src/day01/index.ts#part1",
+      "target": "src/day01/index.ts#parseInput",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "src/day01/index.ts#part2",
+      "target": "src/day01/index.ts#countIds",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "src/day01/index.ts#part2",
+      "target": "src/day01/index.ts#multiplyIds",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "src/day01/index.ts#part2",
+      "target": "src/day01/index.ts#parseInput",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "src/day02/index.ts",
+      "target": "src/day02/index.ts#parseInput",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "src/day02/index.ts",
+      "target": "src/day02/index.ts#part1",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "src/day02/index.ts",
+      "target": "src/day02/index.ts#part2",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "src/day02/index.ts",
+      "target": "aocrunner",
+      "relation": "imports",
+      "confidence": "extracted"
+    },
+    {
+      "source": "src/day02/index.ts#part1",
+      "target": "src/day02/index.ts#parseInput",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "src/day02/index.ts#part2",
+      "target": "src/day02/index.ts#parseInput",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "src/day03/index.ts",
+      "target": "src/day03/index.ts#parseInput",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "src/day03/index.ts",
+      "target": "src/day03/index.ts#part1",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "src/day03/index.ts",
+      "target": "src/day03/index.ts#part2",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "src/day03/index.ts",
+      "target": "aocrunner",
+      "relation": "imports",
+      "confidence": "extracted"
+    },
+    {
+      "source": "src/day03/index.ts",
+      "target": "src/utils/map.ts",
+      "relation": "imports",
+      "confidence": "extracted"
+    },
+    {
+      "source": "src/day03/index.ts#parseInput",
+      "target": "src/utils/map.ts#AocMap",
+      "relation": "references",
+      "confidence": "extracted"
+    },
+    {
+      "source": "src/day03/index.ts#part1",
+      "target": "src/day03/index.ts#parseInput",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "src/day03/index.ts#part2",
+      "target": "src/day03/index.ts#parseInput",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "src/day04/index.ts",
+      "target": "src/day04/index.ts#fitsPeriod",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "src/day04/index.ts",
+      "target": "src/day04/index.ts#parseInput",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "src/day04/index.ts",
+      "target": "src/day04/index.ts#part1",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "src/day04/index.ts",
+      "target": "src/day04/index.ts#part2",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "src/day04/index.ts",
+      "target": "src/day04/index.ts#shortestInstructions",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "src/day04/index.ts",
+      "target": "aocrunner",
+      "relation": "imports",
+      "confidence": "extracted"
+    },
+    {
+      "source": "src/day04/index.ts#part1",
+      "target": "src/day04/index.ts#parseInput",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "src/day04/index.ts#part1",
+      "target": "src/day04/index.ts#shortestInstructions",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "src/day04/index.ts#part2",
+      "target": "src/day04/index.ts#parseInput",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "src/day04/index.ts#part2",
+      "target": "src/day04/index.ts#shortestInstructions",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "src/day04/index.ts#shortestInstructions",
+      "target": "src/day04/index.ts#fitsPeriod",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "src/template/index.ts",
+      "target": "src/template/index.ts#parseInput",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "src/template/index.ts",
+      "target": "src/template/index.ts#part1",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "src/template/index.ts",
+      "target": "src/template/index.ts#part2",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "src/template/index.ts",
+      "target": "aocrunner",
+      "relation": "imports",
+      "confidence": "extracted"
+    },
+    {
+      "source": "src/template/index.ts#part1",
+      "target": "src/template/index.ts#parseInput",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "src/template/index.ts#part2",
+      "target": "src/template/index.ts#parseInput",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "src/utils/functions.ts",
+      "target": "src/utils/functions.ts#manhattanDistance",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "src/utils/map.ts",
+      "target": "src/utils/map.ts#AocMap",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "src/utils/map.ts#AocMap",
+      "target": "src/utils/map.ts#AocMap.columns",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "src/utils/map.ts#AocMap",
+      "target": "src/utils/map.ts#AocMap.constructor",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "src/utils/map.ts#AocMap",
+      "target": "src/utils/map.ts#AocMap.find",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "src/utils/map.ts#AocMap",
+      "target": "src/utils/map.ts#AocMap.get",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "src/utils/map.ts#AocMap",
+      "target": "src/utils/map.ts#AocMap.getSurrounding",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "src/utils/map.ts#AocMap",
+      "target": "src/utils/map.ts#AocMap.insertColumn",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "src/utils/map.ts#AocMap",
+      "target": "src/utils/map.ts#AocMap.insertColumns",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "src/utils/map.ts#AocMap",
+      "target": "src/utils/map.ts#AocMap.insertRow",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "src/utils/map.ts#AocMap",
+      "target": "src/utils/map.ts#AocMap.insertRows",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "src/utils/map.ts#AocMap",
+      "target": "src/utils/map.ts#AocMap.replaceRow",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "src/utils/map.ts#AocMap",
+      "target": "src/utils/map.ts#AocMap.rows",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "src/utils/map.ts#AocMap",
+      "target": "src/utils/map.ts#AocMap.set",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "src/utils/map.ts#AocMap",
+      "target": "src/utils/map.ts#AocMap.toString",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "src/utils/map.ts#AocMap",
+      "target": "src/utils/map.ts#AocMap.tryGet",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "src/utils/map.ts#AocMap",
+      "target": "src/utils/map.ts#AocMap.trySet",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "src/utils/map.ts#AocMap",
+      "target": "src/utils/map.ts#AocMap.values",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "src/utils/map.ts#AocMap.find",
+      "target": "src/utils/map.ts#AocMap.get",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "src/utils/map.ts#AocMap.getSurrounding",
+      "target": "src/utils/map.ts#AocMap.tryGet",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "src/utils/map.ts#AocMap.insertColumns",
+      "target": "src/utils/map.ts#AocMap.insertColumn",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "src/utils/map.ts#AocMap.insertRows",
+      "target": "src/utils/map.ts#AocMap.insertRow",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "src/utils/map.ts#AocMap.tryGet",
+      "target": "src/utils/map.ts#AocMap.get",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "src/utils/node-list.ts",
+      "target": "src/utils/node-list.ts#ILinkedList",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "src/utils/node-list.ts",
+      "target": "src/utils/node-list.ts#LinkedList",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "src/utils/node-list.ts",
+      "target": "src/utils/node.ts",
+      "relation": "imports",
+      "confidence": "extracted"
+    },
+    {
+      "source": "src/utils/node-list.ts#ILinkedList",
+      "target": "src/utils/node-list.ts#ILinkedList.deleteNode",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "src/utils/node-list.ts#ILinkedList",
+      "target": "src/utils/node-list.ts#ILinkedList.insertAtEnd",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "src/utils/node-list.ts#ILinkedList",
+      "target": "src/utils/node-list.ts#ILinkedList.insertInBegin",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "src/utils/node-list.ts#ILinkedList",
+      "target": "src/utils/node-list.ts#ILinkedList.search",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "src/utils/node-list.ts#ILinkedList",
+      "target": "src/utils/node-list.ts#ILinkedList.size",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "src/utils/node-list.ts#ILinkedList",
+      "target": "src/utils/node-list.ts#ILinkedList.traverse",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "src/utils/node-list.ts#LinkedList",
+      "target": "src/utils/node-list.ts#LinkedList.deleteNode",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "src/utils/node-list.ts#LinkedList",
+      "target": "src/utils/node-list.ts#LinkedList.insertAtEnd",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "src/utils/node-list.ts#LinkedList",
+      "target": "src/utils/node-list.ts#LinkedList.insertInBegin",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "src/utils/node-list.ts#LinkedList",
+      "target": "src/utils/node-list.ts#LinkedList.search",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "src/utils/node-list.ts#LinkedList",
+      "target": "src/utils/node-list.ts#LinkedList.size",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "src/utils/node-list.ts#LinkedList",
+      "target": "src/utils/node-list.ts#LinkedList.traverse",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "src/utils/node-list.ts#LinkedList",
+      "target": "src/utils/node-list.ts#ILinkedList",
+      "relation": "implements",
+      "confidence": "extracted"
+    },
+    {
+      "source": "src/utils/node-list.ts#LinkedList.insertAtEnd",
+      "target": "src/utils/node-list.ts#LinkedList.insertAtEnd.getLast",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "src/utils/node-list.ts#LinkedList.insertAtEnd",
+      "target": "src/utils/node-list.ts#LinkedList.insertAtEnd.getLast",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "src/utils/node-list.ts#LinkedList.insertAtEnd",
+      "target": "src/utils/node.ts#Node",
+      "relation": "references",
+      "confidence": "extracted"
+    },
+    {
+      "source": "src/utils/node-list.ts#LinkedList.insertAtEnd.getLast",
+      "target": "src/utils/node-list.ts#LinkedList.insertAtEnd.getLast",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "src/utils/node-list.ts#LinkedList.insertInBegin",
+      "target": "src/utils/node.ts#Node",
+      "relation": "references",
+      "confidence": "extracted"
+    },
+    {
+      "source": "src/utils/node-list.ts#LinkedList.search",
+      "target": "src/utils/node-list.ts#LinkedList.search.checkNext",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "src/utils/node-list.ts#LinkedList.search",
+      "target": "src/utils/node-list.ts#LinkedList.search.checkNext",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "src/utils/node-list.ts#LinkedList.search.checkNext",
+      "target": "src/utils/node-list.ts#LinkedList.search.checkNext",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "src/utils/node-list.ts#LinkedList.size",
+      "target": "src/utils/node-list.ts#LinkedList.traverse",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "src/utils/node-list.ts#LinkedList.traverse",
+      "target": "src/utils/node-list.ts#LinkedList.traverse.addToArray",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "src/utils/node-list.ts#LinkedList.traverse",
+      "target": "src/utils/node-list.ts#LinkedList.traverse.addToArray",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "src/utils/node-list.ts#LinkedList.traverse.addToArray",
+      "target": "src/utils/node-list.ts#LinkedList.traverse.addToArray",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "src/utils/node.ts",
+      "target": "src/utils/node.ts#Node",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "src/utils/node.ts#Node",
+      "target": "src/utils/node.ts#Node.constructor",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "src/utils/point.ts",
+      "target": "src/utils/point.ts#Point",
+      "relation": "contains",
+      "confidence": "extracted"
+    }
+  ]
+}

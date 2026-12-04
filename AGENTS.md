@@ -17,19 +17,14 @@ Martijn's Advent of Code solutions. One folder per year. Each year from 2022 on 
 
 ## Running a day
 
-`yarn start <day>` is interactive and belongs to Martijn. The agent uses the script from the repo root:
+`yarn start <day>` is interactive and belongs to Martijn. The agent uses `scripts/aoc.mjs` with
+`prepare`, `puzzle` and `run`; without arguments it shows the usage. It works from any folder, for
+example `node ../scripts/aoc.mjs run 4` from `2026/`.
 
-```
-node scripts/aoc.mjs prepare <day> [year]   # src/dayXX from the template, input.txt, puzzle.md
-node scripts/aoc.mjs puzzle <day> [year]    # fetch puzzle.md again, part 2 appears after part 1 is accepted
-node scripts/aoc.mjs run <day> [year]       # build with esbuild and run once
-```
-
-- With `onlyTests: true` the run checks the tests only.
 - With `onlyTests: false` the run also solves the real input and writes the result to
   `<year>/.aocrunner.json`. That stored result is what Martijn's `s` sends.
-- `.aocrunner.json` → `days[day - 1].part1 / part2`: `solved`, `result`, and `attempts` (answers
-  that adventofcode.com already rejected). A result that is in `attempts` is wrong.
+- `run` ends with the stored `result`, `solved` and `attempts` of both parts. `attempts` holds the
+  answers that adventofcode.com already rejected, so a result in `attempts` is wrong.
 - Ignore `yarn:1: command not found: _ado_npm_token_refresh`, it comes from Martijn's shell profile.
 
 ## Code conventions
