@@ -11,15 +11,16 @@ Martijn's Advent of Code solutions. One folder per year. Each year from 2022 on 
 - The agent prepares the day, writes tests and the solution, runs it, and explains it.
 - Martijn reviews, sends every answer (types `s` in `yarn start <day>`) and makes every commit.
   The agent's work ends at "answer ready, here is the explanation".
-- `input.txt`, `puzzle.md` and `.env` stay local (gitignored). Advent of Code asks people not to
-  republish puzzle text or inputs. The session key in `.env` never appears in output.
+- `input.txt`, `puzzle.md`, `.env` and every `*.temp.*` file (the filled visual and its screenshots)
+  stay local (gitignored). Advent of Code asks people not to republish puzzle text or inputs. The
+  session key in `.env` never appears in output.
 - Fetch from adventofcode.com only through `scripts/aoc.mjs`, once per need. No polling loops.
 
 ## Running a day
 
 `yarn start <day>` is interactive and belongs to Martijn. The agent uses `scripts/aoc.mjs` with
-`prepare`, `puzzle` and `run`; without arguments it shows the usage. It works from any folder, for
-example `node ../scripts/aoc.mjs run 4` from `2026/`.
+`prepare`, `puzzle`, `run` and `visual`; without arguments it shows the usage. It works from any
+folder, for example `node ../scripts/aoc.mjs run 4` from `2026/`.
 
 - With `onlyTests: false` the run also solves the real input and writes the result to
   `<year>/.aocrunner.json`. That stored result is what Martijn's `s` sends.

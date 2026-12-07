@@ -14,6 +14,9 @@ const usage = () => {
   node scripts/aoc.mjs run <day> [year]       type-check the year (when package.json has a typecheck script), build and
                                               run the day once (tests, and the real input when onlyTests is false), then
                                               print the stored result, solved and attempts of both parts
+  node scripts/aoc.mjs visual <day> [year]    put input.txt into src/dayXX/visual.html, save it as visual.temp.html
+                                              (gitignored), load it in headless Chrome, print the page's
+                                              answers and console errors, and save one screenshot per step
 
 [year] defaults to the current year. The script works from any folder.`);
   process.exit(1);
@@ -162,6 +165,47 @@ const run = () => {
   process.exit(result.status ?? 1);
 };
 
+const chromePath = '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
+
+const visual = () => {
+  const templatePath = path.join(dayDir, 'visual.html');
+  if (!fs.existsSync(templatePath)) {
+    console.error(`No ${year}/src/${dayName}/visual.html`);
+    process.exit(1);
+  }
+  const input = fs.readFileSync(path.join(dayDir, 'input.txt'), 'utf8');
+  const page = fs.readFileSync(templatePath, 'utf8').replace(`'__AOC_INPUT__'`, () => JSON.stringify(input));
+  const pagePath = path.join(dayDir, 'visual.temp.html');
+  fs.writeFileSync(pagePath, page);
+  console.log(`Saved ${year}/src/${dayName}/visual.temp.html`);
+
+  if (!fs.existsSync(chromePath)) {
+    console.log('No Google Chrome found, open the page to check it');
+    return;
+  }
+  const check = spawnSync(
+    chromePath,
+    ['--headless', '--disable-gpu', '--enable-logging=stderr', '--v=0', '--virtual-time-budget=5000', '--dump-dom', `file://${pagePath}`],
+    { encoding: 'utf8', timeout: 60000 },
+  );
+  const answers = check.stdout.match(/<output id="answers"(?: data-steps="(\d+)")?>([\s\S]*?)<\/output>/);
+  console.log(`Page answers: ${answers ? answers[2] : 'none (the page has no <output id="answers">)'}`);
+  const errors = check.stderr.split('\n').filter((line) => /CONSOLE|Uncaught/.test(line));
+  console.log(errors.length ? `Console:\n${errors.join('\n')}` : 'Console: no messages');
+
+  const steps = Number(answers?.[1] ?? 0);
+  const prefix = input.trim() ? '' : 'example';
+  for (let step = 1; step <= steps; step++) {
+    const shotName = `visual-${step}.temp.png`;
+    spawnSync(
+      chromePath,
+      ['--headless', '--disable-gpu', '--hide-scrollbars', '--window-size=1100,800', `--screenshot=${path.join(dayDir, shotName)}`, `file://${pagePath}#${prefix}${step}`],
+      { stdio: 'ignore', timeout: 60000 },
+    );
+  }
+  if (steps) console.log(`Screenshots: ${year}/src/${dayName}/visual-1.temp.png to visual-${steps}.temp.png`);
+};
+
 try {
   if (command === 'prepare') {
     createDayFromTemplate();
@@ -171,6 +215,8 @@ try {
     await fetchPuzzle();
   } else if (command === 'run') {
     run();
+  } else if (command === 'visual') {
+    visual();
   } else {
     usage();
   }

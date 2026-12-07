@@ -7,7 +7,7 @@ description: Solve one Advent of Code day in this repo, from fetching the puzzle
 
 The rules and commands are in `AGENTS.md`. This file is the order of work.
 
-The day defaults to today's date and the year to the current year. One pass through steps 2 to 6
+The day defaults to today's date and the year to the current year. One pass through steps 2 to 7
 solves one part. The pass ends at the hand-over: Martijn sends the answer.
 
 ## 1. Find where we are
@@ -18,7 +18,7 @@ Then read `<year>/src/dayXX/puzzle.md` and `<year>/src/dayXX/index.ts`.
 - Part 1 not solved: work on part 1.
 - Part 1 solved and `puzzle.md` shows one part: run `node scripts/aoc.mjs puzzle <day> [year]`,
   then work on part 2.
-- The user reports a rejected answer: go to step 7.
+- The user reports a rejected answer: go to step 8.
 
 Done when you can say which part you work on, and the full puzzle text for that part is read.
 
@@ -60,18 +60,41 @@ and in line with any hint in `puzzle.md` or from the user ("too high").
 Write the explanation (format below) under `## Notes` in `<year>/src/dayXX/README.md`, as
 `### Part 1` or `### Part 2`. Replace the `...` placeholder the first time.
 
-## 6. Hand over
+## 6. Visual
+
+Some puzzles hide a picture: a grid that changes, a search that spreads, a path, a shape that
+unfolds, a simulation over time. For those, build an animated **visual** of the solve, so Martijn
+can watch the idea from step 5 work. A puzzle of pure arithmetic or parsing has no picture: say so
+in one line at the hand-over.
+
+- Write `<year>/src/dayXX/visual.html`: one self-contained page (canvas, plain JS, no packages, no
+  network). It replays the solve as named steps, each with a one-line caption, and has play/pause,
+  previous/next, a speed control and a switch between the example and the real input. The link
+  `#<step>` (or `#example<step>`) opens a step paused at its end.
+- The page gets the real input from the literal `'__AOC_INPUT__'`, which
+  `node scripts/aoc.mjs visual <day> [year]` fills in to make `visual.temp.html`.
+- The page solves both inputs itself and writes `example: part1=… part2=…; real: …` into
+  `<output id="answers">`, with the number of steps in `data-steps`.
+- In the part 2 pass, add the part 2 steps to the same page.
+
+`2026/src/day06/visual.html` is the first example: the tangled grid unfolds, then flips into place.
+
+Done when `visual` prints page answers equal to the run results and `Console: no messages`, and you
+looked at each `visual-<step>.temp.png` it saved and each shows what its caption says.
+
+## 7. Hand over
 
 Show Martijn, in this order:
 
 1. The answer.
 2. The test record: the new tests went red, then green.
 3. The explanation from step 5.
-4. The send instruction: "Type `s` in `yarn start <day>` (start it in `<year>/` if it is not open)."
+4. The visual, when there is one: `open <year>/src/dayXX/visual.temp.html`.
+5. The send instruction: "Type `s` in `yarn start <day>` (start it in `<year>/` if it is not open)."
 
 Then stop. Part 2 starts when Martijn says part 1 is accepted.
 
-## 7. Rejected answer
+## 8. Rejected answer
 
 The rejected value is now in `attempts`. Read `puzzle.md` again, line by line, for the rule you
 missed: inclusive ranges, the exact question asked, wrapping, diagonals, overlap. Write a small extra

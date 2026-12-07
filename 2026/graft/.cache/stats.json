@@ -1,14 +1,14 @@
 {
-  "nodeCount": 68,
-  "edgeCount": 97,
+  "nodeCount": 82,
+  "edgeCount": 122,
   "languages": [
     "typescript"
   ],
-  "totalCount": 68,
+  "totalCount": 82,
   "readyCount": 0,
   "staleCount": 0,
   "dirty": false,
   "syncing": false,
-  "syncedAt": "2026-12-04T08:07:28.820Z",
-  "lastFile": "SKILL.md"
+  "syncedAt": "2026-12-06T14:47:45.134Z",
+  "lastFile": "aoc.mjs"
 }

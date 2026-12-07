@@ -1,8 +1,8 @@
 {
   "meta": {
     "version": 1,
-    "nodeCount": 68,
-    "edgeCount": 97,
+    "nodeCount": 82,
+    "edgeCount": 122,
     "languages": [
       "typescript"
     ],
@@ -297,6 +297,204 @@
       "exported": false,
       "origin": "ast",
       "body_hash": "e6b644ae1c7b457c5fc4afe0f5b9a816c43431cf8d0fe7e308e35db81e4f8680",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "src/day05/index.ts",
+      "name": "index.ts",
+      "kind": "file",
+      "path": "src/day05/index.ts",
+      "span": "L1-L80",
+      "signature": null,
+      "exported": true,
+      "origin": "ast",
+      "body_hash": "960dcd23ed27725c78df01fe5ee015aa36a77bc49b64c742bccff15bca849cc4",
+      "chars": 2027,
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "src/day05/index.ts#parseInput",
+      "name": "parseInput",
+      "kind": "function",
+      "path": "src/day05/index.ts",
+      "span": "L3-L4",
+      "signature": "parseInput = (rawInput: string)",
+      "exported": false,
+      "origin": "ast",
+      "body_hash": "6259932a37b6e1bdd3704ac8a21fe113f361002f08351a25b954a14f044d01f0",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "src/day05/index.ts#part1",
+      "name": "part1",
+      "kind": "function",
+      "path": "src/day05/index.ts",
+      "span": "L42-L48",
+      "signature": "part1 = (rawInput: string)",
+      "exported": false,
+      "origin": "ast",
+      "body_hash": "9e77815cdfbed49b99c0f12ac0f6cf38a7005b658bbaad487c8751b1aa9b6a51",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "src/day05/index.ts#part2",
+      "name": "part2",
+      "kind": "function",
+      "path": "src/day05/index.ts",
+      "span": "L50-L56",
+      "signature": "part2 = (rawInput: string)",
+      "exported": false,
+      "origin": "ast",
+      "body_hash": "d7c2ab8dd2ad5560e3bf3826ef0380f072f9e59a39ef19288854e186424eef56",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "src/day05/index.ts#press",
+      "name": "press",
+      "kind": "function",
+      "path": "src/day05/index.ts",
+      "span": "L6-L16",
+      "signature": "press = (value: bigint, button: string): bigint",
+      "exported": false,
+      "origin": "ast",
+      "body_hash": "590d7fc84632ff13ca7fc12044baa85a6b1e853a26a49c1dcf3bb530c75e2b2f",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "src/day05/index.ts#reachable",
+      "name": "reachable",
+      "kind": "function",
+      "path": "src/day05/index.ts",
+      "span": "L18-L40",
+      "signature": "reachable = ( buttons: string[], presses = Infinity, maxValue?: bigint, )",
+      "exported": false,
+      "origin": "ast",
+      "body_hash": "dc4bd209cce020360953070550a8ad9100ec37f535bbdc1424cd79f32b0a6893",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "src/day06/index.ts",
+      "name": "index.ts",
+      "kind": "file",
+      "path": "src/day06/index.ts",
+      "span": "L1-L156",
+      "signature": null,
+      "exported": true,
+      "origin": "ast",
+      "body_hash": "887a2112d42275d2fe75994deb9a4392e04b635a51289528de7c0842f6cc2834",
+      "chars": 3793,
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "src/day06/index.ts#distancesFrom",
+      "name": "distancesFrom",
+      "kind": "function",
+      "path": "src/day06/index.ts",
+      "span": "L21-L33",
+      "signature": "distancesFrom = (wires: Map<number, Set<number>>, start: number)",
+      "exported": false,
+      "origin": "ast",
+      "body_hash": "d2aa6c7f21b46ea76fbf17128341bfffaf8501e347adcaa27910ecf033f3fca9",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "src/day06/index.ts#gridPositions",
+      "name": "gridPositions",
+      "kind": "function",
+      "path": "src/day06/index.ts",
+      "span": "L55-L73",
+      "signature": "gridPositions = (wires: Map<number, Set<number>>)",
+      "exported": false,
+      "origin": "ast",
+      "body_hash": "d425b54c7c9b088532d2acfad5ee5fa22a9eb48c3230ae4ac7c25732ee3a8218",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "src/day06/index.ts#parseInput",
+      "name": "parseInput",
+      "kind": "function",
+      "path": "src/day06/index.ts",
+      "span": "L3-L19",
+      "signature": "parseInput = (rawInput: string)",
+      "exported": false,
+      "origin": "ast",
+      "body_hash": "724b041d28c3019a6b1a7ebb373490504c639a071c654c4d1a4e9bfc5438fc17",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "src/day06/index.ts#parseInput.connect",
+      "name": "connect",
+      "kind": "function",
+      "path": "src/day06/index.ts",
+      "span": "L5-L8",
+      "signature": "connect = (a: number, b: number)",
+      "exported": false,
+      "origin": "ast",
+      "body_hash": "799353bb17af1daa8f7e51b35affaa3426fdebd89b4f82dc7d41082d2bbcf859",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "src/day06/index.ts#part1",
+      "name": "part1",
+      "kind": "function",
+      "path": "src/day06/index.ts",
+      "span": "L35-L51",
+      "signature": "part1 = (rawInput: string)",
+      "exported": false,
+      "origin": "ast",
+      "body_hash": "955a3d213834b0a93b16f236767815b8f35f5ad60c11994b9d751f4e8a6844d7",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "src/day06/index.ts#part2",
+      "name": "part2",
+      "kind": "function",
+      "path": "src/day06/index.ts",
+      "span": "L75-L116",
+      "signature": "part2 = (rawInput: string)",
+      "exported": false,
+      "origin": "ast",
+      "body_hash": "82001098ba451798926eb2939bcae1873f6ca3c29f1b89da6d3e80b4af85fce0",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "src/day06/index.ts#Point",
+      "name": "Point",
+      "kind": "type",
+      "path": "src/day06/index.ts",
+      "span": "L53-L53",
+      "signature": "type Point = { x: number; y: number };",
+      "exported": false,
+      "origin": "ast",
+      "body_hash": "ed9e7503b5c27184b4cb9d3523a4f223740d24a26c71957fd7a10d78a467d3a9",
       "summary_state": "pending",
       "summary": null,
       "crux": null
@@ -1230,6 +1428,156 @@
     {
       "source": "src/day04/index.ts#shortestInstructions",
       "target": "src/day04/index.ts#fitsPeriod",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "src/day05/index.ts",
+      "target": "src/day05/index.ts#parseInput",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "src/day05/index.ts",
+      "target": "src/day05/index.ts#part1",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "src/day05/index.ts",
+      "target": "src/day05/index.ts#part2",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "src/day05/index.ts",
+      "target": "src/day05/index.ts#press",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "src/day05/index.ts",
+      "target": "src/day05/index.ts#reachable",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "src/day05/index.ts",
+      "target": "aocrunner",
+      "relation": "imports",
+      "confidence": "extracted"
+    },
+    {
+      "source": "src/day05/index.ts#part1",
+      "target": "src/day05/index.ts#parseInput",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "src/day05/index.ts#part1",
+      "target": "src/day05/index.ts#reachable",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "src/day05/index.ts#part2",
+      "target": "src/day05/index.ts#parseInput",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "src/day05/index.ts#part2",
+      "target": "src/day05/index.ts#reachable",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "src/day05/index.ts#reachable",
+      "target": "src/day05/index.ts#press",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "src/day06/index.ts",
+      "target": "src/day06/index.ts#distancesFrom",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "src/day06/index.ts",
+      "target": "src/day06/index.ts#gridPositions",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "src/day06/index.ts",
+      "target": "src/day06/index.ts#parseInput",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "src/day06/index.ts",
+      "target": "src/day06/index.ts#part1",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "src/day06/index.ts",
+      "target": "src/day06/index.ts#part2",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "src/day06/index.ts",
+      "target": "src/day06/index.ts#Point",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "src/day06/index.ts",
+      "target": "aocrunner",
+      "relation": "imports",
+      "confidence": "extracted"
+    },
+    {
+      "source": "src/day06/index.ts#gridPositions",
+      "target": "src/day06/index.ts#distancesFrom",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "src/day06/index.ts#parseInput",
+      "target": "src/day06/index.ts#parseInput.connect",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "src/day06/index.ts#parseInput",
+      "target": "src/day06/index.ts#parseInput.connect",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "src/day06/index.ts#part1",
+      "target": "src/day06/index.ts#distancesFrom",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "src/day06/index.ts#part1",
+      "target": "src/day06/index.ts#parseInput",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "src/day06/index.ts#part2",
+      "target": "src/day06/index.ts#gridPositions",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "src/day06/index.ts#part2",
+      "target": "src/day06/index.ts#parseInput",
       "relation": "calls",
       "confidence": "extracted"
     },
