@@ -188,12 +188,12 @@ const visual = () => {
     ['--headless', '--disable-gpu', '--enable-logging=stderr', '--v=0', '--virtual-time-budget=5000', '--dump-dom', `file://${pagePath}`],
     { encoding: 'utf8', timeout: 60000 },
   );
-  const answers = check.stdout.match(/<output id="answers"(?: data-steps="(\d+)")?>([\s\S]*?)<\/output>/);
+  const answers = check.stdout.match(/<output ([^>]*id="answers"[^>]*)>([\s\S]*?)<\/output>/);
   console.log(`Page answers: ${answers ? answers[2] : 'none (the page has no <output id="answers">)'}`);
   const errors = check.stderr.split('\n').filter((line) => /CONSOLE|Uncaught/.test(line));
   console.log(errors.length ? `Console:\n${errors.join('\n')}` : 'Console: no messages');
 
-  const steps = Number(answers?.[1] ?? 0);
+  const steps = Number(answers?.[1].match(/data-steps="(\d+)"/)?.[1] ?? 0);
   const prefix = input.trim() ? '' : 'example';
   for (let step = 1; step <= steps; step++) {
     const shotName = `visual-${step}.temp.png`;

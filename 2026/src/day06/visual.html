@@ -2,546 +2,585 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <title>AoC 2026 day 6: Obscured Airfield</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Obscured Airfield</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&display=swap" rel="stylesheet" />
     <style>
-      body {
-        margin: 0;
-        height: 100vh;
-        display: flex;
-        flex-direction: column;
-        background: #0f0f23;
-        color: #cccccc;
-        font: 14px/1.5 'Source Code Pro', Menlo, monospace;
-      }
-      header {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 10px;
-        align-items: center;
-        padding: 10px 16px;
-        border-bottom: 1px solid #333340;
-      }
-      h1 {
-        margin: 0 12px 0 0;
-        font-size: 16px;
-        font-weight: normal;
-        color: #00cc00;
-        text-shadow: 0 0 2px #00cc00;
-      }
-      button {
-        padding: 2px 10px;
-        background: #10101a;
-        color: #cccccc;
-        border: 1px solid #333340;
-        font: inherit;
-        cursor: pointer;
-      }
-      button:hover:not(:disabled) {
-        color: #99ff99;
-        border-color: #99ff99;
-      }
-      button.active {
-        color: #ffff66;
-        border-color: #ffff66;
-      }
-      button:disabled {
-        opacity: 0.4;
-        cursor: default;
-      }
-      #steps {
-        display: flex;
-        gap: 4px;
-      }
-      #steps span {
-        width: 22px;
-        height: 8px;
-        background: #333340;
-        cursor: pointer;
-      }
-      #steps span.done {
-        background: #009900;
-      }
-      #steps span.now {
-        background: #ffff66;
-      }
-      #story {
-        padding: 8px 16px;
-        min-height: 3em;
-      }
-      #title {
-        color: #ffff66;
-      }
-      canvas {
-        flex: 1;
-        min-height: 0;
-        width: 100%;
-      }
-      output {
-        display: none;
-      }
+      :root{color-scheme:dark;--asphalt:#0c1117;--panel:#141b24;--rule:#243040;--ink:#eef2f7;--muted:#9aa7b8;--sign:#ffcc00;--sign-ink:#111111;--taxi-blue:#3f8cff;--taxi-green:#2fd47e;--amber:#ffb347;--red:#ff3b30;--strobe:#f4f8ff}
+      *{box-sizing:border-box;min-width:0}
+      html,body{height:100%;margin:0}
+      body{background:var(--asphalt);color:var(--ink);font:16px/1.5 Overpass,'Helvetica Neue',Arial,sans-serif;overflow-x:clip}
+      .app{height:100%;display:grid;grid-template-rows:auto minmax(320px,1fr) auto}
+      .band{padding:18px max(4vw,16px)}
+      .top{display:flex;flex-wrap:wrap;gap:16px 40px;align-items:end;justify-content:space-between;border-bottom:1px solid var(--rule)}
+      h1{margin:0;font-size:clamp(32px,4vw,44px);font-weight:800;line-height:1.05;letter-spacing:-.02em}
+      .name p{margin:6px 0 0;color:var(--muted)}
+      .figures{display:grid;grid-template-columns:repeat(4,max-content);gap:4px 32px;margin:0}
+      .figures div{display:flex;flex-direction:column}
+      .figures dt{color:var(--muted);font-size:14px}
+      .figures dd{margin:0;font-size:28px;font-weight:800;line-height:1.1;white-space:nowrap;font-variant-numeric:tabular-nums}
+      .figures .answer dd{color:var(--muted)}
+      .figures .answer.reached dd{color:var(--sign)}
+      .fig{position:relative;min-height:320px;background:radial-gradient(ellipse at 50% 40%,#121a24 0%,var(--asphalt) 70%)}
+      .fig>canvas{position:absolute;inset:0;width:100%;height:100%}
+      .bottom{display:flex;flex-direction:column;gap:12px;padding-block:14px 18px;border-top:1px solid var(--rule);background:var(--panel)}
+      .bar{display:flex;flex-wrap:wrap;gap:12px 32px;align-items:center;justify-content:space-between}
+      .signs{display:flex;flex-wrap:wrap;gap:6px}
+      .signs button{min-width:36px;height:30px;padding:2px 8px 0;border:2px solid var(--rule);background:transparent;color:var(--muted);font:800 16px Overpass,Arial,sans-serif;cursor:pointer}
+      .signs button.done{background:var(--sign);border-color:var(--sign);color:var(--sign-ink)}
+      .signs button.now{background:var(--sign-ink);border-color:var(--sign);color:var(--sign)}
+      .signs button:hover{border-color:var(--sign)}
+      h2{margin:0;font-size:24px;font-weight:800;line-height:1.15;letter-spacing:-.01em}
+      #text{margin:4px 0 0;max-width:90ch;color:var(--ink);min-height:3em}
+      .controls{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:end}
+      .seg{display:flex;border:1px solid var(--rule)}
+      button.ctl{height:44px;padding:4px 16px 0;border:1px solid var(--rule);background:var(--asphalt);color:var(--ink);font:600 16px Overpass,Arial,sans-serif;cursor:pointer}
+      .seg button.ctl{border:0}
+      button.ctl:hover:not(:disabled){border-color:var(--sign);color:var(--sign)}
+      button.ctl:focus-visible,.signs button:focus-visible,input:focus-visible{outline:2px solid var(--sign);outline-offset:2px}
+      button.ctl.on{background:var(--sign);color:var(--sign-ink)}
+      button.ctl:disabled{opacity:.4;cursor:default}
+      button.play{min-width:96px;background:var(--sign-ink);border-color:var(--sign);color:var(--sign)}
+      .speed{display:flex;gap:10px;align-items:center;color:var(--muted);font-size:14px}
+      .speed output{min-width:3ch;color:var(--ink);font-variant-numeric:tabular-nums}
+      input[type=range]{appearance:none;width:120px;height:44px;background:transparent;cursor:pointer}
+      input[type=range]::-webkit-slider-runnable-track{height:4px;background:var(--rule)}
+      input[type=range]::-webkit-slider-thumb{appearance:none;width:18px;height:18px;margin-top:-7px;border-radius:50%;background:var(--sign)}
+      input[type=range]::-moz-range-track{height:4px;background:var(--rule)}
+      input[type=range]::-moz-range-thumb{width:18px;height:18px;border:0;border-radius:50%;background:var(--sign)}
+      #answers{display:none}
+      @media(max-width:900px){.controls{justify-content:start}}
+      @media(max-width:600px){.figures{grid-template-columns:repeat(2,max-content)}.figures dd{font-size:22px}.app{grid-template-rows:auto minmax(300px,1fr) auto}}
     </style>
   </head>
   <body>
-    <header>
-      <h1>Day 6: Obscured Airfield</h1>
-      <button id="example">Example</button>
-      <button id="real">Real input</button>
-      <button id="prev">&#9198;</button>
-      <button id="play">&#9208;</button>
-      <button id="next">&#9197;</button>
-      <label>speed <input id="speed" type="range" min="0.25" max="4" step="0.25" value="1" /></label>
-      <div id="steps"></div>
-    </header>
-    <div id="story"><span id="title"></span><br /><span id="text"></span></div>
-    <canvas id="canvas"></canvas>
+    <div class="app">
+      <header class="band top">
+        <div class="name">
+          <h1>Obscured Airfield</h1>
+          <p>Advent of Code 2026, day 6. A knot of wired lights, untangled.</p>
+        </div>
+        <dl class="figures">
+          <div><dt>Lights</dt><dd id="lights"></dd></div>
+          <div><dt>Grid</dt><dd id="grid"></dd></div>
+          <div class="answer" id="answer1"><dt>Part 1, middle light</dt><dd id="part1"></dd></div>
+          <div class="answer" id="answer2"><dt id="part2Label"></dt><dd id="part2"></dd></div>
+        </dl>
+      </header>
+      <div class="fig" id="stage"><canvas id="canvas"></canvas></div>
+      <footer class="band bottom">
+        <div class="bar">
+          <nav class="signs" id="signs" aria-label="Steps"></nav>
+          <div class="controls">
+          <div class="seg" role="group" aria-label="Input">
+            <button class="ctl" id="example">Example</button>
+            <button class="ctl" id="real">Real input</button>
+          </div>
+          <button class="ctl" id="prev" aria-label="Previous step">&larr;</button>
+          <button class="ctl play" id="play">Pause</button>
+          <button class="ctl" id="next" aria-label="Next step">&rarr;</button>
+          <label class="speed">Speed <input id="speed" type="range" min="0.25" max="4" step="0.25" value="1" /><output id="speedValue">1&times;</output></label>
+          </div>
+        </div>
+        <div>
+          <h2 id="title"></h2>
+          <p id="text"></p>
+        </div>
+      </footer>
+    </div>
     <output id="answers"></output>
     <script>
-      const EXAMPLE = '7-8\n6-9,8\n1-4,6\n5-7,6,2\n9-2,4\n3-1\n8-3';
-      const realInput = '__AOC_INPUT__';
-      const hasReal = realInput !== '__AOC_' + 'INPUT__';
+      {
+        const EXAMPLE = '7-8\n6-9,8\n1-4,6\n5-7,6,2\n9-2,4\n3-1\n8-3';
+        const realInput = '__AOC_INPUT__';
+        const hasReal = realInput !== '__AOC_' + 'INPUT__';
 
-      const randomFrom = (seed) => () => {
-        seed = (seed + 0x6d2b79f5) | 0;
-        let t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
-        t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
-        return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
-      };
-
-      const solve = (text) => {
-        const wires = new Map();
-        const connect = (a, b) => {
-          if (!wires.has(a)) wires.set(a, new Set());
-          wires.get(a).add(b);
+        const randomFrom = (seed) => () => {
+          seed = (seed + 0x6d2b79f5) | 0;
+          let t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
+          t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+          return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
         };
-        for (const line of text.trim().split('\n')) {
-          const [light, others] = line.trim().split('-');
-          for (const other of others.split(',')) {
-            connect(Number(light), Number(other));
-            connect(Number(other), Number(light));
-          }
-        }
 
-        const lights = [...wires.keys()];
-        const side = Math.sqrt(lights.length);
-        const distancesFrom = (start) => {
-          const distances = new Map([[start, 0]]);
-          const queue = [start];
-          for (let i = 0; i < queue.length; i++) {
-            for (const next of wires.get(queue[i])) {
-              if (distances.has(next)) continue;
-              distances.set(next, distances.get(queue[i]) + 1);
-              queue.push(next);
+        const solve = (text) => {
+          const wires = new Map();
+          const connect = (a, b) => {
+            if (!wires.has(a)) wires.set(a, new Set());
+            wires.get(a).add(b);
+          };
+          for (const line of text.trim().split('\n')) {
+            const [light, others] = line.trim().split('-');
+            for (const other of others.split(',')) {
+              connect(Number(light), Number(other));
+              connect(Number(other), Number(light));
             }
           }
-          return distances;
-        };
 
-        const corners = lights.filter((light) => wires.get(light).size === 2);
-        const cornerA = corners[0];
-        const fromA = distancesFrom(cornerA);
-        const cornerB = corners.find((corner) => fromA.get(corner) === side - 1);
-        const fromB = distancesFrom(cornerB);
+          const lights = [...wires.keys()];
+          const side = Math.sqrt(lights.length);
+          const distancesFrom = (start) => {
+            const distances = new Map([[start, 0]]);
+            const queue = [start];
+            for (let i = 0; i < queue.length; i++) {
+              for (const next of wires.get(queue[i])) {
+                if (distances.has(next)) continue;
+                distances.set(next, distances.get(queue[i]) + 1);
+                queue.push(next);
+              }
+            }
+            return distances;
+          };
 
-        const grid = new Map();
-        for (const light of lights) {
-          const x = (fromA.get(light) - fromB.get(light) + side - 1) / 2;
-          grid.set(light, { x, y: fromA.get(light) - x });
-        }
+          const corners = lights.filter((light) => wires.get(light).size === 2);
+          const cornerA = corners[0];
+          const fromA = distancesFrom(cornerA);
+          const cornerB = corners.find((corner) => fromA.get(corner) === side - 1);
+          const fromB = distancesFrom(cornerB);
 
-        const cornerDistances = corners.map(distancesFrom);
-        const middle = lights.find((light) => cornerDistances.every((d) => d.get(light) === side - 1));
-        const fromMiddle = distancesFrom(middle);
-
-        const isExample = lights.length === 9;
-        const anchors = isExample
-          ? [
-              { x: 11, y: 20 },
-              { x: 10, y: 22 },
-              { x: 12, y: 20 },
-            ]
-          : [
-              { x: 47, y: 30 },
-              { x: 29, y: 59 },
-              { x: 56, y: 35 },
-            ];
-        const target = isExample ? 7 : 2026;
-
-        const [g1, g2, g3] = [1, 2, 3].map((id) => grid.get(id));
-        const u = { x: g2.x - g1.x, y: g2.y - g1.y };
-        const v = { x: g3.x - g1.x, y: g3.y - g1.y };
-        const bigU = { x: anchors[1].x - anchors[0].x, y: anchors[1].y - anchors[0].y };
-        const bigV = { x: anchors[2].x - anchors[0].x, y: anchors[2].y - anchors[0].y };
-        const det = u.x * v.y - u.y * v.x;
-        const m = {
-          xx: (bigU.x * v.y - bigV.x * u.y) / det,
-          xy: (bigV.x * u.x - bigU.x * v.x) / det,
-          yx: (bigU.y * v.y - bigV.y * u.y) / det,
-          yy: (bigV.y * u.x - bigU.y * v.x) / det,
-        };
-        const world = new Map();
-        for (const light of lights) {
-          const g = grid.get(light);
-          const dx = g.x - g1.x;
-          const dy = g.y - g1.y;
-          world.set(light, {
-            x: anchors[0].x + m.xx * dx + m.xy * dy,
-            y: anchors[0].y + m.yx * dx + m.yy * dy,
-          });
-        }
-
-        const random = randomFrom(lights.length);
-        const tangled = new Map();
-        for (const light of lights) {
-          tangled.set(light, { x: random() * (side - 1), y: random() * (side - 1) });
-        }
-
-        const edges = [];
-        for (const [a, others] of wires) {
-          for (const b of others) if (a < b) edges.push([a, b]);
-        }
-
-        const end = world.get(target);
-        return {
-          lights, edges, side, corners, cornerA, cornerB, fromA, fromB, grid, middle,
-          fromMiddle, anchors, target, world, tangled,
-          part1: middle,
-          part2: `${end.x},${end.y}`,
-        };
-      };
-
-      const puzzles = { example: solve(EXAMPLE) };
-      if (hasReal) puzzles.real = solve(realInput);
-      document.getElementById('answers').textContent = Object.entries(puzzles)
-        .map(([name, p]) => `${name}: part1=${p.part1} part2=${p.part2}`)
-        .join('; ');
-
-      const canvas = document.getElementById('canvas');
-      const ctx = canvas.getContext('2d');
-      const ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
-      const lerp = (a, b, t) => a + (b - a) * t;
-      const lerpPoint = (a, b, t) => ({ x: lerp(a.x, b.x, t), y: lerp(a.y, b.y, t) });
-      const hue = (step, max) => `hsl(${200 - 200 * (step / max)}, 90%, 60%)`;
-      const dim = '#2a2a3a';
-
-      const gridBox = (p) => ({ minX: 0, minY: 0, maxX: p.side - 1, maxY: p.side - 1 });
-      const worldBox = (p) => {
-        const box = { minX: Infinity, minY: Infinity, maxX: -Infinity, maxY: -Infinity };
-        for (const point of [...p.world.values(), ...p.grid.values()]) {
-          box.minX = Math.min(box.minX, point.x);
-          box.minY = Math.min(box.minY, point.y);
-          box.maxX = Math.max(box.maxX, point.x);
-          box.maxY = Math.max(box.maxY, point.y);
-        }
-        return box;
-      };
-      const lerpBox = (a, b, t) => ({
-        minX: lerp(a.minX, b.minX, t),
-        minY: lerp(a.minY, b.minY, t),
-        maxX: lerp(a.maxX, b.maxX, t),
-        maxY: lerp(a.maxY, b.maxY, t),
-      });
-
-      const draw = (p, scene) => {
-        const width = canvas.clientWidth;
-        const height = canvas.clientHeight;
-        const ratio = window.devicePixelRatio || 1;
-        if (canvas.width !== width * ratio || canvas.height !== height * ratio) {
-          canvas.width = width * ratio;
-          canvas.height = height * ratio;
-        }
-        ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
-        ctx.clearRect(0, 0, width, height);
-
-        const box = scene.camera;
-        const pad = 50;
-        const scale = Math.min(
-          (width - 2 * pad) / Math.max(1, box.maxX - box.minX),
-          (height - 2 * pad) / Math.max(1, box.maxY - box.minY),
-        );
-        const offsetX = (width - (box.maxX - box.minX) * scale) / 2;
-        const offsetY = (height - (box.maxY - box.minY) * scale) / 2;
-        const toScreen = (point) => ({
-          x: offsetX + (point.x - box.minX) * scale,
-          y: offsetY + (point.y - box.minY) * scale,
-        });
-
-        if (scene.axes) {
-          const step = p.side > 10 ? 10 : 1;
-          ctx.strokeStyle = '#1c1c33';
-          ctx.fillStyle = '#555570';
-          ctx.font = '11px Menlo, monospace';
-          for (let x = Math.ceil(box.minX / step) * step; x <= box.maxX; x += step) {
-            const s = toScreen({ x, y: box.minY });
-            ctx.beginPath();
-            ctx.moveTo(s.x, offsetY - 10);
-            ctx.lineTo(s.x, toScreen({ x, y: box.maxY }).y + 10);
-            ctx.stroke();
-            ctx.fillText(x, s.x - 6, offsetY - 16);
+          const grid = new Map();
+          for (const light of lights) {
+            const x = (fromA.get(light) - fromB.get(light) + side - 1) / 2;
+            grid.set(light, { x, y: fromA.get(light) - x });
           }
-          for (let y = Math.ceil(box.minY / step) * step; y <= box.maxY; y += step) {
-            const s = toScreen({ x: box.minX, y });
-            ctx.beginPath();
-            ctx.moveTo(offsetX - 10, s.y);
-            ctx.lineTo(toScreen({ x: box.maxX, y }).x + 10, s.y);
-            ctx.stroke();
-            ctx.fillText(y, offsetX - 40, s.y + 4);
+
+          const cornerDistances = corners.map(distancesFrom);
+          const middle = lights.find((light) => cornerDistances.every((d) => d.get(light) === side - 1));
+          const fromMiddle = distancesFrom(middle);
+
+          const isExample = lights.length === 9;
+          const anchors = isExample
+            ? [{ x: 11, y: 20 }, { x: 10, y: 22 }, { x: 12, y: 20 }]
+            : [{ x: 47, y: 30 }, { x: 29, y: 59 }, { x: 56, y: 35 }];
+          const target = isExample ? 7 : 2026;
+
+          const [g1, g2, g3] = [1, 2, 3].map((id) => grid.get(id));
+          const u = { x: g2.x - g1.x, y: g2.y - g1.y };
+          const v = { x: g3.x - g1.x, y: g3.y - g1.y };
+          const bigU = { x: anchors[1].x - anchors[0].x, y: anchors[1].y - anchors[0].y };
+          const bigV = { x: anchors[2].x - anchors[0].x, y: anchors[2].y - anchors[0].y };
+          const det = u.x * v.y - u.y * v.x;
+          const m = {
+            xx: (bigU.x * v.y - bigV.x * u.y) / det,
+            xy: (bigV.x * u.x - bigU.x * v.x) / det,
+            yx: (bigU.y * v.y - bigV.y * u.y) / det,
+            yy: (bigV.y * u.x - bigU.y * v.x) / det,
+          };
+          const world = new Map();
+          for (const light of lights) {
+            const g = grid.get(light);
+            const dx = g.x - g1.x;
+            const dy = g.y - g1.y;
+            world.set(light, { x: anchors[0].x + m.xx * dx + m.xy * dy, y: anchors[0].y + m.yx * dx + m.yy * dy });
           }
-        }
 
-        const screen = new Map(p.lights.map((light) => [light, toScreen(scene.pos(light))]));
+          const random = randomFrom(lights.length);
+          const tangled = new Map();
+          for (const light of lights) tangled.set(light, { x: random() * (side - 1), y: random() * (side - 1) });
 
-        ctx.strokeStyle = `rgba(0, 153, 0, ${p.side > 10 ? 0.35 : 0.8})`;
-        ctx.lineWidth = p.side > 10 ? 1 : 2;
-        ctx.beginPath();
-        for (const [a, b] of p.edges) {
-          ctx.moveTo(screen.get(a).x, screen.get(a).y);
-          ctx.lineTo(screen.get(b).x, screen.get(b).y);
-        }
-        ctx.stroke();
+          const edges = [];
+          for (const [a, others] of wires) {
+            for (const b of others) if (a < b) edges.push([a, b]);
+          }
 
-        const radius = Math.max(1.5, Math.min(14, scale * 0.2));
-        for (const light of p.lights) {
-          const s = screen.get(light);
-          ctx.fillStyle = scene.color(light);
+          const end = world.get(target);
+          return {
+            lights, edges, side, corners, cornerA, cornerB, fromA, fromB, grid, middle,
+            fromMiddle, anchors, target, world, tangled,
+            part1: middle,
+            part2: `${end.x},${end.y}`,
+          };
+        };
+
+        const puzzles = { example: solve(EXAMPLE) };
+        if (hasReal) puzzles.real = solve(realInput);
+        const answers = document.getElementById('answers');
+        answers.textContent = Object.entries(puzzles).map(([name, p]) => `${name}: part1=${p.part1} part2=${p.part2}`).join('; ');
+
+        const css = getComputedStyle(document.documentElement);
+        const colour = (name) => css.getPropertyValue(name).trim();
+        const rgb = (name) => [1, 3, 5].map((i) => parseInt(colour(name).slice(i, i + 2), 16));
+        const BLUE = rgb('--taxi-blue');
+        const GREEN = rgb('--taxi-green');
+        const AMBER = rgb('--amber');
+        const RED = rgb('--red');
+        const STROBE = rgb('--strobe');
+        const SIGN = colour('--sign');
+        const SIGN_INK = colour('--sign-ink');
+        const MUTED = colour('--muted');
+        const ASPHALT = colour('--asphalt');
+        const FONT = 'Overpass, "Helvetica Neue", Arial, sans-serif';
+
+        const mix = (a, b, t) => {
+          const step = Math.round(Math.max(0, Math.min(1, t)) * 16) / 16;
+          return a.map((value, i) => Math.round(value + (b[i] - value) * step));
+        };
+        const ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+        const lerp = (a, b, t) => a + (b - a) * t;
+        const lerpPoint = (a, b, t) => ({ x: lerp(a.x, b.x, t), y: lerp(a.y, b.y, t) });
+        const wave = (distance, reach, settled) => (distance > reach ? null : reach - distance < 1.5 ? STROBE : settled);
+        const taxiway = (p, l) => mix(BLUE, GREEN, p.fromA.get(l) / (2 * (p.side - 1)));
+
+        const canvas = document.getElementById('canvas');
+        const ctx = canvas.getContext('2d');
+        const sprites = new Map();
+        const sprite = (colourRgb, radius, ratio) => {
+          const key = `${colourRgb}/${radius}/${ratio}`;
+          if (sprites.has(key)) return sprites.get(key);
+          const size = Math.ceil(radius * 6 * ratio) * 2;
+          const glow = document.createElement('canvas');
+          glow.width = glow.height = size;
+          const g = glow.getContext('2d');
+          const gradient = g.createRadialGradient(size / 2, size / 2, 0, size / 2, size / 2, size / 2);
+          gradient.addColorStop(0, 'rgba(255,255,255,1)');
+          gradient.addColorStop(0.1, `rgba(${colourRgb},1)`);
+          gradient.addColorStop(0.18, `rgba(${colourRgb},0.45)`);
+          gradient.addColorStop(0.45, `rgba(${colourRgb},0.08)`);
+          gradient.addColorStop(1, `rgba(${colourRgb},0)`);
+          g.fillStyle = gradient;
+          g.fillRect(0, 0, size, size);
+          sprites.set(key, glow);
+          return glow;
+        };
+
+        const gridBox = (p) => ({ minX: 0, minY: 0, maxX: p.side - 1, maxY: p.side - 1 });
+        const worldBox = (p) => {
+          const box = { minX: Infinity, minY: Infinity, maxX: -Infinity, maxY: -Infinity };
+          for (const point of [...p.world.values(), ...p.grid.values()]) {
+            box.minX = Math.min(box.minX, point.x);
+            box.minY = Math.min(box.minY, point.y);
+            box.maxX = Math.max(box.maxX, point.x);
+            box.maxY = Math.max(box.maxY, point.y);
+          }
+          return box;
+        };
+        const lerpBox = (a, b, t) => ({ minX: lerp(a.minX, b.minX, t), minY: lerp(a.minY, b.minY, t), maxX: lerp(a.maxX, b.maxX, t), maxY: lerp(a.maxY, b.maxY, t) });
+
+        const draw = (p, scene) => {
+          const width = canvas.clientWidth;
+          const height = canvas.clientHeight;
+          const ratio = window.devicePixelRatio || 1;
+          if (canvas.width !== Math.round(width * ratio) || canvas.height !== Math.round(height * ratio)) {
+            canvas.width = Math.round(width * ratio);
+            canvas.height = Math.round(height * ratio);
+          }
+          ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+          ctx.clearRect(0, 0, width, height);
+
+          const box = scene.camera;
+          const pad = width < 520 ? 36 : 64;
+          const scale = Math.min((width - 2 * pad) / Math.max(1, box.maxX - box.minX), (height - 2 * pad) / Math.max(1, box.maxY - box.minY));
+          const offsetX = (width - (box.maxX - box.minX) * scale) / 2;
+          const offsetY = (height - (box.maxY - box.minY) * scale) / 2;
+          const toScreen = (point) => ({ x: offsetX + (point.x - box.minX) * scale, y: offsetY + (point.y - box.minY) * scale });
+
+          if (scene.axes) {
+            const step = p.side > 10 ? 10 : 1;
+            ctx.font = `13px ${FONT}`;
+            ctx.lineWidth = 1;
+            ctx.strokeStyle = 'rgba(154,167,184,0.12)';
+            ctx.fillStyle = MUTED;
+            for (let x = Math.ceil(box.minX / step) * step; x <= box.maxX; x += step) {
+              const s = toScreen({ x, y: box.minY });
+              ctx.beginPath();
+              ctx.moveTo(s.x, offsetY - 8);
+              ctx.lineTo(s.x, toScreen({ x, y: box.maxY }).y + 8);
+              ctx.stroke();
+              ctx.textAlign = 'center';
+              ctx.fillText(x, s.x, offsetY - 16);
+            }
+            for (let y = Math.ceil(box.minY / step) * step; y <= box.maxY; y += step) {
+              const s = toScreen({ x: box.minX, y });
+              ctx.beginPath();
+              ctx.moveTo(offsetX - 8, s.y);
+              ctx.lineTo(toScreen({ x: box.maxX, y }).x + 8, s.y);
+              ctx.stroke();
+              ctx.textAlign = 'right';
+              ctx.fillText(y, offsetX - 14, s.y + 4);
+            }
+            ctx.textAlign = 'start';
+          }
+
+          const screen = new Map(p.lights.map((light) => [light, toScreen(scene.pos(light))]));
+          ctx.strokeStyle = p.side > 10 ? 'rgba(140,165,200,0.14)' : 'rgba(140,165,200,0.45)';
+          ctx.lineWidth = p.side > 10 ? 1 : 2;
           ctx.beginPath();
-          ctx.arc(s.x, s.y, radius, 0, 2 * Math.PI);
-          ctx.fill();
-        }
+          for (const [a, b] of p.edges) {
+            ctx.moveTo(screen.get(a).x, screen.get(a).y);
+            ctx.lineTo(screen.get(b).x, screen.get(b).y);
+          }
+          ctx.stroke();
 
-        if (p.side <= 7) {
-          ctx.fillStyle = '#0f0f23';
-          ctx.font = `bold ${Math.round(radius * 1.2)}px Menlo, monospace`;
-          ctx.textAlign = 'center';
-          ctx.textBaseline = 'middle';
+          const radius = Math.round(Math.max(1.5, Math.min(10, scale * 0.14)) * 2) / 2;
+          ctx.fillStyle = '#2a3442';
           for (const light of p.lights) {
+            if (scene.colour(light)) continue;
             const s = screen.get(light);
-            ctx.fillText(light, s.x, s.y + 1);
+            ctx.beginPath();
+            ctx.arc(s.x, s.y, radius * 0.7, 0, 2 * Math.PI);
+            ctx.fill();
           }
-          ctx.textAlign = 'start';
-          ctx.textBaseline = 'alphabetic';
-        }
+          ctx.globalCompositeOperation = 'lighter';
+          for (const light of p.lights) {
+            const lit = scene.colour(light);
+            if (!lit) continue;
+            const s = screen.get(light);
+            const glow = sprite(lit, radius, ratio);
+            const size = glow.width / ratio;
+            ctx.drawImage(glow, s.x - size / 2, s.y - size / 2, size, size);
+          }
+          ctx.globalCompositeOperation = 'source-over';
 
-        for (const ghost of scene.ghosts || []) {
-          const s = toScreen(ghost);
-          ctx.strokeStyle = '#ffff66';
+          if (p.side <= 7) {
+            ctx.font = `600 14px ${FONT}`;
+            ctx.fillStyle = MUTED;
+            ctx.textAlign = 'center';
+            for (const light of p.lights) {
+              const s = screen.get(light);
+              ctx.fillText(light, s.x, s.y + radius * 3 + 12);
+            }
+            ctx.textAlign = 'start';
+          }
+
+          ctx.setLineDash([5, 5]);
+          ctx.strokeStyle = SIGN;
           ctx.lineWidth = 2;
-          ctx.setLineDash([4, 4]);
-          ctx.beginPath();
-          ctx.arc(s.x, s.y, radius + 8, 0, 2 * Math.PI);
-          ctx.stroke();
+          for (const ghost of scene.ghosts || []) {
+            const s = toScreen(ghost);
+            ctx.beginPath();
+            ctx.arc(s.x, s.y, radius * 2 + 8, 0, 2 * Math.PI);
+            ctx.stroke();
+          }
           ctx.setLineDash([]);
-        }
 
-        for (const mark of scene.marks || []) {
-          const s = screen.get(mark.light);
-          ctx.strokeStyle = '#ffff66';
-          ctx.lineWidth = 2;
-          ctx.beginPath();
-          ctx.arc(s.x, s.y, radius + 4 + (mark.pulse || 0) * 6, 0, 2 * Math.PI);
-          ctx.stroke();
-          if (mark.text) {
-            ctx.font = '14px Menlo, monospace';
-            const textWidth = ctx.measureText(mark.text).width;
-            const textX = Math.min(width - textWidth - 8, Math.max(8, s.x + radius + 10));
-            ctx.fillStyle = 'rgba(15, 15, 35, 0.85)';
-            ctx.fillRect(textX - 4, s.y - radius - 26, textWidth + 8, 20);
-            ctx.fillStyle = '#ffff66';
-            ctx.fillText(mark.text, textX, s.y - radius - 11);
+          ctx.font = `800 14px ${FONT}`;
+          for (const mark of scene.marks || []) {
+            const s = screen.get(mark.light);
+            const w = ctx.measureText(mark.text).width + 16;
+            const h = 26;
+            const x = Math.min(width - w - 8, Math.max(8, s.x + radius + 10));
+            const y = Math.max(8, Math.min(height - h - 8, s.y - h - radius - 8));
+            ctx.strokeStyle = SIGN;
+            ctx.lineWidth = 1.5;
+            ctx.beginPath();
+            ctx.moveTo(s.x, s.y);
+            ctx.lineTo(x, y + h);
+            ctx.stroke();
+            if (mark.sign === 'location') {
+              ctx.lineWidth = 2.5;
+              ctx.beginPath();
+              ctx.arc(s.x, s.y, radius * 2.5 + 6, 0, 2 * Math.PI);
+              ctx.stroke();
+            }
+            ctx.fillStyle = mark.sign === 'location' ? SIGN_INK : SIGN;
+            ctx.fillRect(x, y, w, h);
+            if (mark.sign === 'location') {
+              ctx.lineWidth = 2;
+              ctx.strokeRect(x + 1, y + 1, w - 2, h - 2);
+            }
+            ctx.fillStyle = mark.sign === 'location' ? SIGN : SIGN_INK;
+            ctx.fillText(mark.text, x + 8, y + 18);
           }
-        }
-      };
+        };
 
-      const phases = [
-        {
-          title: 'The knot',
-          text: () => 'The manual only says which light has a wire to which. Put every light on a random spot and you get a knot.',
-          seconds: 2,
-          scene: (p) => ({ camera: gridBox(p), pos: (l) => p.tangled.get(l), color: () => '#cccccc' }),
-        },
-        {
-          title: 'Find the corners',
-          text: () => 'A corner light has only 2 wires. There are exactly 4 of them.',
-          seconds: 2,
-          scene: (p, t) => ({
-            camera: gridBox(p),
-            pos: (l) => p.tangled.get(l),
-            color: (l) => (p.corners.includes(l) ? '#ffff66' : dim),
-            marks: p.corners.map((light) => ({ light, pulse: Math.sin(t * Math.PI * 4) * 0.5 + 0.5 })),
-          }),
-        },
-        {
-          title: 'Walk out from corner A (BFS)',
-          text: (p) => `Colour every light by its number of wire steps from corner A. One step is one ring. The far corner is ${2 * (p.side - 1)} steps away.`,
-          seconds: 3,
-          scene: (p, t) => {
-            const reach = t * 2 * (p.side - 1);
-            return {
+        const phases = [
+          {
+            title: 'The knot',
+            text: () => 'The manual only says which light has a wire to which. Put every light on a random spot and you get a knot.',
+            seconds: 2,
+            scene: (p) => ({ camera: gridBox(p), pos: (l) => p.tangled.get(l), colour: () => AMBER }),
+          },
+          {
+            title: 'Find the corners',
+            text: () => 'A corner light has only 2 wires. Exactly 4 lights do. They blink red, like the lights on top of a tower.',
+            seconds: 2.5,
+            scene: (p, t) => ({
               camera: gridBox(p),
               pos: (l) => p.tangled.get(l),
-              color: (l) => (p.fromA.get(l) <= reach ? hue(p.fromA.get(l), 2 * (p.side - 1)) : dim),
-              marks: [{ light: p.cornerA, text: 'A' }],
-            };
+              colour: (l) => (p.corners.includes(l) && Math.sin(t * Math.PI * 7) > -0.2 ? RED : null),
+            }),
           },
-        },
-        {
-          title: 'Walk out from corner B (BFS)',
-          text: (p) => `Do the same from corner B. B is the corner next to A: one side away, so ${p.side - 1} steps.`,
-          seconds: 3,
-          scene: (p, t) => {
-            const reach = t * 2 * (p.side - 1);
-            return {
+          {
+            title: 'Walk out from corner A',
+            text: (p) => `BFS: a white wave leaves corner A one wire step at a time, like runway flash lights. Each light keeps its step count. The far corner is ${2 * (p.side - 1)} steps away.`,
+            seconds: 3.5,
+            scene: (p, t) => ({
               camera: gridBox(p),
               pos: (l) => p.tangled.get(l),
-              color: (l) => (p.fromB.get(l) <= reach ? hue(p.fromB.get(l), 2 * (p.side - 1)) : dim),
-              marks: [{ light: p.cornerA, text: 'A' }, { light: p.cornerB, text: 'B' }],
-            };
+              colour: (l) => wave(p.fromA.get(l), t * (2 * (p.side - 1) + 2), BLUE),
+              marks: [{ light: p.cornerA, text: 'A', sign: 'location' }],
+            }),
           },
-        },
-        {
-          title: 'Untangle',
-          text: () => 'Two distances give each light its spot: x = (a - b + n - 1) / 2 and y = a - x. Every light moves there. The colours are the steps from A.',
-          seconds: 3.5,
-          scene: (p, t) => ({
-            camera: gridBox(p),
-            pos: (l) => lerpPoint(p.tangled.get(l), p.grid.get(l), ease(t)),
-            color: (l) => hue(p.fromA.get(l), 2 * (p.side - 1)),
-            marks: [{ light: p.cornerA, text: 'A' }, { light: p.cornerB, text: 'B' }],
-          }),
-        },
-        {
-          title: 'Part 1: the middle',
-          text: (p) => `A ripple from the middle reaches all 4 corners at the same step (${p.side - 1}). No other light does that. Part 1 answer: ${p.middle}.`,
-          seconds: 3,
-          scene: (p, t) => {
-            const reach = t * (p.side - 1);
-            return {
+          {
+            title: 'Walk out from corner B',
+            text: (p) => `The same from corner B, the corner next to A. It is one side away: ${p.side - 1} steps. Now every light knows two numbers, a and b.`,
+            seconds: 3.5,
+            scene: (p, t) => ({
               camera: gridBox(p),
+              pos: (l) => p.tangled.get(l),
+              colour: (l) => wave(p.fromB.get(l), t * (2 * (p.side - 1) + 2), GREEN),
+              marks: [{ light: p.cornerA, text: 'A', sign: 'direction' }, { light: p.cornerB, text: 'B', sign: 'location' }],
+            }),
+          },
+          {
+            title: 'Untangle',
+            text: () => 'Two numbers give each light its spot: x = (a - b + n - 1) / 2 and y = a - x. Every light rolls to its spot, and the knot becomes a lit airfield.',
+            seconds: 4,
+            scene: (p, t) => ({
+              camera: gridBox(p),
+              pos: (l) => lerpPoint(p.tangled.get(l), p.grid.get(l), ease(t)),
+              colour: (l) => taxiway(p, l),
+              marks: [{ light: p.cornerA, text: 'A', sign: 'direction' }, { light: p.cornerB, text: 'B', sign: 'direction' }],
+            }),
+          },
+          {
+            title: 'Part 1: the middle',
+            text: (p) => `A wave from the middle light reaches all 4 corners at the same step, ${p.side - 1}. No other light can do that. The middle is light ${p.middle}.`,
+            seconds: 3,
+            reveals: 1,
+            scene: (p, t) => {
+              const reach = t * (p.side + 1);
+              return {
+                camera: gridBox(p),
+                pos: (l) => p.grid.get(l),
+                colour: (l) => (p.corners.includes(l) && reach >= p.side - 1 ? RED : wave(p.fromMiddle.get(l), reach, mix(AMBER, BLUE, p.fromMiddle.get(l) / (p.side - 1)))),
+                marks: [{ light: p.middle, text: `Light ${p.middle}`, sign: 'location' }],
+              };
+            },
+          },
+          {
+            title: 'Part 2: three fixed lights',
+            text: () => 'Lights 1, 2 and 3 must stand on given spots, the dashed rings. The grid still faces the wrong way.',
+            seconds: 2.5,
+            reveals: 1,
+            scene: (p, t) => ({
+              camera: lerpBox(gridBox(p), worldBox(p), ease(t)),
+              axes: true,
               pos: (l) => p.grid.get(l),
-              color: (l) => (p.fromMiddle.get(l) <= reach ? hue(p.fromMiddle.get(l), p.side - 1) : dim),
-              marks: [
-                { light: p.middle, text: t > 0.99 ? `middle = ${p.middle}` : '' },
-                ...(t > 0.99 ? p.corners.map((light) => ({ light })) : []),
-              ],
-            };
+              colour: (l) => ([1, 2, 3].includes(l) ? STROBE : taxiway(p, l)),
+              ghosts: p.anchors,
+              marks: [1, 2, 3].map((light, i) => ({ light, text: `${light} to ${p.anchors[i].x},${p.anchors[i].y}`, sign: 'direction' })),
+            }),
           },
-        },
-        {
-          title: 'Part 2: the anchors',
-          text: () => 'Lights 1, 2 and 3 must sit on given spots (the dashed rings). The grid still faces the wrong way.',
-          seconds: 2.5,
-          scene: (p, t) => ({
-            camera: lerpBox(gridBox(p), worldBox(p), ease(t)),
-            axes: true,
-            pos: (l) => p.grid.get(l),
-            color: (l) => ([1, 2, 3].includes(l) ? '#ffff66' : hue(p.fromA.get(l), 2 * (p.side - 1))),
-            ghosts: p.anchors,
-            marks: [1, 2, 3].map((light, i) => ({ light, text: `${light} -> ${p.anchors[i].x},${p.anchors[i].y}` })),
-          }),
-        },
-        {
-          title: 'Turn and flip into place',
-          text: () => 'A 2 by 2 table, solved from the steps 1 to 2 and 1 to 3, moves every light to its spot in the world.',
-          seconds: 3.5,
-          scene: (p, t) => ({
-            camera: worldBox(p),
-            axes: true,
-            pos: (l) => lerpPoint(p.grid.get(l), p.world.get(l), ease(t)),
-            color: (l) => ([1, 2, 3].includes(l) ? '#ffff66' : hue(p.fromA.get(l), 2 * (p.side - 1))),
-            ghosts: p.anchors,
-            marks: [1, 2, 3].map((light) => ({ light, text: `${light}` })),
-          }),
-        },
-        {
-          title: (p) => `Part 2: light ${p.target}`,
-          text: (p) => `Light ${p.target} lands on ${p.part2}. Part 2 answer: ${p.part2}.`,
-          seconds: 2,
-          scene: (p, t) => ({
-            camera: worldBox(p),
-            axes: true,
-            pos: (l) => p.world.get(l),
-            color: (l) => (l === p.target ? '#ffff66' : hue(p.fromA.get(l), 2 * (p.side - 1))),
-            ghosts: p.anchors,
-            marks: [{ light: p.target, text: `${p.target} -> ${p.part2}`, pulse: Math.sin(t * Math.PI * 4) * 0.5 + 0.5 }],
-          }),
-        },
-      ];
+          {
+            title: 'Turn and flip into place',
+            text: () => 'A 2 by 2 table, solved from the steps 1 to 2 and 1 to 3, moves every light at once. Lights 1, 2 and 3 land in their rings.',
+            seconds: 4,
+            reveals: 1,
+            scene: (p, t) => ({
+              camera: worldBox(p),
+              axes: true,
+              pos: (l) => lerpPoint(p.grid.get(l), p.world.get(l), ease(t)),
+              colour: (l) => ([1, 2, 3].includes(l) ? STROBE : taxiway(p, l)),
+              ghosts: p.anchors,
+              marks: [1, 2, 3].map((light) => ({ light, text: `${light}`, sign: 'direction' })),
+            }),
+          },
+          {
+            title: (p) => `Part 2: light ${p.target}`,
+            text: (p) => `Light ${p.target} stands on ${p.part2}. That is the answer to part 2.`,
+            seconds: 2,
+            reveals: 2,
+            scene: (p, t) => ({
+              camera: worldBox(p),
+              axes: true,
+              pos: (l) => p.world.get(l),
+              colour: (l) => (l === p.target ? (Math.sin(t * Math.PI * 6) > -0.4 ? STROBE : null) : mix(taxiway(p, l), [20, 30, 45], 0.5)),
+              ghosts: p.anchors,
+              marks: [{ light: p.target, text: `${p.target} at ${p.part2}`, sign: 'location' }],
+            }),
+          },
+        ];
+        answers.dataset.steps = phases.length;
 
-      document.getElementById('answers').dataset.steps = phases.length;
+        const holdSeconds = 1.2;
+        const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const state = { puzzle: hasReal ? 'real' : 'example', phase: 0, time: 0, playing: !reducedMotion, speed: 1 };
 
-      const holdSeconds = 1.2;
-      const state = { puzzle: hasReal ? 'real' : 'example', phase: 0, time: 0, playing: true, speed: 1 };
+        const signs = document.getElementById('signs');
+        signs.innerHTML = phases.map((_, i) => `<button data-step="${i}">${i + 1}</button>`).join('');
+        const goTo = (phase) => {
+          state.phase = Math.max(0, Math.min(phases.length - 1, phase));
+          state.time = reducedMotion ? phases[state.phase].seconds : 0;
+        };
+        signs.onclick = (event) => {
+          if (event.target.dataset.step) goTo(Number(event.target.dataset.step));
+        };
 
-      const steps = document.getElementById('steps');
-      phases.forEach((_, i) => {
-        const dot = document.createElement('span');
-        dot.onclick = () => goTo(i);
-        steps.appendChild(dot);
-      });
-
-      const goTo = (phase) => {
-        state.phase = Math.max(0, Math.min(phases.length - 1, phase));
-        state.time = 0;
-      };
-      const choose = (puzzle) => {
-        state.puzzle = puzzle;
-        goTo(0);
-        state.playing = true;
-      };
-
-      document.getElementById('example').onclick = () => choose('example');
-      document.getElementById('real').onclick = () => choose('real');
-      document.getElementById('real').disabled = !hasReal;
-      document.getElementById('prev').onclick = () => goTo(state.phase - 1);
-      document.getElementById('next').onclick = () => goTo(state.phase + 1);
-      document.getElementById('play').onclick = () => {
-        if (!state.playing && state.phase === phases.length - 1) goTo(0);
-        state.playing = !state.playing;
-      };
-      document.getElementById('speed').oninput = (event) => (state.speed = Number(event.target.value));
-      document.addEventListener('keydown', (event) => {
-        if (event.key === ' ') document.getElementById('play').click();
-        if (event.key === 'ArrowLeft') goTo(state.phase - 1);
-        if (event.key === 'ArrowRight') goTo(state.phase + 1);
-      });
-
-      const jump = location.hash.match(/^#(example)?(\d+)$/);
-      if (jump) {
-        if (jump[1]) state.puzzle = 'example';
-        goTo(Number(jump[2]) - 1);
-        state.time = phases[state.phase].seconds;
-        state.playing = false;
-      }
-
-      let last = performance.now();
-      const frame = (now) => {
-        const seconds = Math.min(0.1, (now - last) / 1000);
-        last = now;
-        const phase = phases[state.phase];
-        if (state.playing) {
-          state.time += seconds * state.speed;
-          if (state.time > phase.seconds + holdSeconds) {
-            if (state.phase < phases.length - 1) goTo(state.phase + 1);
-            else state.playing = false;
+        const choose = (puzzle) => {
+          state.puzzle = puzzle;
+          goTo(0);
+          state.playing = !reducedMotion;
+        };
+        document.getElementById('example').onclick = () => choose('example');
+        document.getElementById('real').onclick = () => choose('real');
+        document.getElementById('real').disabled = !hasReal;
+        document.getElementById('prev').onclick = () => goTo(state.phase - 1);
+        document.getElementById('next').onclick = () => goTo(state.phase + 1);
+        document.getElementById('play').onclick = () => {
+          if (!state.playing && state.phase === phases.length - 1) goTo(0);
+          state.playing = !state.playing;
+        };
+        document.getElementById('speed').oninput = (event) => {
+          state.speed = Number(event.target.value);
+          document.getElementById('speedValue').textContent = `${state.speed}×`;
+        };
+        document.addEventListener('keydown', (event) => {
+          if (event.target.tagName === 'INPUT') return;
+          if (event.key === ' ') {
+            event.preventDefault();
+            document.getElementById('play').click();
           }
+          if (event.key === 'ArrowLeft') goTo(state.phase - 1);
+          if (event.key === 'ArrowRight') goTo(state.phase + 1);
+        });
+
+        const jump = location.hash.match(/^#(example)?(\d+)$/);
+        if (jump) {
+          if (jump[1]) state.puzzle = 'example';
+          goTo(Number(jump[2]) - 1);
+          state.time = phases[state.phase].seconds;
+          state.playing = false;
         }
 
-        const p = puzzles[state.puzzle];
-        const current = phases[state.phase];
-        const t = Math.min(1, state.time / current.seconds);
-        draw(p, current.scene(p, t));
+        let last = performance.now();
+        const frame = (now) => {
+          const seconds = Math.min(0.1, (now - last) / 1000);
+          last = now;
+          if (state.playing) {
+            state.time += seconds * state.speed;
+            if (state.time > phases[state.phase].seconds + holdSeconds) {
+              if (state.phase < phases.length - 1) goTo(state.phase + 1);
+              else state.playing = false;
+            }
+          }
 
-        const title = typeof current.title === 'function' ? current.title(p) : current.title;
-        document.getElementById('title').textContent = `${state.phase + 1}/${phases.length} ${title}`;
-        document.getElementById('text').textContent = current.text(p);
-        document.getElementById('play').innerHTML = state.playing ? '&#9208;' : '&#9654;';
-        document.getElementById('example').classList.toggle('active', state.puzzle === 'example');
-        document.getElementById('real').classList.toggle('active', state.puzzle === 'real');
-        [...steps.children].forEach((dot, i) => {
-          dot.className = i < state.phase ? 'done' : i === state.phase ? 'now' : '';
-        });
+          const p = puzzles[state.puzzle];
+          const current = phases[state.phase];
+          draw(p, current.scene(p, Math.min(1, state.time / current.seconds)));
+
+          const reached = phases.slice(0, state.phase + 1).reduce((most, phase) => Math.max(most, phase.reveals || 0), 0);
+          document.getElementById('title').textContent = typeof current.title === 'function' ? current.title(p) : current.title;
+          document.getElementById('text').textContent = current.text(p);
+          document.getElementById('lights').textContent = p.lights.length.toLocaleString('en');
+          document.getElementById('grid').textContent = `${p.side} × ${p.side}`;
+          document.getElementById('part1').textContent = p.part1;
+          document.getElementById('part2Label').textContent = `Part 2, light ${p.target} at`;
+          document.getElementById('part2').textContent = p.part2;
+          document.getElementById('answer1').classList.toggle('reached', reached >= 1);
+          document.getElementById('answer2').classList.toggle('reached', reached >= 2);
+          document.getElementById('play').textContent = state.playing ? 'Pause' : 'Play';
+          document.getElementById('example').classList.toggle('on', state.puzzle === 'example');
+          document.getElementById('real').classList.toggle('on', state.puzzle === 'real');
+          [...signs.children].forEach((sign, i) => {
+            sign.className = i < state.phase ? 'done' : i === state.phase ? 'now' : '';
+            sign.setAttribute('aria-label', `Step ${i + 1}`);
+          });
+          requestAnimationFrame(frame);
+        };
         requestAnimationFrame(frame);
-      };
-      requestAnimationFrame(frame);
+      }
     </script>
   </body>
 </html>

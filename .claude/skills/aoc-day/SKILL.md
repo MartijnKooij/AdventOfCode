@@ -67,20 +67,21 @@ unfolds, a simulation over time. For those, build an animated **visual** of the 
 can watch the idea from step 5 work. A puzzle of pure arithmetic or parsing has no picture: say so
 in one line at the hand-over.
 
-- Write `<year>/src/dayXX/visual.html`: one self-contained page (canvas, plain JS, no packages, no
-  network). It replays the solve as named steps, each with a one-line caption, and has play/pause,
-  previous/next, a speed control and a switch between the example and the real input. The link
-  `#<step>` (or `#example<step>`) opens a step paused at its end.
+- Read [`VISUAL.md`](VISUAL.md) first: it sets the design bar. The page is designed, not just drawn.
+- Write `<year>/src/dayXX/visual.html`: one self-contained page (canvas, plain JS, no packages; a
+  Google Font with a fallback is the only network use). It replays the solve as named steps, each
+  with a one-line caption, and has play/pause, previous/next, a speed control and a switch between
+  the example and the real input. The link `#<step>` (or `#example<step>`) opens a step paused at
+  its end.
 - The page gets the real input from the literal `'__AOC_INPUT__'`, which
   `node scripts/aoc.mjs visual <day> [year]` fills in to make `visual.temp.html`.
 - The page solves both inputs itself and writes `example: part1=… part2=…; real: …` into
   `<output id="answers">`, with the number of steps in `data-steps`.
 - In the part 2 pass, add the part 2 steps to the same page.
 
-`2026/src/day06/visual.html` is the first example: the tangled grid unfolds, then flips into place.
-
 Done when `visual` prints page answers equal to the run results and `Console: no messages`, and you
-looked at each `visual-<step>.temp.png` it saved and each shows what its caption says.
+looked at each `visual-<step>.temp.png` it saved: each shows what its caption says, and the page
+meets the brief in `VISUAL.md`.
 
 ## 7. Hand over
 
