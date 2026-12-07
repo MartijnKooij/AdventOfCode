@@ -1,14 +1,14 @@
 {
-  "nodeCount": 82,
-  "edgeCount": 122,
+  "nodeCount": 94,
+  "edgeCount": 142,
   "languages": [
     "typescript"
   ],
-  "totalCount": 82,
+  "totalCount": 94,
   "readyCount": 0,
   "staleCount": 0,
   "dirty": false,
   "syncing": false,
-  "syncedAt": "2026-12-07T06:53:50.764Z",
-  "lastFile": "VISUAL.md"
+  "syncedAt": "2026-12-07T07:13:59.228Z",
+  "lastFile": "click.mjs"
 }

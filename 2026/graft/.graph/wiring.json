@@ -1,8 +1,8 @@
 {
   "meta": {
     "version": 1,
-    "nodeCount": 82,
-    "edgeCount": 122,
+    "nodeCount": 94,
+    "edgeCount": 142,
     "languages": [
       "typescript"
     ],
@@ -495,6 +495,175 @@
       "exported": false,
       "origin": "ast",
       "body_hash": "ed9e7503b5c27184b4cb9d3523a4f223740d24a26c71957fd7a10d78a467d3a9",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "src/day07/index.ts",
+      "name": "index.ts",
+      "kind": "file",
+      "path": "src/day07/index.ts",
+      "span": "L1-L225",
+      "signature": null,
+      "exported": true,
+      "origin": "ast",
+      "body_hash": "d0b8222f7530c9b4f7302eb14990ae0b71e001409dae72247687759445d10316",
+      "chars": 6199,
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "src/day07/index.ts#apply",
+      "name": "apply",
+      "kind": "function",
+      "path": "src/day07/index.ts",
+      "span": "L43-L52",
+      "signature": "apply = (rule: Rule, known: Map<string, Point>): Point | undefined",
+      "exported": false,
+      "origin": "ast",
+      "body_hash": "baa10b5f8cc97115e6a84e1ad44e47a454fcba51828c7a293450a7c6df4b7c26",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "src/day07/index.ts#locateAll",
+      "name": "locateAll",
+      "kind": "function",
+      "path": "src/day07/index.ts",
+      "span": "L54-L69",
+      "signature": "locateAll = (rules: Rule[])",
+      "exported": false,
+      "origin": "ast",
+      "body_hash": "91525be2451aa3c99a3ad47becc64eacf213333cd82f3ed839d4006afea9f468",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "src/day07/index.ts#parseInput",
+      "name": "parseInput",
+      "kind": "function",
+      "path": "src/day07/index.ts",
+      "span": "L10-L41",
+      "signature": "parseInput = (rawInput: string)",
+      "exported": false,
+      "origin": "ast",
+      "body_hash": "e2fd9ca12f0e34083e486c246a1bfe77e16a483da6858270d698df416674daeb",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "src/day07/index.ts#part1",
+      "name": "part1",
+      "kind": "function",
+      "path": "src/day07/index.ts",
+      "span": "L71-L76",
+      "signature": "part1 = (rawInput: string)",
+      "exported": false,
+      "origin": "ast",
+      "body_hash": "7d1a029cf34408bcf90ba809a101400c86c2e44b77786cab01148aaf2b135564",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "src/day07/index.ts#part2",
+      "name": "part2",
+      "kind": "function",
+      "path": "src/day07/index.ts",
+      "span": "L158-L162",
+      "signature": "part2 = (rawInput: string)",
+      "exported": false,
+      "origin": "ast",
+      "body_hash": "c3176a32eca13cb6998babb256bc96656ec43345543cdbf758fbadb6196227f5",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "src/day07/index.ts#Point",
+      "name": "Point",
+      "kind": "type",
+      "path": "src/day07/index.ts",
+      "span": "L3-L3",
+      "signature": "type Point = { x: number; y: number };",
+      "exported": false,
+      "origin": "ast",
+      "body_hash": "ed9e7503b5c27184b4cb9d3523a4f223740d24a26c71957fd7a10d78a467d3a9",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "src/day07/index.ts#Rule",
+      "name": "Rule",
+      "kind": "type",
+      "path": "src/day07/index.ts",
+      "span": "L5-L8",
+      "signature": "type Rule = | { name: string; kind: 'at'; point: Point } | { name: string; kind: 'offset'; from: string; dx: number; dy: number } | { name: string; kind: 'between'; a: string; b: string };",
+      "exported": false,
+      "origin": "ast",
+      "body_hash": "03618617dab6503882e6467044d918328884a7b7b306c48fef57d7e80e30a784",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "src/day07/index.ts#solveFor",
+      "name": "solveFor",
+      "kind": "function",
+      "path": "src/day07/index.ts",
+      "span": "L122-L156",
+      "signature": "solveFor = (rules: Rule[], name: string): Point | undefined",
+      "exported": false,
+      "origin": "ast",
+      "body_hash": "bb29a1f7af165e68b52f44cf567d64ac343929883d07055ec30924a773d1a0dc",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "src/day07/index.ts#solveFor.clean",
+      "name": "clean",
+      "kind": "function",
+      "path": "src/day07/index.ts",
+      "span": "L154-L154",
+      "signature": "clean = (value: number)",
+      "exported": false,
+      "origin": "ast",
+      "body_hash": "2ae4ab067034634927b4d69f96905d6f04b79d97b5c153a9ab0ee15d1124da29",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "src/day07/index.ts#toEquations",
+      "name": "toEquations",
+      "kind": "function",
+      "path": "src/day07/index.ts",
+      "span": "L80-L120",
+      "signature": "toEquations = (rules: Rule[])",
+      "exported": false,
+      "origin": "ast",
+      "body_hash": "cc03e4c9fc2b4323cf19eb15fc30289302342a64f8540dd9a8633a6557f748e8",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "src/day07/index.ts#toEquations.column",
+      "name": "column",
+      "kind": "function",
+      "path": "src/day07/index.ts",
+      "span": "L82-L85",
+      "signature": "column = (name: string)",
+      "exported": false,
+      "origin": "ast",
+      "body_hash": "576a03b6b555cce16c17149ba747b7754236b1b6a326cd574ab1de3cd1819435",
       "summary_state": "pending",
       "summary": null,
       "crux": null
@@ -1579,6 +1748,126 @@
       "source": "src/day06/index.ts#part2",
       "target": "src/day06/index.ts#parseInput",
       "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "src/day07/index.ts",
+      "target": "src/day07/index.ts#apply",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "src/day07/index.ts",
+      "target": "src/day07/index.ts#locateAll",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "src/day07/index.ts",
+      "target": "src/day07/index.ts#parseInput",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "src/day07/index.ts",
+      "target": "src/day07/index.ts#part1",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "src/day07/index.ts",
+      "target": "src/day07/index.ts#part2",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "src/day07/index.ts",
+      "target": "src/day07/index.ts#Point",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "src/day07/index.ts",
+      "target": "src/day07/index.ts#Rule",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "src/day07/index.ts",
+      "target": "src/day07/index.ts#solveFor",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "src/day07/index.ts",
+      "target": "src/day07/index.ts#toEquations",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "src/day07/index.ts",
+      "target": "aocrunner",
+      "relation": "imports",
+      "confidence": "extracted"
+    },
+    {
+      "source": "src/day07/index.ts#locateAll",
+      "target": "src/day07/index.ts#apply",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "src/day07/index.ts#part1",
+      "target": "src/day07/index.ts#locateAll",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "src/day07/index.ts#part1",
+      "target": "src/day07/index.ts#parseInput",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "src/day07/index.ts#part2",
+      "target": "src/day07/index.ts#parseInput",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "src/day07/index.ts#part2",
+      "target": "src/day07/index.ts#solveFor",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "src/day07/index.ts#solveFor",
+      "target": "src/day07/index.ts#solveFor.clean",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "src/day07/index.ts#solveFor",
+      "target": "src/day07/index.ts#toEquations",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "src/day07/index.ts#solveFor",
+      "target": "src/day07/index.ts#solveFor.clean",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "src/day07/index.ts#toEquations",
+      "target": "src/day07/index.ts#toEquations.column",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "src/day07/index.ts#toEquations",
+      "target": "src/day07/index.ts#toEquations.column",
+      "relation": "contains",
       "confidence": "extracted"
     },
     {

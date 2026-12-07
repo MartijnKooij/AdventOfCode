@@ -1,0 +1,741 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Lava Flows</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@400;600;800&display=swap" rel="stylesheet" />
+    <style>
+      :root{color-scheme:dark;--basalt:#110c0b;--panel:#1a1311;--rule:#3a2a24;--ink:#f6ece4;--muted:#b4a194;--contour:#ff7a3c;--hot:#fff1cf;--lava:#ff6a1a;--ember:#a8291a;--steel:#9fe6ff;--ash:#8a7d75}
+      *{box-sizing:border-box;min-width:0}
+      html,body{height:100%;margin:0}
+      body{background:var(--basalt);color:var(--ink);font:16px/1.5 'Barlow Semi Condensed','Arial Narrow',Arial,sans-serif;overflow-x:clip}
+      .app{height:100%;display:grid;grid-template-rows:auto minmax(320px,1fr) auto}
+      .band{padding:18px max(4vw,16px)}
+      .top{display:flex;flex-wrap:wrap;gap:16px 40px;align-items:end;justify-content:space-between;border-bottom:1px solid var(--rule)}
+      h1{margin:0;font-size:clamp(32px,4vw,44px);font-weight:800;line-height:1.05;letter-spacing:-.01em}
+      .name p{margin:6px 0 0;color:var(--muted)}
+      .figures{display:grid;grid-template-columns:repeat(4,max-content);gap:4px 28px;margin:0}
+      .figures .answer dd{min-width:6.6em}
+      .figures div{display:flex;flex-direction:column}
+      .figures dt{color:var(--muted);font-size:14px}
+      .figures dd{margin:0;font-size:28px;font-weight:800;line-height:1.1;white-space:nowrap;font-variant-numeric:tabular-nums}
+      .figures .answer dd{color:var(--muted)}
+      .figures .answer.reached dd{color:var(--steel)}
+      .fig{position:relative;min-height:320px;background:radial-gradient(ellipse at 50% 55%,#1d1210 0%,var(--basalt) 70%)}
+      .fig>canvas{position:absolute;inset:0;width:100%;height:100%}
+      .bottom{display:flex;flex-direction:column;gap:12px;padding-block:14px 18px;border-top:1px solid var(--rule);background:var(--panel)}
+      .bar{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between}
+      .steps{display:flex;flex-wrap:wrap;gap:6px}
+      .steps button{min-width:34px;height:32px;padding:0 8px;border:2px solid var(--rule);border-radius:16px;background:transparent;color:var(--muted);font:800 16px 'Barlow Semi Condensed',Arial,sans-serif;cursor:pointer}
+      .steps button.done{background:var(--ember);border-color:var(--ember);color:var(--ink)}
+      .steps button.now{background:var(--lava);border-color:var(--lava);color:var(--basalt)}
+      .steps button:hover{border-color:var(--lava)}
+      h2{margin:0;font-size:24px;font-weight:800;line-height:1.15}
+      #text{margin:4px 0 0;max-width:90ch;color:var(--ink);min-height:3em}
+      .controls{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:end}
+      .seg{display:flex;border:1px solid var(--rule)}
+      button.ctl{height:44px;padding:0 16px;border:1px solid var(--rule);background:var(--basalt);color:var(--ink);font:600 16px 'Barlow Semi Condensed',Arial,sans-serif;cursor:pointer}
+      .seg button.ctl{border:0}
+      button.ctl:hover:not(:disabled){border-color:var(--lava);color:var(--lava)}
+      button.ctl:focus-visible,.steps button:focus-visible,input:focus-visible{outline:2px solid var(--steel);outline-offset:2px}
+      button.ctl.on{background:var(--lava);color:var(--basalt)}
+      button.ctl:disabled{opacity:.4;cursor:default}
+      button.play{min-width:96px;border-color:var(--lava);color:var(--lava)}
+      .speed{display:flex;gap:10px;align-items:center;color:var(--muted);font-size:14px}
+      .speed output{min-width:3ch;color:var(--ink);font-variant-numeric:tabular-nums}
+      input[type=range]{appearance:none;width:96px;height:44px;background:transparent;cursor:pointer}
+      input[type=range]::-webkit-slider-runnable-track{height:4px;background:linear-gradient(90deg,var(--ember),var(--lava))}
+      input[type=range]::-webkit-slider-thumb{appearance:none;width:18px;height:18px;margin-top:-7px;border-radius:50%;background:var(--hot)}
+      input[type=range]::-moz-range-track{height:4px;background:linear-gradient(90deg,var(--ember),var(--lava))}
+      input[type=range]::-moz-range-thumb{width:18px;height:18px;border:0;border-radius:50%;background:var(--hot)}
+      #answers{display:none}
+      @media(max-width:900px){.controls{justify-content:start}}
+      @media(max-width:600px){.figures{grid-template-columns:repeat(2,max-content)}.figures dd{font-size:22px}.app{grid-template-rows:auto minmax(300px,1fr) auto}}
+    </style>
+  </head>
+  <body>
+    <div class="app">
+      <header class="band top">
+        <div class="name">
+          <h1>Lava Flows</h1>
+          <p id="subtitle"></p>
+        </div>
+        <dl class="figures">
+          <div><dt>Points placed</dt><dd id="placed"></dd></div>
+          <div><dt>Pass</dt><dd id="pass"></dd></div>
+          <div class="answer" id="answer1"><dt>Part 1, shovel at</dt><dd id="part1"></dd></div>
+          <div class="answer" id="answer2"><dt>Part 2, X at</dt><dd id="part2"></dd></div>
+        </dl>
+      </header>
+      <div class="fig" id="stage"><canvas id="canvas"></canvas></div>
+      <footer class="band bottom">
+        <div class="bar">
+          <nav class="steps" id="steps" aria-label="Steps"></nav>
+          <div class="controls">
+            <div class="seg" role="group" aria-label="Input">
+              <button class="ctl" id="example">Example</button>
+              <button class="ctl" id="real">Real input</button>
+            </div>
+            <button class="ctl" id="prev" aria-label="Previous step">&larr;</button>
+            <button class="ctl play" id="play">Pause</button>
+            <button class="ctl" id="next" aria-label="Next step">&rarr;</button>
+            <label class="speed">Speed <input id="speed" type="range" min="0.25" max="4" step="0.25" value="1" /><output id="speedValue">1&times;</output></label>
+          </div>
+        </div>
+        <div>
+          <h2 id="title"></h2>
+          <p id="text"></p>
+        </div>
+      </footer>
+    </div>
+    <output id="answers"></output>
+    <script>
+      {
+        const EXAMPLE = [
+          'A is at 10606,13707',
+          'B is +17,-161 from A',
+          'C is -91,+60 from D',
+          'E is at 10379,13888',
+          'G is +0,-0 from H',
+          'SHOVEL is between F and C',
+          'F is at 9960,13817',
+          'D is between E and B',
+          'Z is at 10200,13700',
+          'Z is between P and Q',
+          'P is +40,+20 from Q',
+          'X is +10,+10 from P',
+        ].join('\n');
+        const realInput = '__AOC_INPUT__';
+        const hasReal = realInput !== '__AOC_' + 'INPUT__';
+
+        const randomFrom = (seed) => () => {
+          seed = (seed + 0x6d2b79f5) | 0;
+          let t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
+          t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+          return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+        };
+
+        const parse = (text) =>
+          text.trim().split('\n').map((raw) => {
+            const line = raw.trim();
+            let m = line.match(/^(\w+) is at (-?\d+),(-?\d+)$/);
+            if (m) return { name: m[1], kind: 'at', needs: [], point: { x: Number(m[2]), y: Number(m[3]) } };
+            m = line.match(/^(\w+) is ([+-]\d+),([+-]\d+) from (\w+)$/);
+            if (m) return { name: m[1], kind: 'offset', needs: [m[4]], dx: Number(m[2]), dy: Number(m[3]) };
+            m = line.match(/^(\w+) is between (\w+) and (\w+)$/);
+            return { name: m[1], kind: 'between', needs: [m[2], m[3]] };
+          });
+
+        const apply = (rule, known) => {
+          if (rule.kind === 'at') return rule.point;
+          const inputs = rule.needs.map((name) => known.get(name));
+          if (inputs.some((point) => !point)) return null;
+          if (rule.kind === 'offset') return { x: inputs[0].x + rule.dx, y: inputs[0].y + rule.dy };
+          return { x: (inputs[0].x + inputs[1].x) / 2, y: (inputs[0].y + inputs[1].y) / 2 };
+        };
+
+        const runBackwards = (rules, start) => {
+          const known = new Map(start);
+          for (let changed = true; changed; ) {
+            changed = false;
+            const put = (name, point) => {
+              if (known.has(name)) return;
+              known.set(name, point);
+              changed = true;
+            };
+            for (const rule of rules) {
+              const z = known.get(rule.name);
+              if (rule.kind === 'offset') {
+                const from = known.get(rule.needs[0]);
+                if (z && !from) put(rule.needs[0], { x: z.x - rule.dx, y: z.y - rule.dy });
+                if (from && !z) put(rule.name, { x: from.x + rule.dx, y: from.y + rule.dy });
+              } else if (rule.kind === 'between' && z) {
+                const [a, b] = rule.needs.map((name) => known.get(name));
+                if (a && !b) put(rule.needs[1], { x: 2 * z.x - a.x, y: 2 * z.y - a.y });
+                if (b && !a) put(rule.needs[0], { x: 2 * z.x - b.x, y: 2 * z.y - b.y });
+              } else {
+                const point = apply(rule, known);
+                if (point) put(rule.name, point);
+              }
+            }
+          }
+          return known;
+        };
+
+        const solveLinear = (rules) => {
+          const columns = new Map();
+          const column = (name) => {
+            if (!columns.has(name)) columns.set(name, columns.size);
+            return columns.get(name);
+          };
+          const rows = rules.map((rule) => {
+            if (rule.kind === 'at') return { terms: [[column(rule.name), 1]], x: rule.point.x, y: rule.point.y };
+            if (rule.kind === 'offset') return { terms: [[column(rule.name), 1], [column(rule.needs[0]), -1]], x: rule.dx, y: rule.dy };
+            return { terms: [[column(rule.name), 2], [column(rule.needs[0]), -1], [column(rule.needs[1]), -1]], x: 0, y: 0 };
+          });
+          const width = columns.size;
+          const matrix = rows.map((r) => {
+            const row = new Float64Array(width + 2);
+            for (const [col, value] of r.terms) row[col] += value;
+            row[width] = r.x;
+            row[width + 1] = r.y;
+            return row;
+          });
+          const pivotRowOf = new Map();
+          let rank = 0;
+          for (let col = 0; col < width && rank < matrix.length; col++) {
+            let best = rank;
+            for (let row = rank + 1; row < matrix.length; row++) if (Math.abs(matrix[row][col]) > Math.abs(matrix[best][col])) best = row;
+            if (Math.abs(matrix[best][col]) < 1e-9) continue;
+            [matrix[rank], matrix[best]] = [matrix[best], matrix[rank]];
+            const pivot = matrix[rank][col];
+            for (let k = 0; k < width + 2; k++) matrix[rank][k] /= pivot;
+            for (let row = 0; row < matrix.length; row++) {
+              const factor = matrix[row][col];
+              if (row === rank || factor === 0) continue;
+              for (let k = 0; k < width + 2; k++) matrix[row][k] -= factor * matrix[rank][k];
+            }
+            pivotRowOf.set(col, rank);
+            rank++;
+          }
+          const solved = new Map();
+          const clean = (value) => Math.round(value * 1e6) / 1e6;
+          for (const [name, col] of columns) {
+            const row = pivotRowOf.get(col);
+            if (row === undefined) continue;
+            let alone = true;
+            for (let k = 0; k < width && alone; k++) if (k !== col && Math.abs(matrix[row][k]) > 1e-9) alone = false;
+            if (alone) solved.set(name, { x: clean(matrix[row][width]), y: clean(matrix[row][width + 1]) });
+          }
+          return { solved, names: columns.size };
+        };
+
+        const solve = (text) => {
+          const rules = parse(text);
+          const known = new Map();
+          const passes = [];
+          for (let changed = true; changed; ) {
+            changed = false;
+            const found = [];
+            for (const rule of rules) {
+              if (known.has(rule.name)) continue;
+              const point = apply(rule, known);
+              if (!point) continue;
+              known.set(rule.name, { ...point, rule });
+              found.push(rule.name);
+              changed = true;
+            }
+            passes.push(found);
+          }
+          const lastPass = passes.length - 1;
+
+          // Replay clock: vents fire in [0,1), the rest of pass 1 in [1,2), pass k in [k,k+1).
+          const placeIn = (names, start) => names.forEach((name, i) => (known.get(name).at = start + (0.85 * i) / Math.max(1, names.length)));
+          placeIn(passes[0].filter((name) => known.get(name).rule.kind === 'at'), 0);
+          placeIn(passes[0].filter((name) => known.get(name).rule.kind !== 'at'), 1);
+          for (let pass = 1; pass < lastPass; pass++) placeIn(passes[pass], pass + 1);
+
+          const secondOpinions = [];
+          const deadExtras = new Set();
+          let conflicts = 0;
+          for (const rule of rules) {
+            const placed = known.get(rule.name);
+            if (!placed || placed.rule === rule) continue;
+            const point = apply(rule, known);
+            if (!point) {
+              deadExtras.add(rule.name);
+              continue;
+            }
+            if (point.x !== placed.x || point.y !== placed.y) conflicts++;
+            secondOpinions.push(rule);
+          }
+
+          const named = new Set(rules.map((rule) => rule.name));
+          const lost = [...named].filter((name) => !known.has(name));
+          const nowhere = new Set(rules.flatMap((rule) => rule.needs).filter((name) => !named.has(name)));
+
+          const chain = new Set();
+          const stack = ['SHOVEL'];
+          while (stack.length) {
+            const name = stack.pop();
+            if (chain.has(name) || !known.has(name)) continue;
+            chain.add(name);
+            stack.push(...known.get(name).rule.needs);
+          }
+
+          const backwards = runBackwards(rules, known);
+          const backOnly = [...backwards.keys()].filter((name) => !known.has(name));
+          const { solved, names } = solveLinear(rules);
+          const linearOnly = [...solved.keys()].filter((name) => !backwards.has(name));
+          const all = new Map([...solved, ...known]);
+          const random = randomFrom(rules.length);
+          const order = new Map();
+          backOnly.forEach((name, i) => order.set(name, (0.85 * i) / Math.max(1, backOnly.length)));
+          linearOnly.map((name) => [name, random()]).sort((a, b) => a[1] - b[1]).forEach(([name], i) => order.set(name, (0.85 * i) / Math.max(1, linearOnly.length)));
+
+          const shovel = known.get('SHOVEL');
+          const target = solved.get('X');
+          const box = { minX: Infinity, minY: Infinity, maxX: -Infinity, maxY: -Infinity };
+          for (const point of all.values()) {
+            box.minX = Math.min(box.minX, point.x);
+            box.minY = Math.min(box.minY, point.y);
+            box.maxX = Math.max(box.maxX, point.x);
+            box.maxY = Math.max(box.maxY, point.y);
+          }
+          return {
+            rules, known, passes, lastPass, secondOpinions, deadExtras, conflicts, lost, nowhere, chain, box,
+            backOnly, linearOnly, all, order, names,
+            vents: passes[0].filter((name) => known.get(name).rule.kind === 'at').length,
+            isExample: rules.length < 20,
+            part1: shovel ? `${shovel.x},${shovel.y}` : 'none',
+            part2: target ? `${target.x},${target.y}` : 'none',
+          };
+        };
+
+        const puzzles = { example: solve(EXAMPLE) };
+        if (hasReal) puzzles.real = solve(realInput);
+        const answers = document.getElementById('answers');
+        answers.textContent = Object.entries(puzzles).map(([name, p]) => `${name}: part1=${p.part1} part2=${p.part2}`).join('; ');
+
+        const css = getComputedStyle(document.documentElement);
+        const colour = (name) => css.getPropertyValue(name).trim();
+        const rgb = (name) => [1, 3, 5].map((i) => parseInt(colour(name).slice(i, i + 2), 16));
+        const HOT = rgb('--hot');
+        const LAVA = rgb('--lava');
+        const EMBER = rgb('--ember');
+        const STEEL = rgb('--steel');
+        const ASH = rgb('--ash');
+        const CONTOUR = rgb('--contour');
+        const BASALT = colour('--basalt');
+        const INK = colour('--ink');
+        const MUTED = colour('--muted');
+        const RULE = colour('--rule');
+        const FONT = '"Barlow Semi Condensed", "Arial Narrow", Arial, sans-serif';
+
+        const mix = (a, b, t) => {
+          const step = Math.round(Math.max(0, Math.min(1, t)) * 12) / 12;
+          return a.map((value, i) => Math.round(value + (b[i] - value) * step));
+        };
+        const ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+        const cooled = (age) => (age < 0.5 ? mix(HOT, LAVA, age / 0.5) : mix(LAVA, EMBER, (age - 0.5) / 2.5));
+        const css3 = (c, alpha) => `rgba(${c[0]},${c[1]},${c[2]},${alpha})`;
+
+        const canvas = document.getElementById('canvas');
+        const ctx = canvas.getContext('2d');
+        const sprites = new Map();
+        const sprite = (c, radius, ratio) => {
+          const key = `${c}/${radius}/${ratio}`;
+          if (sprites.has(key)) return sprites.get(key);
+          const size = Math.ceil(radius * 6 * ratio) * 2;
+          const glow = document.createElement('canvas');
+          glow.width = glow.height = size;
+          const g = glow.getContext('2d');
+          const gradient = g.createRadialGradient(size / 2, size / 2, 0, size / 2, size / 2, size / 2);
+          gradient.addColorStop(0, 'rgba(255,250,235,1)');
+          gradient.addColorStop(0.1, css3(c, 1));
+          gradient.addColorStop(0.2, css3(c, 0.45));
+          gradient.addColorStop(0.5, css3(c, 0.08));
+          gradient.addColorStop(1, css3(c, 0));
+          g.fillStyle = gradient;
+          g.fillRect(0, 0, size, size);
+          sprites.set(key, glow);
+          return glow;
+        };
+
+        let terrain = null;
+        const terrainFor = (key, width, height, ratio, centre, reach) => {
+          if (terrain && terrain.key === key) return terrain.canvas;
+          const layer = document.createElement('canvas');
+          layer.width = Math.round(width * ratio);
+          layer.height = Math.round(height * ratio);
+          const g = layer.getContext('2d');
+          g.setTransform(ratio, 0, 0, ratio, 0, 0);
+          const random = randomFrom(7);
+          for (let i = 0; i < 2600; i++) {
+            const tone = 20 + random() * 26;
+            g.fillStyle = `rgba(${tone + 14},${tone},${tone - 4},${0.25 + random() * 0.4})`;
+            g.fillRect(random() * width, random() * height, 1 + random() * 2, 1 + random() * 2);
+          }
+          const wobble = [0, 1, 2, 3].map(() => ({ k: 2 + Math.floor(random() * 4), phase: random() * 6.28, size: 0.03 + random() * 0.05 }));
+          for (let ring = 1; ring <= 22; ring++) {
+            const r = (reach * ring) / 14;
+            g.strokeStyle = css3(CONTOUR, ring % 5 === 0 ? 0.14 : 0.06);
+            g.lineWidth = ring % 5 === 0 ? 1.5 : 1;
+            g.beginPath();
+            for (let a = 0; a <= 180; a++) {
+              const angle = (a / 180) * Math.PI * 2;
+              let factor = 1;
+              for (const w of wobble) factor += w.size * Math.sin(w.k * angle + w.phase + ring * 0.21);
+              const x = centre.x + Math.cos(angle) * r * factor * 1.15;
+              const y = centre.y + Math.sin(angle) * r * factor * 0.85;
+              if (a === 0) g.moveTo(x, y);
+              else g.lineTo(x, y);
+            }
+            g.stroke();
+          }
+          terrain = { key, canvas: layer };
+          return layer;
+        };
+
+        const tag = (text, s, radius, style, width, height) => {
+          ctx.font = `600 14px ${FONT}`;
+          const w = ctx.measureText(text).width + 16;
+          const h = 24;
+          const x = Math.min(width - w - 8, Math.max(8, s.x + radius + 8));
+          const y = Math.max(8, Math.min(height - h - 8, s.y - h - radius - 6));
+          ctx.strokeStyle = style.line;
+          ctx.lineWidth = 1.5;
+          ctx.beginPath();
+          ctx.moveTo(s.x, s.y);
+          ctx.lineTo(x, y + h);
+          ctx.stroke();
+          ctx.fillStyle = style.fill;
+          ctx.fillRect(x, y, w, h);
+          ctx.strokeRect(x + 0.75, y + 0.75, w - 1.5, h - 1.5);
+          ctx.fillStyle = style.ink;
+          ctx.fillText(text, x + 8, y + 17);
+        };
+
+        const draw = (p, scene) => {
+          const width = canvas.clientWidth;
+          const height = canvas.clientHeight;
+          const ratio = window.devicePixelRatio || 1;
+          if (canvas.width !== Math.round(width * ratio) || canvas.height !== Math.round(height * ratio)) {
+            canvas.width = Math.round(width * ratio);
+            canvas.height = Math.round(height * ratio);
+          }
+          ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+          ctx.clearRect(0, 0, width, height);
+
+          const box = p.box;
+          const pad = width < 520 ? 40 : 72;
+          const scale = Math.min((width - 2 * pad) / Math.max(1, box.maxX - box.minX), (height - 2 * pad) / Math.max(1, box.maxY - box.minY));
+          const offsetX = (width - (box.maxX - box.minX) * scale) / 2;
+          const offsetY = (height - (box.maxY - box.minY) * scale) / 2;
+          const toScreen = (point) => ({ x: offsetX + (point.x - box.minX) * scale, y: offsetY + (point.y - box.minY) * scale });
+
+          ctx.drawImage(terrainFor(`${width}x${height}@${ratio}`, width, height, ratio, { x: width / 2, y: height / 2 }, Math.max(width, height) / 2), 0, 0, width, height);
+
+          const radius = p.isExample ? 9 : 3;
+          const screen = new Map([...p.all].map(([name, point]) => [name, toScreen(point)]));
+
+          ctx.globalCompositeOperation = 'lighter';
+          ctx.lineCap = 'round';
+          for (const flow of scene.flows) {
+            const child = screen.get(flow.name);
+            for (const need of flow.rule.needs) {
+              const from = screen.get(need);
+              const end = { x: from.x + (child.x - from.x) * flow.progress, y: from.y + (child.y - from.y) * flow.progress };
+              for (const [lineWidth, alpha] of [[p.isExample ? 9 : 5, flow.halo ?? 0.12], [p.isExample ? 2.5 : 1.4, flow.alpha]]) {
+                ctx.strokeStyle = css3(flow.colour, alpha);
+                ctx.lineWidth = lineWidth;
+                if (flow.dashed) ctx.setLineDash([4, 5]);
+                ctx.beginPath();
+                ctx.moveTo(from.x, from.y);
+                ctx.lineTo(end.x, end.y);
+                ctx.stroke();
+                ctx.setLineDash([]);
+              }
+            }
+          }
+          for (const dot of scene.dots) {
+            const s = screen.get(dot.name);
+            const glow = sprite(dot.colour, dot.big ? radius * 1.6 : radius, ratio);
+            const size = glow.width / ratio;
+            ctx.globalAlpha = dot.alpha ?? 1;
+            ctx.drawImage(glow, s.x - size / 2, s.y - size / 2, size, size);
+          }
+          ctx.globalAlpha = 1;
+          ctx.globalCompositeOperation = 'source-over';
+
+          for (const ring of scene.rings || []) {
+            const s = screen.get(ring.name);
+            ctx.strokeStyle = css3(ring.colour, ring.alpha);
+            ctx.lineWidth = ring.width;
+            ctx.beginPath();
+            ctx.arc(s.x, s.y, ring.size, 0, 2 * Math.PI);
+            ctx.stroke();
+          }
+          if (scene.mark) {
+            const s = screen.get(scene.mark.name);
+            const arm = p.isExample ? 34 : 30;
+            const strokes = [
+              [-1, -1, 1, 1],
+              [1, -1, -1, 1],
+            ];
+            ctx.globalCompositeOperation = 'lighter';
+            strokes.forEach(([x1, y1, x2, y2], i) => {
+              const progress = ease(Math.max(0, Math.min(1, scene.mark.progress * 2 - i)));
+              if (!progress) return;
+              for (const [lineWidth, alpha] of [[22, 0.1], [12, 0.25], [6, 0.95]]) {
+                ctx.strokeStyle = css3(STEEL, alpha);
+                ctx.lineWidth = lineWidth;
+                ctx.beginPath();
+                ctx.moveTo(s.x + x1 * arm, s.y + y1 * arm);
+                ctx.lineTo(s.x + (x1 + (x2 - x1) * progress) * arm, s.y + (y1 + (y2 - y1) * progress) * arm);
+                ctx.stroke();
+              }
+            });
+            ctx.globalCompositeOperation = 'source-over';
+          }
+          for (const label of scene.labels || []) {
+            const s = screen.get(label.name);
+            const style = label.steel
+              ? { line: css3(STEEL, 1), fill: css3(STEEL, 1), ink: BASALT }
+              : { line: RULE, fill: 'rgba(17,12,11,0.85)', ink: label.dim ? MUTED : INK };
+            tag(label.text, s, radius, style, width, height);
+          }
+        };
+
+        const flowsUpTo = (p, clock, filter) => {
+          const flows = [];
+          const dots = [];
+          for (const [name, point] of p.known) {
+            if (point.at === undefined || point.at > clock || (filter && !filter(name))) continue;
+            const age = clock - point.at;
+            const c = cooled(age);
+            if (point.rule.kind !== 'at') flows.push({ name, rule: point.rule, progress: ease(Math.min(1, (age + 0.12) / 0.3)), colour: c, alpha: 0.85 });
+            dots.push({ name, colour: c, big: point.rule.kind === 'at' });
+          }
+          return { flows, dots };
+        };
+        const endClock = (p) => p.lastPass + 1;
+        const settled = (p) => flowsUpTo(p, endClock(p) + 5);
+        const exampleLabels = (p, clock) =>
+          p.isExample ? [...p.known].filter(([, point]) => point.at <= clock).map(([name]) => ({ name, text: name })) : [];
+        const erupt = (p, names, t) =>
+          names.filter((name) => p.order.get(name) <= t).map((name) => ({ name, colour: cooled((t - p.order.get(name)) * 2.5) }));
+        const partOneMap = (p) => {
+          const base = settled(p);
+          return { flows: base.flows.map((flow) => ({ ...flow, alpha: 0.3, halo: 0.05 })), dots: base.dots.map((dot) => ({ ...dot, alpha: 0.5 })) };
+        };
+        const allLabels = (p, names) => (p.isExample ? names.map((name) => ({ name, text: name, dim: true })) : []);
+
+        const phases = [
+          {
+            title: 'Vents',
+            text: (p) => `${p.vents} lines give a fixed spot. They need nothing else, so they glow first, like vents on the slope.`,
+            seconds: () => 2.5,
+            clock: (p, t) => t,
+            scene: (p, t) => ({ ...flowsUpTo(p, t), labels: exampleLabels(p, t) }),
+          },
+          {
+            title: 'Pass 1',
+            text: (p) => `The loop reads every rule in order. A rule fires when the points it needs are known, so lava runs from known points to new ones. Pass 1 places ${p.passes[0].length} points.`,
+            seconds: () => 3,
+            clock: (p, t) => 1 + t,
+            scene: (p, t) => ({ ...flowsUpTo(p, 1 + t), labels: exampleLabels(p, 1 + t) }),
+          },
+          {
+            title: (p) => (p.lastPass > 2 ? `Passes 2 to ${p.lastPass}` : 'Pass 2'),
+            text: (p) => `Each new point lets more rules fire on the next pass. New points start white-hot and cool to red. Pass ${p.lastPass + 1} places nothing, so the loop stops with ${p.known.size} of ${p.names} names placed.`,
+            seconds: (p) => 1.5 + 1.2 * (p.lastPass - 1),
+            clock: (p, t) => 2 + t * (p.lastPass - 1),
+            scene: (p, t) => {
+              const clock = 2 + t * (p.lastPass - 1);
+              return { ...flowsUpTo(p, clock), labels: exampleLabels(p, clock) };
+            },
+          },
+          {
+            title: 'Dead ends and second opinions',
+            text: (p) =>
+              (p.secondOpinions.length
+                ? `${p.secondOpinions.length} placed names have another rule that also works. The dashed flows land on the same spots: no conflicts. `
+                : p.deadExtras.size
+                  ? `The grey rings mark ${p.deadExtras.size} placed names with an extra rule. Each extra rule needs a name that never gets a spot, so it never fires. `
+                  : 'Every name has one rule here. ') +
+              `${p.names - p.known.size} names stay cold, because the chain behind them ends at a name with no rule, like ${[...p.nowhere][0]}.`,
+            seconds: () => 2.5,
+            clock: (p) => endClock(p),
+            scene: (p, t) => {
+              const base = settled(p);
+              const opinions = p.secondOpinions.map((rule) => ({ name: rule.name, rule, progress: ease(t), colour: ASH, alpha: 0.9, dashed: true }));
+              return {
+                flows: [...base.flows.map((flow) => ({ ...flow, alpha: 0.45 })), ...opinions],
+                dots: base.dots.map((dot) => ({ ...dot, alpha: p.deadExtras.has(dot.name) ? 1 : 0.6 })),
+                rings: [...p.deadExtras].map((name) => ({ name, colour: ASH, alpha: 0.9 * ease(t), width: 1.5, size: 3 + 6 * ease(t) })),
+                labels: p.isExample ? [...p.known.keys()].map((name) => ({ name, text: name, dim: true })) : [],
+              };
+            },
+          },
+          {
+            title: 'Part 1: follow the shovel',
+            text: (p) =>
+              `${p.chain.size === p.known.size ? `All ${p.chain.size} placed points` : `Only ${p.chain.size} of the ${p.known.size} placed points`} lead to the shovel. Traced in steel, from the vents to the shovel at ${p.part1}.`,
+            seconds: (p) => 2 + 0.6 * p.lastPass,
+            reveals: 1,
+            clock: (p) => endClock(p),
+            scene: (p, t) => {
+              const clock = t * endClock(p);
+              const base = settled(p);
+              const lit = flowsUpTo(p, clock, (name) => p.chain.has(name));
+              const done = t >= 1;
+              return {
+                flows: [
+                  ...base.flows.map((flow) => ({ ...flow, colour: EMBER, alpha: 0.25 })),
+                  ...lit.flows.map((flow) => ({ ...flow, colour: STEEL, alpha: p.isExample ? 0.95 : 0.7, halo: p.isExample ? 0.12 : 0.04 })),
+                ],
+                dots: [
+                  ...base.dots.filter((dot) => !p.chain.has(dot.name)).map((dot) => ({ ...dot, colour: EMBER })),
+                  ...lit.dots.map((dot) => ({ ...dot, colour: STEEL, alpha: p.isExample || dot.name === 'SHOVEL' ? 1 : 0.4 })),
+                ],
+                rings: done ? [{ name: 'SHOVEL', colour: STEEL, alpha: 1, width: 2.5, size: p.isExample ? 28 : 12 }] : [],
+                labels: [
+                  ...(p.isExample ? lit.dots.filter((dot) => dot.name !== 'SHOVEL').map((dot) => ({ name: dot.name, text: dot.name, dim: true })) : []),
+                  ...(done ? [{ name: 'SHOVEL', text: `Shovel at ${p.part1}`, steel: true }] : []),
+                ],
+              };
+            },
+          },
+          {
+            title: 'Part 2: run the rules backwards',
+            text: (p) =>
+              (p.isExample ? 'The puzzle has no part 2 example, so this page adds four lines: Z, P, Q and X. ' : '') +
+              `X is not on the map. A rule also works backwards: if Y is d from X and Y is known, then X = Y - d. ` +
+              (p.backOnly.length ? `That places ${p.backOnly.length} more points, but still not X.` : 'Here that places nothing new.'),
+            seconds: () => 2.5,
+            reveals: 1,
+            clock: (p) => endClock(p),
+            placed: (p, t) => p.known.size + erupt(p, p.backOnly, t).length,
+            scene: (p, t) => {
+              const base = partOneMap(p);
+              return { flows: base.flows, dots: [...base.dots, ...erupt(p, p.backOnly, t)], labels: allLabels(p, [...p.known.keys()]) };
+            },
+          },
+          {
+            title: 'Solve all lines at once',
+            text: (p) =>
+              `Each line is an equation: B - A = d, or 2C - A - B = 0. Gaussian elimination solves all ${p.rules.length} together, and two rules can pin a point that neither pins alone. It fixes ${p.all.size} of ${p.names} names: ${p.linearOnly.length} more.`,
+            seconds: () => 3.5,
+            reveals: 1,
+            clock: (p) => endClock(p),
+            placed: (p, t) => p.known.size + p.backOnly.length + erupt(p, p.linearOnly, t).length,
+            scene: (p, t) => {
+              const base = partOneMap(p);
+              const lit = erupt(p, p.linearOnly, t);
+              return {
+                flows: base.flows,
+                dots: [...base.dots, ...erupt(p, p.backOnly, 5), ...lit],
+                labels: allLabels(p, [...p.known.keys(), ...p.backOnly, ...lit.map((dot) => dot.name)]),
+              };
+            },
+          },
+          {
+            title: 'Part 2: X marks the spot',
+            text: (p) => `The location named X has exactly one possible spot: ${p.part2}. The treasure lies under the giant X.`,
+            seconds: () => 2.5,
+            reveals: 2,
+            clock: (p) => endClock(p),
+            placed: (p) => p.all.size,
+            scene: (p, t) => {
+              const base = partOneMap(p);
+              const rest = [...p.backOnly, ...p.linearOnly].filter((name) => name !== 'X');
+              return {
+                flows: base.flows,
+                dots: [...base.dots, ...rest.map((name) => ({ name, colour: EMBER, alpha: 0.6 })), { name: 'X', colour: STEEL }],
+                mark: { name: 'X', progress: t },
+                labels: [
+                  ...allLabels(p, [...p.known.keys()]),
+                  ...(t >= 1 ? [{ name: 'X', text: `X at ${p.part2}`, steel: true }] : []),
+                ],
+              };
+            },
+          },
+        ];
+        answers.dataset.steps = phases.length;
+
+        const holdSeconds = 1.2;
+        const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const state = { puzzle: hasReal ? 'real' : 'example', phase: 0, time: 0, playing: !reducedMotion, speed: 1 };
+        const secondsOf = (phase) => phases[phase].seconds(puzzles[state.puzzle]);
+
+        const steps = document.getElementById('steps');
+        steps.innerHTML = phases.map((_, i) => `<button data-step="${i}" aria-label="Step ${i + 1}">${i + 1}</button>`).join('');
+        const goTo = (phase) => {
+          state.phase = Math.max(0, Math.min(phases.length - 1, phase));
+          state.time = reducedMotion ? secondsOf(state.phase) : 0;
+        };
+        steps.onclick = (event) => {
+          if (event.target.dataset.step) goTo(Number(event.target.dataset.step));
+        };
+        const choose = (puzzle) => {
+          state.puzzle = puzzle;
+          goTo(0);
+          state.playing = !reducedMotion;
+        };
+        document.getElementById('example').onclick = () => choose('example');
+        document.getElementById('real').onclick = () => choose('real');
+        document.getElementById('real').disabled = !hasReal;
+        document.getElementById('prev').onclick = () => goTo(state.phase - 1);
+        document.getElementById('next').onclick = () => goTo(state.phase + 1);
+        document.getElementById('play').onclick = () => {
+          if (!state.playing && state.phase === phases.length - 1) goTo(0);
+          state.playing = !state.playing;
+        };
+        document.getElementById('speed').oninput = (event) => {
+          state.speed = Number(event.target.value);
+          document.getElementById('speedValue').textContent = `${state.speed}×`;
+        };
+        document.addEventListener('keydown', (event) => {
+          if (event.target.tagName === 'INPUT') return;
+          if (event.key === ' ') {
+            event.preventDefault();
+            document.getElementById('play').click();
+          }
+          if (event.key === 'ArrowLeft') goTo(state.phase - 1);
+          if (event.key === 'ArrowRight') goTo(state.phase + 1);
+        });
+
+        const jump = location.hash.match(/^#(example)?(\d+)$/);
+        if (jump) {
+          if (jump[1]) state.puzzle = 'example';
+          goTo(Number(jump[2]) - 1);
+          state.time = secondsOf(state.phase);
+          state.playing = false;
+        }
+
+        let last = performance.now();
+        const frame = (now) => {
+          const seconds = Math.min(0.1, (now - last) / 1000);
+          last = now;
+          if (state.playing) {
+            state.time += seconds * state.speed;
+            if (state.time > secondsOf(state.phase) + holdSeconds) {
+              if (state.phase < phases.length - 1) goTo(state.phase + 1);
+              else state.playing = false;
+            }
+          }
+
+          const p = puzzles[state.puzzle];
+          const current = phases[state.phase];
+          const t = Math.min(1, state.time / secondsOf(state.phase));
+          draw(p, current.scene(p, t));
+
+          const clock = current.clock(p, t);
+          let placed = 0;
+          for (const point of p.known.values()) if (point.at <= clock) placed++;
+          if (current.placed) placed = current.placed(p, t);
+          const reached = phases.slice(0, state.phase + 1).reduce((most, phase) => Math.max(most, phase.reveals || 0), 0);
+          document.getElementById('title').textContent = typeof current.title === 'function' ? current.title(p) : current.title;
+          document.getElementById('text').textContent = current.text(p);
+          document.getElementById('subtitle').textContent = `Advent of Code 2026, day 7. A note of ${p.rules.length} lines.`;
+          document.getElementById('placed').textContent = `${placed} of ${p.names}`;
+          document.getElementById('pass').textContent = clock >= endClock(p) ? `${p.lastPass + 1}` : String(Math.max(1, Math.ceil(clock - 1)));
+          document.getElementById('part1').textContent = reached >= 1 ? p.part1 : '?';
+          document.getElementById('answer1').classList.toggle('reached', reached >= 1);
+          document.getElementById('part2').textContent = reached >= 2 ? p.part2 : '?';
+          document.getElementById('answer2').classList.toggle('reached', reached >= 2);
+          document.getElementById('play').textContent = state.playing ? 'Pause' : 'Play';
+          document.getElementById('example').classList.toggle('on', state.puzzle === 'example');
+          document.getElementById('real').classList.toggle('on', state.puzzle === 'real');
+          [...steps.children].forEach((step, i) => (step.className = i < state.phase ? 'done' : i === state.phase ? 'now' : ''));
+          requestAnimationFrame(frame);
+        };
+        requestAnimationFrame(frame);
+      }
+    </script>
+  </body>
+</html>
