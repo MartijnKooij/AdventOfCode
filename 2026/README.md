@@ -7,6 +7,8 @@
 
 # 🎄 Advent of Code 2026 🎄
 
+Disclaimer: This year I'm fully using AI to solve the puzzles. Not competing of course just seeing how far I can push agentic solves. Not so much fun anymore I have to admit, but that's what it is nowadays? :(
+
 ## Solutions
 
 <!--SOLUTIONS-->
