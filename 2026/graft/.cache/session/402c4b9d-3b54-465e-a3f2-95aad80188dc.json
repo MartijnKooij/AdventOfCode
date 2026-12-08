@@ -8,5 +8,6 @@
   "inputCostMicros": 3517559,
   "inputTokensBilled": 4161951,
   "host": "claude-code",
-  "promptAsks": 2
+  "promptAsks": 2,
+  "summarized": true
 }

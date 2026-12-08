@@ -4,7 +4,10 @@ The visual is judged in the first second, like work from a good studio. A compet
 default colours, monospace labels and small grey dots is forgettable. Aim for one idea taken from
 the puzzle story, carried by one large drawing, with committed colour and type.
 
-`2026/src/day06/visual.html` is the reference: an airfield at night, taxiway lights, airport signs.
+Start from [`visual-template.html`](visual-template.html): it holds the layout, the controls, the
+step engine and the drawing helpers (`glow`, `stamp`, `tag`, `fit`, `mix`, `ease`). Fill its `DAY`
+block and its `:root` colours and font. Design references: `2026/src/day06/visual.html` (an
+airfield at night) and `2026/src/day07/visual.html` (a volcano survey map, lava flows).
 
 ## Plan first (in your head, not in the file)
 
@@ -22,11 +25,12 @@ the puzzle story, carried by one large drawing, with committed colour and type.
 
 ## Layout
 
-- One screen: `height:100%` on `html`, `body`; rows of header, picture, footer.
-- Header: the puzzle title, one line of context, and a row of figures (size of the input and the
-  answers). Each answer lights up in the accent colour when the replay reaches it.
-- Footer: step navigation, controls on one line, then the step title and a one or two line caption.
-- At 720px and on a phone: the same order, stacked, the picture still inside the first screen.
+The template sets one screen of header, picture and footer. Keep it intact:
+
+- Header: the puzzle title, one line of context, and at most 4 figures (size of the input and the
+  answers), so they stay on one line at 1100px.
+- Footer: the steps and the controls on one line at 1100px, then a one or two line caption.
+- At 500px (`visual-narrow.temp.png`): the same order, stacked, the picture still visible.
 
 ## Drawing
 

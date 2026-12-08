@@ -16,7 +16,9 @@ const usage = () => {
                                               print the stored result, solved and attempts of both parts
   node scripts/aoc.mjs visual <day> [year]    put input.txt into src/dayXX/visual.html, save it as visual.temp.html
                                               (gitignored), load it in headless Chrome, print the page's
-                                              answers and console errors, and save one screenshot per step
+                                              answers (compared with the stored run results) and console
+                                              errors, and save screenshots: one per step for the real input
+                                              and for the example, and the last step at phone width
 
 [year] defaults to the current year. The script works from any folder.`);
   process.exit(1);
@@ -190,20 +192,38 @@ const visual = () => {
   );
   const answers = check.stdout.match(/<output ([^>]*id="answers"[^>]*)>([\s\S]*?)<\/output>/);
   console.log(`Page answers: ${answers ? answers[2] : 'none (the page has no <output id="answers">)'}`);
+  if (answers && input.trim()) console.log(compareAnswers(answers[2]));
   const errors = check.stderr.split('\n').filter((line) => /CONSOLE|Uncaught/.test(line));
   console.log(errors.length ? `Console:\n${errors.join('\n')}` : 'Console: no messages');
 
   const steps = Number(answers?.[1].match(/data-steps="(\d+)"/)?.[1] ?? 0);
-  const prefix = input.trim() ? '' : 'example';
-  for (let step = 1; step <= steps; step++) {
-    const shotName = `visual-${step}.temp.png`;
+  if (!steps) return;
+  const screenshot = (shotName, hash, size = '1100,800') =>
     spawnSync(
       chromePath,
-      ['--headless', '--disable-gpu', '--hide-scrollbars', '--window-size=1100,800', `--screenshot=${path.join(dayDir, shotName)}`, `file://${pagePath}#${prefix}${step}`],
+      ['--headless', '--disable-gpu', '--hide-scrollbars', `--window-size=${size}`, `--screenshot=${path.join(dayDir, shotName)}`, `file://${pagePath}#${hash}`],
       { stdio: 'ignore', timeout: 60000 },
     );
+  for (let step = 1; step <= steps; step++) {
+    if (input.trim()) screenshot(`visual-${step}.temp.png`, `${step}`);
+    screenshot(`visual-example-${step}.temp.png`, `example${step}`);
   }
-  if (steps) console.log(`Screenshots: ${year}/src/${dayName}/visual-1.temp.png to visual-${steps}.temp.png`);
+  // Headless Chrome lays out at least 500px wide and crops a smaller window, so 500 is the narrowest honest shot.
+  screenshot('visual-narrow.temp.png', `${input.trim() ? '' : 'example'}${steps}`, '500,900');
+  const shots = [input.trim() && `visual-1 to ${steps}`, `visual-example-1 to ${steps}`, 'visual-narrow'].filter(Boolean);
+  console.log(`Screenshots in ${year}/src/${dayName}: ${shots.map((name) => `${name}.temp.png`).join(', ')}`);
+};
+
+const compareAnswers = (text) => {
+  const page = text.match(/real: part1=(\S*) part2=([^;\s]*)/);
+  if (!page) return 'Answers: MISMATCH, the page has no "real: part1=… part2=…"';
+  const stored = JSON.parse(fs.readFileSync(path.join(yearDir, '.aocrunner.json'), 'utf8')).days[day - 1];
+  const problems = [];
+  ['part1', 'part2'].forEach((part, i) => {
+    const run = stored[part].result;
+    if (run !== null && String(run) !== page[i + 1]) problems.push(`${part} page ${page[i + 1]}, run ${run}`);
+  });
+  return problems.length ? `Answers: MISMATCH (${problems.join('; ')})` : 'Answers: match (with the stored run results)';
 };
 
 try {
