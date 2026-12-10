@@ -6,5 +6,6 @@
   "nudges": 0,
   "lastBillingUuid": "a06ed4f2-ecbc-46b8-bb1c-7fd4456b6871",
   "inputCostMicros": 1897651,
-  "inputTokensBilled": 2309006
+  "inputTokensBilled": 2309006,
+  "summarized": true
 }

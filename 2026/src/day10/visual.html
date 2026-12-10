@@ -1,0 +1,783 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Icy Expanse</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Saira+Semi+Condensed:wght@400;600;800&display=swap" rel="stylesheet" />
+    <style>
+      /* Crystal cyan leads, deep lake ice supports, the amber robot lights mark what matters. */
+      :root{color-scheme:dark;--font:'Saira Semi Condensed','Arial Narrow',Arial,sans-serif;--bg:#050d15;--panel:#091621;--rule:#1c3446;--ink:#ecf7ff;--muted:#8eaec2;--lead:#7ee8ff;--support:#1f5f86;--accent:#ffae3d;--accent-ink:#050d15}
+      *{box-sizing:border-box;min-width:0}
+      html,body{height:100%;margin:0}
+      body{background:var(--bg);color:var(--ink);font:16px/1.5 var(--font);overflow-x:clip}
+      .app{height:100%;display:grid;grid-template-rows:auto minmax(320px,1fr) auto}
+      .band{padding:18px max(4vw,16px)}
+      .top{display:flex;flex-wrap:wrap;gap:16px 40px;align-items:end;justify-content:space-between;border-bottom:1px solid var(--rule)}
+      h1{margin:0;font-size:clamp(32px,4vw,44px);font-weight:800;line-height:1.05;letter-spacing:-.01em}
+      .name p{margin:6px 0 0;color:var(--muted)}
+      .figures{display:flex;flex-wrap:wrap;gap:4px 28px;margin:0}
+      .figures div{display:flex;flex-direction:column}
+      .figures dt{color:var(--muted);font-size:14px}
+      .figures dd{margin:0;font-size:28px;font-weight:800;line-height:1.1;white-space:nowrap;font-variant-numeric:tabular-nums}
+      .figures .answer dd{color:var(--muted);min-width:6.6em}
+      .figures .answer.reached dd{color:var(--accent)}
+      .fig{position:relative;min-height:320px}
+      .fig>canvas{position:absolute;inset:0;width:100%;height:100%}
+      .bottom{display:flex;flex-direction:column;gap:12px;padding-block:14px 18px;border-top:1px solid var(--rule);background:var(--panel)}
+      .bar{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between}
+      .steps{display:flex;flex-wrap:wrap;gap:6px}
+      .steps button{min-width:34px;height:32px;padding:0 8px;border:2px solid var(--rule);border-radius:16px;background:transparent;color:var(--muted);font:800 16px var(--font);cursor:pointer}
+      .steps button.done{background:var(--support);border-color:var(--support);color:var(--ink)}
+      .steps button.now{background:var(--lead);border-color:var(--lead);color:var(--bg)}
+      .steps button:hover{border-color:var(--lead)}
+      h2{margin:0;font-size:24px;font-weight:800;line-height:1.15}
+      #text{margin:4px 0 0;max-width:90ch;min-height:3em}
+      .controls{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:end}
+      .seg{display:flex;border:1px solid var(--rule)}
+      button.ctl{height:44px;padding:0 16px;border:1px solid var(--rule);background:var(--bg);color:var(--ink);font:600 16px var(--font);cursor:pointer}
+      .seg button.ctl{border:0}
+      button.ctl:hover:not(:disabled){border-color:var(--lead);color:var(--lead)}
+      button.ctl:focus-visible,.steps button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+      button.ctl.on{background:var(--lead);color:var(--bg)}
+      button.ctl:disabled{opacity:.4;cursor:default}
+      button.play{min-width:96px;border-color:var(--lead);color:var(--lead)}
+      .speed{display:flex;gap:10px;align-items:center;color:var(--muted);font-size:14px}
+      .speed output{min-width:3ch;color:var(--ink);font-variant-numeric:tabular-nums}
+      input[type=range]{appearance:none;width:96px;height:44px;background:transparent;cursor:pointer}
+      input[type=range]::-webkit-slider-runnable-track{height:4px;background:linear-gradient(90deg,var(--support),var(--lead))}
+      input[type=range]::-webkit-slider-thumb{appearance:none;width:18px;height:18px;margin-top:-7px;border-radius:50%;background:var(--ink)}
+      input[type=range]::-moz-range-track{height:4px;background:linear-gradient(90deg,var(--support),var(--lead))}
+      input[type=range]::-moz-range-thumb{width:18px;height:18px;border:0;border-radius:50%;background:var(--ink)}
+      #answers{display:none}
+      @media(max-width:900px){.controls{justify-content:start}}
+      @media(max-width:600px){.figures dd{font-size:22px}.app{grid-template-rows:auto minmax(300px,1fr) auto}}
+    </style>
+  </head>
+  <body>
+    <div class="app">
+      <header class="band top">
+        <div class="name">
+          <h1>Icy Expanse</h1>
+          <p id="subtitle"></p>
+        </div>
+        <dl class="figures" id="figures"></dl>
+      </header>
+      <div class="fig"><canvas id="canvas"></canvas></div>
+      <footer class="band bottom">
+        <div class="bar">
+          <nav class="steps" id="steps" aria-label="Steps"></nav>
+          <div class="controls">
+            <div class="seg" role="group" aria-label="Input">
+              <button class="ctl" id="example">Example</button>
+              <button class="ctl" id="real">Real input</button>
+            </div>
+            <button class="ctl" id="prev" aria-label="Previous step">&larr;</button>
+            <button class="ctl play" id="play">Pause</button>
+            <button class="ctl" id="next" aria-label="Next step">&rarr;</button>
+            <label class="speed">Speed <input id="speed" type="range" min="0.25" max="4" step="0.25" value="1" /><output id="speedValue">1&times;</output></label>
+          </div>
+        </div>
+        <div>
+          <h2 id="title"></h2>
+          <p id="text"></p>
+        </div>
+      </footer>
+    </div>
+    <output id="answers"></output>
+    <script>
+      {
+        // Helpers for the DAY block.
+        const realInput = '__AOC_INPUT__';
+        const hasReal = realInput !== '__AOC_' + 'INPUT__';
+        const css = getComputedStyle(document.documentElement);
+        const colour = (name) => css.getPropertyValue(name).trim();
+        const rgb = (name) => [1, 3, 5].map((i) => parseInt(colour(name).slice(i, i + 2), 16));
+        const rgba = (c, alpha) => `rgba(${c[0]},${c[1]},${c[2]},${alpha})`;
+        const FONT = colour('--font');
+        const randomFrom = (seed) => () => {
+          seed = (seed + 0x6d2b79f5) | 0;
+          let t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
+          t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+          return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+        };
+        const ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+        const lerp = (a, b, t) => a + (b - a) * t;
+        // Quantised so the glow sprite cache stays small.
+        const mix = (a, b, t) => {
+          const step = Math.round(Math.max(0, Math.min(1, t)) * 12) / 12;
+          return a.map((value, i) => Math.round(value + (b[i] - value) * step));
+        };
+        const sprites = new Map();
+        const glow = (c, radius, ratio) => {
+          const key = `${c}/${radius}/${ratio}`;
+          if (sprites.has(key)) return sprites.get(key);
+          const size = Math.ceil(radius * 6 * ratio) * 2;
+          const sprite = document.createElement('canvas');
+          sprite.width = sprite.height = size;
+          const g = sprite.getContext('2d');
+          const gradient = g.createRadialGradient(size / 2, size / 2, 0, size / 2, size / 2, size / 2);
+          gradient.addColorStop(0, 'rgba(255,250,235,1)');
+          gradient.addColorStop(0.1, rgba(c, 1));
+          gradient.addColorStop(0.2, rgba(c, 0.45));
+          gradient.addColorStop(0.5, rgba(c, 0.08));
+          gradient.addColorStop(1, rgba(c, 0));
+          g.fillStyle = gradient;
+          g.fillRect(0, 0, size, size);
+          sprites.set(key, sprite);
+          return sprite;
+        };
+        const stamp = (view, c, radius, x, y, alpha = 1) => {
+          const sprite = glow(c, radius, view.ratio);
+          const size = sprite.width / view.ratio;
+          view.ctx.globalAlpha = alpha;
+          view.ctx.drawImage(sprite, x - size / 2, y - size / 2, size, size);
+          view.ctx.globalAlpha = 1;
+        };
+        const tag = (view, text, point, gap, style) => {
+          const { ctx, width, height } = view;
+          ctx.font = `600 14px ${FONT}`;
+          const w = ctx.measureText(text).width + 16;
+          const h = 24;
+          const x = Math.min(width - w - 8, Math.max(8, point.x + gap + 8));
+          const y = Math.max(8, Math.min(height - h - 8, point.y - h - gap - 6));
+          ctx.strokeStyle = style.line;
+          ctx.lineWidth = 1.5;
+          ctx.beginPath();
+          ctx.moveTo(point.x, point.y);
+          ctx.lineTo(x, y + h);
+          ctx.stroke();
+          ctx.fillStyle = style.fill;
+          ctx.fillRect(x, y, w, h);
+          ctx.strokeRect(x + 0.75, y + 0.75, w - 1.5, h - 1.5);
+          ctx.fillStyle = style.ink;
+          ctx.fillText(text, x + 8, y + 17);
+        };
+        const fit = (box, view, pad) => {
+          const scale = Math.min((view.width - 2 * pad) / Math.max(1, box.maxX - box.minX), (view.height - 2 * pad) / Math.max(1, box.maxY - box.minY));
+          const offsetX = (view.width - (box.maxX - box.minX) * scale) / 2;
+          const offsetY = (view.height - (box.maxY - box.minY) * scale) / 2;
+          return (point) => ({ x: offsetX + (point.x - box.minX) * scale, y: offsetY + (point.y - box.minY) * scale });
+        };
+
+        // DAY: the day's own code, from here to the engine. Keep the five names below.
+        const EXAMPLE = [
+          '###################',
+          '#@#...#@....#@....#',
+          '#.#.#.#.###.#.#####',
+          '#...#.#.#.#.#.#...#',
+          '#.#####.#.#.#.#.#.#',
+          '#....S#...#S#...#S#',
+          '###################',
+          '',
+          '#########################',
+          '#@..#.#@....#@..#.#@....#',
+          '#.###.#.#####.#.#.#####.#',
+          '#.....#.#...#.#.#.#.#...#',
+          '#####.#.#.###.###.#.#.###',
+          '#....S#....S#....S#....S#',
+          '#########################',
+          '',
+          '#########################',
+          '#@..#...#@....#.#@......#',
+          '#.#.#.#.#.#####.#.#.#####',
+          '#.#...#.#.#.....#.#.....#',
+          '#.#######.#.###.#.#####.#',
+          '#...#...#.#...#.#.#...#.#',
+          '#.#.#.###.###.#.#.###.#.#',
+          '#.#....S#.....#S#...#..S#',
+          '#########################',
+        ].join('\n');
+
+        const directions = [
+          { x: 0, y: -1, arrow: '↑' },
+          { x: 0, y: 1, arrow: '↓' },
+          { x: -1, y: 0, arrow: '←' },
+          { x: 1, y: 0, arrow: '→' },
+        ];
+
+        const buildMazes = (rows) => {
+          const mazes = [];
+          for (let y = 0; y < rows.length; y++) {
+            for (let x = 0; x < rows[0].length; x++) {
+              if (rows[y][x] !== '@') continue;
+              const cellIndex = new Map([[`${x},${y}`, 0]]);
+              const cells = [{ x, y }];
+              const stack = [{ x, y }];
+              while (stack.length > 0) {
+                const cell = stack.pop();
+                for (const direction of directions) {
+                  const nx = cell.x + direction.x;
+                  const ny = cell.y + direction.y;
+                  const tile = rows[ny]?.[nx];
+                  if (tile === undefined || tile === '#' || cellIndex.has(`${nx},${ny}`)) continue;
+                  cellIndex.set(`${nx},${ny}`, cells.length);
+                  cells.push({ x: nx, y: ny });
+                  stack.push({ x: nx, y: ny });
+                }
+              }
+              const moves = directions.map((direction) =>
+                Int32Array.from(cells, (cell, index) => cellIndex.get(`${cell.x + direction.x},${cell.y + direction.y}`) ?? index),
+              );
+              const movedFrom = moves.map((move) => {
+                const from = cells.map(() => []);
+                move.forEach((to, index) => from[to].push(index));
+                return from;
+              });
+              const shelter = cells.findIndex((cell) => rows[cell.y][cell.x] === 'S');
+              mazes.push({ size: cells.length, cells, moves, movedFrom, shelter });
+            }
+          }
+          return mazes;
+        };
+
+        const walkAlone = (maze) => {
+          const steps = new Int32Array(maze.size).fill(-1);
+          const parent = new Int32Array(maze.size).fill(-1);
+          steps[0] = 0;
+          const queue = [0];
+          for (let head = 0; head < queue.length; head++) {
+            const cell = queue[head];
+            for (const move of maze.moves) {
+              const next = move[cell];
+              if (steps[next] !== -1) continue;
+              steps[next] = steps[cell] + 1;
+              parent[next] = cell;
+              queue.push(next);
+            }
+          }
+          const path = [maze.shelter];
+          while (path[0] !== 0) path.unshift(parent[path[0]]);
+          return { steps, path };
+        };
+
+        const groupsOf = (count, groupSize) => {
+          const groups = [];
+          const pick = (first, group) => {
+            if (group.length === groupSize) return void groups.push([...group]);
+            for (let i = first; i < count; i++) pick(i + 1, [...group, i]);
+          };
+          pick(0, []);
+          return groups;
+        };
+
+        // Groups smaller than 3 get one-cell stand-in mazes, so every table has three dimensions.
+        const standIn = { size: 1, shelter: 0, movedFrom: directions.map(() => [[0]]) };
+        const stepsToGoalForGroup = (mazes, members) => {
+          const padded = [...members, -1, -1].slice(0, 3);
+          const [a, b, c] = padded.map((member) => (member < 0 ? standIn : mazes[member]));
+          const total = a.size * b.size * c.size;
+          const steps = new Int16Array(total).fill(-1);
+          const queue = new Int32Array(total);
+          const goal = (a.shelter * b.size + b.shelter) * c.size + c.shelter;
+          steps[goal] = 0;
+          let tail = 0;
+          queue[tail++] = goal;
+          for (let head = 0; head < tail; head++) {
+            const code = queue[head];
+            const pc = code % c.size;
+            const pb = Math.floor(code / c.size) % b.size;
+            const pa = Math.floor(code / c.size / b.size);
+            const distance = steps[code] + 1;
+            for (let direction = 0; direction < 4; direction++) {
+              for (const qa of a.movedFrom[direction][pa]) {
+                for (const qb of b.movedFrom[direction][pb]) {
+                  for (const qc of c.movedFrom[direction][pc]) {
+                    const previous = (qa * b.size + qb) * c.size + qc;
+                    if (steps[previous] !== -1) continue;
+                    steps[previous] = distance;
+                    queue[tail++] = previous;
+                  }
+                }
+              }
+            }
+          }
+          return (positions) => {
+            const [xa, xb, xc] = padded.map((member) => (member < 0 ? 0 : positions[member]));
+            return steps[(xa * b.size + xb) * c.size + xc];
+          };
+        };
+
+        const fewestBroadcasts = (mazes) => {
+          const groupSteps = groupsOf(mazes.length, Math.min(3, mazes.length)).map((members) => stepsToGoalForGroup(mazes, members));
+          const lowerBound = (positions) => groupSteps.reduce((bound, steps) => Math.max(bound, steps(positions)), 0);
+          const start = mazes.map(() => 0);
+          const goalKey = mazes.map((maze) => maze.shelter).join(',');
+          const bestSteps = new Map([[start.join(','), 0]]);
+          const cameFrom = new Map();
+          const buckets = [];
+          const startBound = lowerBound(start);
+          buckets[startBound] = [{ positions: start, steps: 0 }];
+          let checked = 0;
+          for (let estimate = 0; estimate < buckets.length; estimate++) {
+            const bucket = buckets[estimate] ?? [];
+            while (bucket.length > 0) {
+              const { positions, steps } = bucket.pop();
+              const key = positions.join(',');
+              if (bestSteps.get(key) < steps) continue;
+              if (key === goalKey) {
+                const instructions = [];
+                for (let at = key; cameFrom.has(at); at = cameFrom.get(at).key) instructions.unshift(cameFrom.get(at).direction);
+                return { count: steps, instructions, startBound, checked };
+              }
+              checked++;
+              for (let direction = 0; direction < 4; direction++) {
+                const next = positions.map((position, i) => mazes[i].moves[direction][position]);
+                const nextKey = next.join(',');
+                const known = bestSteps.get(nextKey);
+                if (known !== undefined && known <= steps + 1) continue;
+                bestSteps.set(nextKey, steps + 1);
+                cameFrom.set(nextKey, { key, direction });
+                (buckets[steps + 1 + lowerBound(next)] ??= []).push({ positions: next, steps: steps + 1 });
+              }
+            }
+          }
+          throw new Error('No broadcast sequence brings every robot to its shelter');
+        };
+
+        // Returns at least { part1, part2 } ('none' until a part exists), plus what the steps need.
+        const solve = (text) => {
+          const regions = text
+            .trim()
+            .split(/\n\s*\n/)
+            .map((block) => {
+              const rows = block.split('\n').map((line) => line.trim());
+              const mazes = buildMazes(rows);
+              const alone = mazes.map(walkAlone);
+              const part1 = alone.reduce((sum, walk) => sum + walk.path.length - 1, 0);
+              const broadcast = fewestBroadcasts(mazes);
+              const timeline = [mazes.map(() => 0)];
+              for (const direction of broadcast.instructions) timeline.push(timeline.at(-1).map((position, i) => mazes[i].moves[direction][position]));
+              if (timeline.at(-1).some((position, i) => position !== mazes[i].shelter)) throw new Error('Broadcast replay misses a shelter');
+              return { rows, width: rows[0].length, height: rows.length, mazes, alone, part1, broadcast, timeline };
+            });
+          return {
+            regions,
+            robots: regions.reduce((sum, region) => sum + region.mazes.length, 0),
+            part1: regions.reduce((product, region) => product * region.part1, 1),
+            part2: regions.reduce((product, region) => product * region.broadcast.count, 1),
+          };
+        };
+
+        const list = (values) => (values.length === 1 ? `${values[0]}` : `${values.slice(0, -1).join(', ')} and ${values.at(-1)}`);
+
+        // Each step: title (text or function of p), text(p), seconds(p), reveals (0, 1 or 2), scene(p, t) with t from 0 to 1.
+        const phases = [
+          {
+            title: 'The ice field',
+            text: (p) =>
+              `${p.regions.length} regions and ${p.robots} robots. Crystal walls cut each region into closed mazes, and each maze holds one robot and one shelter.`,
+            seconds: () => 3,
+            reveals: 0,
+            scene: (p, t) => ({ kind: 'field', t }),
+          },
+          {
+            title: 'One robot at a time',
+            text: (p) =>
+              `A breadth-first search spreads from each robot until it reaches the shelter, then the robot walks back along that shortest path. Region totals: ${list(p.regions.map((r) => r.part1))}.`,
+            seconds: () => 6,
+            reveals: 1,
+            scene: (p, t) => ({ kind: 'alone', t }),
+          },
+          {
+            title: 'Broadcast to every robot',
+            text: () =>
+              'One command now moves every robot of a region. A robot that hits a crystal stays where it is. Each region plays the shortest command list that A* found.',
+            seconds: (p) => (p.regions.some((r) => r.broadcast.count > 100) ? 16 : 10),
+            reveals: 0,
+            scene: (p, t) => ({ kind: 'broadcast', t }),
+          },
+          {
+            title: 'Multiply the regions',
+            text: (p) =>
+              `${p.regions.map((r) => r.broadcast.count).join(' × ')} = ${p.part2}. The lower bound from every group of 3 robots keeps A* close to the answer, so it checks few states.`,
+            seconds: () => 2,
+            reveals: 2,
+            scene: (p, t) => ({ kind: 'product', t }),
+          },
+        ];
+
+        const CRYSTAL = rgb('--lead');
+        const DEEP = rgb('--support');
+        const LIGHT = rgb('--accent');
+        const INK = rgb('--ink');
+        const LABEL_GAP = 30;
+        const ROW_GAP = 10;
+        const COLUMN_GAP = 36;
+        const PAD = 20;
+
+        // Tries every split of the regions into side-by-side columns and keeps the largest cells.
+        const layoutCache = new Map();
+        const layout = (p, view) => {
+          const key = `${p.part1}/${view.width}x${view.height}`;
+          if (layoutCache.has(key)) return layoutCache.get(key);
+          const n = p.regions.length;
+          let best = null;
+          for (let mask = 0; mask < 1 << (n - 1); mask++) {
+            const columns = [[0]];
+            for (let i = 1; i < n; i++) (mask & (1 << (i - 1)) ? columns.push([i]) : columns.at(-1).push(i));
+            const widths = columns.map((column) => Math.max(...column.map((i) => p.regions[i].width)));
+            const scaleWide = (view.width - 2 * PAD - (columns.length - 1) * COLUMN_GAP) / widths.reduce((a, b) => a + b, 0);
+            const scaleHigh = Math.min(
+              ...columns.map((column) => {
+                const cells = column.reduce((sum, i) => sum + p.regions[i].height, 0);
+                return (view.height - 2 * PAD - column.length * LABEL_GAP - (column.length - 1) * ROW_GAP) / cells;
+              }),
+            );
+            const scale = Math.min(scaleWide, scaleHigh, 36);
+            if (!best || scale > best.scale) best = { scale, columns, widths };
+          }
+          const { scale, columns, widths } = best;
+          const totalWidth = widths.reduce((sum, w) => sum + w * scale, 0) + (columns.length - 1) * COLUMN_GAP;
+          const places = [];
+          let left = (view.width - totalWidth) / 2;
+          columns.forEach((column, c) => {
+            const height = column.reduce((sum, i) => sum + p.regions[i].height * scale + LABEL_GAP, 0) + (column.length - 1) * ROW_GAP;
+            let top = (view.height - height) / 2;
+            for (const i of column) {
+              places[i] = { x: left, y: top + LABEL_GAP, scale, room: widths[c] * scale };
+              top += LABEL_GAP + p.regions[i].height * scale + ROW_GAP;
+            }
+            left += widths[c] * scale + COLUMN_GAP;
+          });
+          const result = { scale, places };
+          layoutCache.set(key, result);
+          return result;
+        };
+
+        const fieldCache = new Map();
+        const drawField = (p, view, places) => {
+          const key = `${p.part1}/${view.width}x${view.height}/${view.ratio}`;
+          if (!fieldCache.has(key)) {
+            const field = document.createElement('canvas');
+            field.width = Math.round(view.width * view.ratio);
+            field.height = Math.round(view.height * view.ratio);
+            const g = field.getContext('2d');
+            g.setTransform(view.ratio, 0, 0, view.ratio, 0, 0);
+            p.regions.forEach((region, r) => {
+              const { x: left, y: top, scale } = places[r];
+              const random = randomFrom(r * 7919 + 17);
+              for (let y = 0; y < region.height; y++) {
+                for (let x = 0; x < region.width; x++) {
+                  const tile = region.rows[y][x];
+                  const px = left + x * scale;
+                  const py = top + y * scale;
+                  if (tile !== '#') {
+                    g.fillStyle = rgba(DEEP, 0.06 + 0.05 * random());
+                    g.fillRect(px, py, scale + 0.4, scale + 0.4);
+                    continue;
+                  }
+                  let nearIce = false;
+                  for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) if ((region.rows[y + dy]?.[x + dx] ?? '#') !== '#') nearIce = true;
+                  const tone = mix(DEEP, CRYSTAL, 0.45 + 0.55 * random());
+                  g.fillStyle = rgba(tone, nearIce ? 0.55 + 0.35 * random() : 0.12 + 0.08 * random());
+                  g.fillRect(px, py, scale + 0.4, scale + 0.4);
+                  if (scale >= 7 && nearIce && random() < 0.35) {
+                    g.fillStyle = rgba(INK, 0.08 + 0.1 * random());
+                    g.beginPath();
+                    const corner = random() < 0.5;
+                    g.moveTo(px, py + (corner ? scale : 0));
+                    g.lineTo(px + scale, py);
+                    g.lineTo(px + (corner ? 0 : scale), py + scale);
+                    g.fill();
+                  }
+                }
+              }
+            });
+            fieldCache.set(key, field);
+          }
+          view.ctx.drawImage(fieldCache.get(key), 0, 0, view.width, view.height);
+        };
+
+        const centre = (place, cell) => ({ x: place.x + (cell.x + 0.5) * place.scale, y: place.y + (cell.y + 0.5) * place.scale });
+
+        const drawShelter = (view, place, maze, occupied) => {
+          const { ctx } = view;
+          const s = place.scale;
+          const cell = maze.cells[maze.shelter];
+          const inset = Math.max(0.5, s * 0.12);
+          if (occupied) stamp(view, LIGHT, Math.max(2.5, s * 0.6), place.x + (cell.x + 0.5) * s, place.y + (cell.y + 0.5) * s, 0.55);
+          ctx.strokeStyle = occupied ? rgba(LIGHT, 1) : rgba(INK, 0.9);
+          ctx.lineWidth = Math.max(1, s * 0.14);
+          ctx.strokeRect(place.x + cell.x * s + inset, place.y + cell.y * s + inset, s - 2 * inset, s - 2 * inset);
+        };
+
+        const drawRobot = (view, place, point, alpha = 1) => {
+          const s = place.scale;
+          stamp(view, LIGHT, Math.max(2.2, s * 0.45), point.x, point.y, alpha);
+          view.ctx.fillStyle = rgba(INK, alpha);
+          view.ctx.beginPath();
+          view.ctx.arc(point.x, point.y, Math.max(1, s * 0.2), 0, Math.PI * 2);
+          view.ctx.fill();
+        };
+
+        // Takes texts from long to short and draws the first that fits above its column.
+        const drawLabel = (view, place, texts) => {
+          const { ctx } = view;
+          ctx.font = `600 14px ${FONT}`;
+          const text = texts.find((option) => ctx.measureText(option).width + 14 <= place.room) ?? texts.at(-1);
+          const w = ctx.measureText(text).width + 14;
+          const x = Math.max(4, Math.min(view.width - w - 4, place.x));
+          const y = place.y - LABEL_GAP + 3;
+          ctx.fillStyle = rgba(rgb('--panel'), 0.92);
+          ctx.fillRect(x, y, w, 22);
+          ctx.strokeStyle = rgba(CRYSTAL, 0.45);
+          ctx.lineWidth = 1;
+          ctx.strokeRect(x + 0.5, y + 0.5, w - 1, 21);
+          ctx.fillStyle = colour('--ink');
+          ctx.fillText(text, x + 7, y + 16);
+        };
+
+        const robotsWord = (count) => `${count} robot${count === 1 ? '' : 's'}`;
+
+        // view = { ctx, width, height, ratio }; the canvas is cleared before each call.
+        const draw = (p, scene, view) => {
+          const { ctx } = view;
+          const { places } = layout(p, view);
+          const t = scene.t;
+
+          if (scene.kind === 'field') {
+            const sweep = ease(Math.min(1, t / 0.7));
+            ctx.save();
+            ctx.beginPath();
+            ctx.rect(0, 0, view.width * sweep, view.height);
+            ctx.clip();
+            drawField(p, view, places);
+            ctx.restore();
+            const appear = Math.max(0, (t - 0.6) / 0.4);
+            if (appear <= 0) return;
+            ctx.globalAlpha = appear;
+            p.regions.forEach((region, r) => {
+              drawLabel(view, places[r], [`Region ${r + 1} · ${robotsWord(region.mazes.length)}`, `Region ${r + 1}`, `${r + 1}`]);
+              for (const maze of region.mazes) {
+                drawShelter(view, places[r], maze, false);
+                drawRobot(view, places[r], centre(places[r], maze.cells[0]), appear);
+              }
+            });
+            ctx.globalAlpha = 1;
+            return;
+          }
+
+          drawField(p, view, places);
+
+          if (scene.kind === 'alone') {
+            const spread = Math.min(1, t / 0.55);
+            const walk = Math.max(0, (t - 0.55) / 0.45);
+            p.regions.forEach((region, r) => {
+              const place = places[r];
+              const s = place.scale;
+              region.mazes.forEach((maze, m) => {
+                const { steps, path } = region.alone[m];
+                const target = path.length - 1;
+                const front = spread * target;
+                for (let i = 0; i < maze.size; i++) {
+                  const d = steps[i];
+                  if (d > front) continue;
+                  const fresh = Math.max(0, 1 - (front - d) / 10);
+                  const alpha = (0.14 + 0.5 * fresh) * (1 - 0.7 * walk);
+                  ctx.fillStyle = rgba(LIGHT, alpha);
+                  ctx.fillRect(place.x + maze.cells[i].x * s, place.y + maze.cells[i].y * s, s + 0.4, s + 0.4);
+                }
+                const reached = walk * target;
+                const whole = Math.floor(reached);
+                ctx.strokeStyle = rgba(LIGHT, 0.85);
+                ctx.lineWidth = Math.max(1.5, s * 0.3);
+                ctx.lineJoin = 'round';
+                ctx.lineCap = 'round';
+                ctx.beginPath();
+                const first = centre(place, maze.cells[path[0]]);
+                ctx.moveTo(first.x, first.y);
+                for (let i = 1; i <= whole; i++) {
+                  const point = centre(place, maze.cells[path[i]]);
+                  ctx.lineTo(point.x, point.y);
+                }
+                let head = centre(place, maze.cells[path[whole]]);
+                if (whole < target) {
+                  const next = centre(place, maze.cells[path[whole + 1]]);
+                  const f = reached - whole;
+                  head = { x: lerp(head.x, next.x, f), y: lerp(head.y, next.y, f) };
+                  ctx.lineTo(head.x, head.y);
+                }
+                if (walk > 0) ctx.stroke();
+                drawShelter(view, place, maze, walk >= 1);
+                drawRobot(view, place, head);
+              });
+              const moves = t >= 0.55 ? `${region.part1} moves` : 'searching';
+              drawLabel(view, place, [`Region ${r + 1} · ${robotsWord(region.mazes.length)} · ${moves}`, `Region ${r + 1} · ${moves}`, `${r + 1} · ${t >= 0.55 ? region.part1 : '…'}`]);
+            });
+            return;
+          }
+
+          p.regions.forEach((region, r) => {
+            const place = places[r];
+            const s = place.scale;
+            const { timeline, broadcast } = region;
+            const total = broadcast.count;
+            const progress = scene.kind === 'broadcast' ? t * total : total;
+            const whole = Math.min(total, Math.floor(progress));
+            const f = whole < total ? ease(progress - whole) : 0;
+            region.mazes.forEach((maze, m) => {
+              const at = (k) => centre(place, maze.cells[timeline[Math.max(0, Math.min(total, k))][m]]);
+              if (scene.kind === 'broadcast' && progress < total) {
+                ctx.lineWidth = Math.max(1.5, s * 0.3);
+                ctx.lineJoin = 'round';
+                ctx.lineCap = 'round';
+                for (let k = 1; k <= 8; k++) {
+                  const a = at(whole - k);
+                  const b = at(whole - k + 1);
+                  ctx.strokeStyle = rgba(LIGHT, 0.5 * (1 - k / 9));
+                  ctx.beginPath();
+                  ctx.moveTo(a.x, a.y);
+                  ctx.lineTo(b.x, b.y);
+                  ctx.stroke();
+                }
+              }
+              const from = at(whole);
+              const to = at(whole + 1);
+              const point = { x: lerp(from.x, to.x, f), y: lerp(from.y, to.y, f) };
+              const home = timeline[whole][m] === maze.shelter && (f === 0 || timeline[whole + 1][m] === maze.shelter);
+              drawShelter(view, place, maze, home);
+              drawRobot(view, place, point);
+            });
+            const word = `${robotsWord(region.mazes.length)}`;
+            if (scene.kind === 'broadcast') {
+              const arrow = whole < total ? directions[broadcast.instructions[whole]].arrow : '✓';
+              const count = `${Math.min(total, whole + 1)} of ${total} ${arrow}`;
+              drawLabel(view, place, [`Region ${r + 1} · ${word} · broadcast ${count}`, `Region ${r + 1} · ${count}`, `${r + 1} · ${count}`]);
+            } else {
+              drawLabel(view, place, [
+                `Region ${r + 1} · ${total} broadcasts · bound ${broadcast.startBound} · ${broadcast.checked} states checked`,
+                `Region ${r + 1} · ${total} broadcasts · bound ${broadcast.startBound}`,
+                `${r + 1} · ${total}`,
+              ]);
+            }
+          });
+        };
+
+        // Header: subtitle, and figures as { label, value } or { label, value, answer: 1 | 2 }.
+        const header = (p) => ({
+          subtitle: 'Advent of Code 2026, day 10. Robots in crystal mazes on a frozen lake must all reach a shelter.',
+          figures: [
+            { label: 'Regions', value: p.regions.length },
+            { label: 'Robots', value: p.robots },
+            { label: 'Part 1', value: p.part1, answer: 1 },
+            { label: 'Part 2', value: p.part2, answer: 2 },
+          ],
+        });
+        // End of the DAY block.
+
+        const puzzles = { example: solve(EXAMPLE) };
+        if (hasReal) puzzles.real = solve(realInput);
+        const answers = document.getElementById('answers');
+        answers.textContent = Object.entries(puzzles).map(([name, p]) => `${name}: part1=${p.part1} part2=${p.part2}`).join('; ');
+        answers.dataset.steps = phases.length;
+
+        const canvas = document.getElementById('canvas');
+        const ctx = canvas.getContext('2d');
+        const holdSeconds = 1.2;
+        const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const state = { puzzle: hasReal ? 'real' : 'example', phase: 0, time: 0, playing: !reducedMotion, speed: 1 };
+        const secondsOf = (phase) => phases[phase].seconds(puzzles[state.puzzle]);
+
+        const steps = document.getElementById('steps');
+        steps.innerHTML = phases.map((_, i) => `<button data-step="${i}" aria-label="Step ${i + 1}">${i + 1}</button>`).join('');
+        const goTo = (phase) => {
+          state.phase = Math.max(0, Math.min(phases.length - 1, phase));
+          state.time = reducedMotion ? secondsOf(state.phase) : 0;
+        };
+        steps.onclick = (event) => {
+          if (event.target.dataset.step) goTo(Number(event.target.dataset.step));
+        };
+        const choose = (puzzle) => {
+          state.puzzle = puzzle;
+          goTo(0);
+          state.playing = !reducedMotion;
+        };
+        document.getElementById('example').onclick = () => choose('example');
+        document.getElementById('real').onclick = () => choose('real');
+        document.getElementById('real').disabled = !hasReal;
+        document.getElementById('prev').onclick = () => goTo(state.phase - 1);
+        document.getElementById('next').onclick = () => goTo(state.phase + 1);
+        document.getElementById('play').onclick = () => {
+          if (!state.playing && state.phase === phases.length - 1) goTo(0);
+          state.playing = !state.playing;
+        };
+        document.getElementById('speed').oninput = (event) => {
+          state.speed = Number(event.target.value);
+          document.getElementById('speedValue').textContent = `${state.speed}×`;
+        };
+        document.addEventListener('keydown', (event) => {
+          if (event.target.tagName === 'INPUT') return;
+          if (event.key === ' ') {
+            event.preventDefault();
+            document.getElementById('play').click();
+          }
+          if (event.key === 'ArrowLeft') goTo(state.phase - 1);
+          if (event.key === 'ArrowRight') goTo(state.phase + 1);
+        });
+
+        const jump = location.hash.match(/^#(example)?(\d+)$/);
+        if (jump) {
+          if (jump[1]) state.puzzle = 'example';
+          goTo(Number(jump[2]) - 1);
+          state.time = secondsOf(state.phase);
+          state.playing = false;
+        }
+
+        const figures = document.getElementById('figures');
+        const showHeader = (p, current, t, reached) => {
+          const { subtitle, figures: items } = header(p, current, t);
+          document.getElementById('subtitle').textContent = subtitle;
+          while (figures.children.length < items.length) figures.insertAdjacentHTML('beforeend', '<div><dt></dt><dd></dd></div>');
+          while (figures.children.length > items.length) figures.lastChild.remove();
+          items.forEach((item, i) => {
+            const shown = !item.answer || reached >= item.answer;
+            const [dt, dd] = figures.children[i].children;
+            figures.children[i].className = item.answer ? `answer${shown ? ' reached' : ''}` : '';
+            dt.textContent = item.label;
+            dd.textContent = shown ? item.value : '?';
+          });
+        };
+
+        let last = performance.now();
+        const frame = (now) => {
+          const seconds = Math.min(0.1, (now - last) / 1000);
+          last = now;
+          if (state.playing) {
+            state.time += seconds * state.speed;
+            if (state.time > secondsOf(state.phase) + holdSeconds) {
+              if (state.phase < phases.length - 1) goTo(state.phase + 1);
+              else state.playing = false;
+            }
+          }
+
+          const view = { ctx, width: canvas.clientWidth, height: canvas.clientHeight, ratio: window.devicePixelRatio || 1 };
+          if (canvas.width !== Math.round(view.width * view.ratio) || canvas.height !== Math.round(view.height * view.ratio)) {
+            canvas.width = Math.round(view.width * view.ratio);
+            canvas.height = Math.round(view.height * view.ratio);
+          }
+          ctx.setTransform(view.ratio, 0, 0, view.ratio, 0, 0);
+          ctx.clearRect(0, 0, view.width, view.height);
+
+          const p = puzzles[state.puzzle];
+          const current = phases[state.phase];
+          const t = Math.min(1, state.time / secondsOf(state.phase));
+          draw(p, current.scene(p, t), view);
+
+          const reached = phases.slice(0, state.phase + 1).reduce((most, phase) => Math.max(most, phase.reveals || 0), 0);
+          showHeader(p, current, t, reached);
+          document.getElementById('title').textContent = typeof current.title === 'function' ? current.title(p) : current.title;
+          document.getElementById('text').textContent = current.text(p);
+          document.getElementById('play').textContent = state.playing ? 'Pause' : 'Play';
+          document.getElementById('example').classList.toggle('on', state.puzzle === 'example');
+          document.getElementById('real').classList.toggle('on', state.puzzle === 'real');
+          [...steps.children].forEach((step, i) => (step.className = i < state.phase ? 'done' : i === state.phase ? 'now' : ''));
+          requestAnimationFrame(frame);
+        };
+        requestAnimationFrame(frame);
+      }
+    </script>
+  </body>
+</html>

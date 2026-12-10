@@ -1,8 +1,8 @@
 {
   "meta": {
     "version": 1,
-    "nodeCount": 94,
-    "edgeCount": 142,
+    "nodeCount": 129,
+    "edgeCount": 214,
     "languages": [
       "typescript"
     ],
@@ -664,6 +664,499 @@
       "exported": false,
       "origin": "ast",
       "body_hash": "576a03b6b555cce16c17149ba747b7754236b1b6a326cd574ab1de3cd1819435",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "src/day08/index.ts",
+      "name": "index.ts",
+      "kind": "file",
+      "path": "src/day08/index.ts",
+      "span": "L1-L96",
+      "signature": null,
+      "exported": true,
+      "origin": "ast",
+      "body_hash": "85950ffd50e4ac1e0ca6fa861b6d5f1c5377280cfb60452a90c9c7c75d3b4cbf",
+      "chars": 2268,
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "src/day08/index.ts#extend",
+      "name": "extend",
+      "kind": "function",
+      "path": "src/day08/index.ts",
+      "span": "L12-L21",
+      "signature": "extend = (seed: string, minLength: number)",
+      "exported": false,
+      "origin": "ast",
+      "body_hash": "d04241df53548bcbfa83f15237c4c6fe817f6284fb04744efd463df68969ed8f",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "src/day08/index.ts#lengthAfter",
+      "name": "lengthAfter",
+      "kind": "function",
+      "path": "src/day08/index.ts",
+      "span": "L32-L33",
+      "signature": "lengthAfter = (seedLength: number, step: number)",
+      "exported": false,
+      "origin": "ast",
+      "body_hash": "97ecfcf479293af126bef3029933239704b3672cc7296173798480ffc04c69c5",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "src/day08/index.ts#letterAt",
+      "name": "letterAt",
+      "kind": "function",
+      "path": "src/day08/index.ts",
+      "span": "L35-L45",
+      "signature": "letterAt = (seed: string, position: number)",
+      "exported": false,
+      "origin": "ast",
+      "body_hash": "407c7dc17ef1a1a935763c59cbab5205b64b19da53880d45572842134863f711",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "src/day08/index.ts#parseInput",
+      "name": "parseInput",
+      "kind": "function",
+      "path": "src/day08/index.ts",
+      "span": "L3-L10",
+      "signature": "parseInput = (rawInput: string)",
+      "exported": false,
+      "origin": "ast",
+      "body_hash": "3ca970cb6bc9b98b449dd90e1f2f55ec7be18b7c518ec2da576708a6c373c601",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "src/day08/index.ts#part1",
+      "name": "part1",
+      "kind": "function",
+      "path": "src/day08/index.ts",
+      "span": "L23-L30",
+      "signature": "part1 = (rawInput: string)",
+      "exported": false,
+      "origin": "ast",
+      "body_hash": "5562dcf073a7f325a8ff7caae243833e3488822efe57d59cd83a8b6f3d45458f",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "src/day08/index.ts#part2",
+      "name": "part2",
+      "kind": "function",
+      "path": "src/day08/index.ts",
+      "span": "L47-L56",
+      "signature": "part2 = (rawInput: string)",
+      "exported": false,
+      "origin": "ast",
+      "body_hash": "bd713bad0bc7443a43b421292e0bd776e9f1fc80e91a14649badb5937bbaf3b0",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "src/day09/index.ts",
+      "name": "index.ts",
+      "kind": "file",
+      "path": "src/day09/index.ts",
+      "span": "L1-L281",
+      "signature": null,
+      "exported": true,
+      "origin": "ast",
+      "body_hash": "f4072a5cd7a623c1513367ad2ffffb13dbc62f421ea8d517abad98c37029db28",
+      "chars": 7585,
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "src/day09/index.ts#deduce",
+      "name": "deduce",
+      "kind": "function",
+      "path": "src/day09/index.ts",
+      "span": "L38-L54",
+      "signature": "deduce = (board: string[][])",
+      "exported": false,
+      "origin": "ast",
+      "body_hash": "df537b0af6b98565d6816356b4a090129ddeb71b9589f41d33b24527f07bf244",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "src/day09/index.ts#fits",
+      "name": "fits",
+      "kind": "function",
+      "path": "src/day09/index.ts",
+      "span": "L29-L36",
+      "signature": "fits = (board: string[][], x: number, y: number, shape: string)",
+      "exported": false,
+      "origin": "ast",
+      "body_hash": "c225d1242a2e610356c7010dae1d29da6dc765f494693b6676141a329b4755ac",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "src/day09/index.ts#Link",
+      "name": "Link",
+      "kind": "type",
+      "path": "src/day09/index.ts",
+      "span": "L74-L74",
+      "signature": "type Link = { link: number; neighbour: number; side: string };",
+      "exported": false,
+      "origin": "ast",
+      "body_hash": "5d5bfccee2043ce517809f95baa0825507979bed5aab1362ae09a1ddd4d8c1af",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "src/day09/index.ts#parseInput",
+      "name": "parseInput",
+      "kind": "function",
+      "path": "src/day09/index.ts",
+      "span": "L27-L27",
+      "signature": "parseInput = (rawInput: string)",
+      "exported": false,
+      "origin": "ast",
+      "body_hash": "d169acc613917cb1c4f605f44eefc661840a029c89ed89dc73e7af778df3b7ce",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "src/day09/index.ts#part1",
+      "name": "part1",
+      "kind": "function",
+      "path": "src/day09/index.ts",
+      "span": "L67-L69",
+      "signature": "part1 = (rawInput: string)",
+      "exported": false,
+      "origin": "ast",
+      "body_hash": "f35601197296e4935f275dda8f60d1e5f2c427360144ee5a90b0ff2fa7725c38",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "src/day09/index.ts#part2",
+      "name": "part2",
+      "kind": "function",
+      "path": "src/day09/index.ts",
+      "span": "L192-L197",
+      "signature": "part2 = (rawInput: string)",
+      "exported": false,
+      "origin": "ast",
+      "body_hash": "cd380a02629f42dee728a4a476ad649b66615a48ceece0a81333544063009d91",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "src/day09/index.ts#printTime",
+      "name": "printTime",
+      "kind": "function",
+      "path": "src/day09/index.ts",
+      "span": "L56-L65",
+      "signature": "printTime = (board: string[][])",
+      "exported": false,
+      "origin": "ast",
+      "body_hash": "7ce4000c1cf540aab94637c9c8c0baaf54d3cb6cf47bb40433cfe046811e53ba",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "src/day09/index.ts#solveLoop",
+      "name": "solveLoop",
+      "kind": "function",
+      "path": "src/day09/index.ts",
+      "span": "L81-L190",
+      "signature": "solveLoop = (board: string[][])",
+      "exported": false,
+      "origin": "ast",
+      "body_hash": "457eb1d50401641c801db8c24e7ba8ca63077f5a010b3d9785d7df60b0e8818e",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "src/day09/index.ts#solveLoop.degree",
+      "name": "degree",
+      "kind": "function",
+      "path": "src/day09/index.ts",
+      "span": "L106-L107",
+      "signature": "degree = (state: State, cell: number)",
+      "exported": false,
+      "origin": "ast",
+      "body_hash": "5c36014c797b5f00d24f3514808047c6cef627f328b06b553967820170bf15b0",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "src/day09/index.ts#solveLoop.linkBetween",
+      "name": "linkBetween",
+      "kind": "function",
+      "path": "src/day09/index.ts",
+      "span": "L109-L110",
+      "signature": "linkBetween = (a: number, b: number)",
+      "exported": false,
+      "origin": "ast",
+      "body_hash": "61bdfc337d39e75090c0f193badb2cd9a10f9864a2279f2b888f3108ae8d97e2",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "src/day09/index.ts#solveLoop.propagate",
+      "name": "propagate",
+      "kind": "function",
+      "path": "src/day09/index.ts",
+      "span": "L137-L155",
+      "signature": "propagate = (state: State, queue: number[])",
+      "exported": false,
+      "origin": "ast",
+      "body_hash": "dd81e41f030406b6619541b9cdfa4b7c9ce853aaae01e4034b531905922e0f09",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "src/day09/index.ts#solveLoop.setLink",
+      "name": "setLink",
+      "kind": "function",
+      "path": "src/day09/index.ts",
+      "span": "L112-L135",
+      "signature": "setLink = (state: State, link: number, value: number, queue: number[]): boolean",
+      "exported": false,
+      "origin": "ast",
+      "body_hash": "67eb512ce5d7efb21b9e6637515fb4e79189a9e63d96a4708b94b96b984e1bfc",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "src/day09/index.ts#State",
+      "name": "State",
+      "kind": "type",
+      "path": "src/day09/index.ts",
+      "span": "L75-L75",
+      "signature": "type State = { links: Int8Array; ends: Int32Array; onCount: number };",
+      "exported": false,
+      "origin": "ast",
+      "body_hash": "888720d9bd25cf05cc34254256034b4fb43102d717630fc767b448febf5c617e",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "src/day10/index.ts",
+      "name": "index.ts",
+      "kind": "file",
+      "path": "src/day10/index.ts",
+      "span": "L1-L390",
+      "signature": null,
+      "exported": true,
+      "origin": "ast",
+      "body_hash": "644ec5ac4aaf8dd3d14f4664adf2aeb2d583a9486ecdfe7b915533ff824d2ff3",
+      "chars": 9795,
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "src/day10/index.ts#buildMazes",
+      "name": "buildMazes",
+      "kind": "function",
+      "path": "src/day10/index.ts",
+      "span": "L71-L113",
+      "signature": "buildMazes = (map: AocMap)",
+      "exported": false,
+      "origin": "ast",
+      "body_hash": "f5eaa0baf495ab1017d0a8cb7da668b438938a3cbbd2e7f945a9e6477c983c33",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "src/day10/index.ts#fewestBroadcasts",
+      "name": "fewestBroadcasts",
+      "kind": "function",
+      "path": "src/day10/index.ts",
+      "span": "L173-L220",
+      "signature": "fewestBroadcasts = (map: AocMap)",
+      "exported": false,
+      "origin": "ast",
+      "body_hash": "049699e113a142c35f85f870886dde7e48f6b5aa420276376170ba2b0b023511",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "src/day10/index.ts#fewestBroadcasts.lowerBound",
+      "name": "lowerBound",
+      "kind": "function",
+      "path": "src/day10/index.ts",
+      "span": "L179-L185",
+      "signature": "lowerBound = (positions: number[])",
+      "exported": false,
+      "origin": "ast",
+      "body_hash": "03011b75c3c33c752086b16320215826d1709e9c99b8b102539538e0eaacfb25",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "src/day10/index.ts#fewestInstructions",
+      "name": "fewestInstructions",
+      "kind": "function",
+      "path": "src/day10/index.ts",
+      "span": "L42-L52",
+      "signature": "fewestInstructions = (map: AocMap)",
+      "exported": false,
+      "origin": "ast",
+      "body_hash": "3d5f98a767304cea43108b110538dfa8c1450be1b7323904b877e00b015abf88",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "src/day10/index.ts#groupsOf",
+      "name": "groupsOf",
+      "kind": "function",
+      "path": "src/day10/index.ts",
+      "span": "L115-L130",
+      "signature": "groupsOf = (count: number, groupSize: number)",
+      "exported": false,
+      "origin": "ast",
+      "body_hash": "e4bd0e22eb3d956bec25a6c0a2165a2443a318aa991568f72fa9200008c1ddd5",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "src/day10/index.ts#groupsOf.pick",
+      "name": "pick",
+      "kind": "function",
+      "path": "src/day10/index.ts",
+      "span": "L117-L127",
+      "signature": "pick = (first: number, group: number[])",
+      "exported": false,
+      "origin": "ast",
+      "body_hash": "7f3f9b77e36bac200ca542e6854da6f61213954361ea216560375291c9d77ee3",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "src/day10/index.ts#Maze",
+      "name": "Maze",
+      "kind": "type",
+      "path": "src/day10/index.ts",
+      "span": "L64-L69",
+      "signature": "type Maze = { size: number; shelter: number; moves: number[][]; movedFrom: number[][][]; };",
+      "exported": false,
+      "origin": "ast",
+      "body_hash": "8319a19ae8bee6fd8d30ddbb5ae348970dffc63196708ff8808ed3242cf7af13",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "src/day10/index.ts#parseInput",
+      "name": "parseInput",
+      "kind": "function",
+      "path": "src/day10/index.ts",
+      "span": "L4-L4",
+      "signature": "parseInput = (rawInput: string)",
+      "exported": false,
+      "origin": "ast",
+      "body_hash": "a1ebee1f1f604c0408f09fd8730bc9cd3cac1a6672dabf66927eba4183218b49",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "src/day10/index.ts#part1",
+      "name": "part1",
+      "kind": "function",
+      "path": "src/day10/index.ts",
+      "span": "L54-L62",
+      "signature": "part1 = (rawInput: string)",
+      "exported": false,
+      "origin": "ast",
+      "body_hash": "ba31fe4bd1828187bef6e04cf245f42f9440c953e214a2fa2abcba7597b2d474",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "src/day10/index.ts#part2",
+      "name": "part2",
+      "kind": "function",
+      "path": "src/day10/index.ts",
+      "span": "L222-L230",
+      "signature": "part2 = (rawInput: string)",
+      "exported": false,
+      "origin": "ast",
+      "body_hash": "c908fc7bf898b09abd83017d1d5f4b25452020bbe2dd686ba94ff76cb079fada",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "src/day10/index.ts#stepsToGoalForGroup",
+      "name": "stepsToGoalForGroup",
+      "kind": "function",
+      "path": "src/day10/index.ts",
+      "span": "L132-L171",
+      "signature": "stepsToGoalForGroup = (mazes: Maze[], members: number[])",
+      "exported": false,
+      "origin": "ast",
+      "body_hash": "1d325eb0fee00b5f3d777428290f38f94bfcb24a317baa467170072e247280da",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "src/day10/index.ts#stepsToGoalForGroup.encode",
+      "name": "encode",
+      "kind": "function",
+      "path": "src/day10/index.ts",
+      "span": "L134-L135",
+      "signature": "encode = (positions: number[])",
+      "exported": false,
+      "origin": "ast",
+      "body_hash": "19a569e15bd844f408e5b28f28e78132a2fbf152bdc27bd01fa725becc55b552",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "src/day10/index.ts#stepsToShelter",
+      "name": "stepsToShelter",
+      "kind": "function",
+      "path": "src/day10/index.ts",
+      "span": "L13-L40",
+      "signature": "stepsToShelter = (map: AocMap, start: { x: number; y: number })",
+      "exported": false,
+      "origin": "ast",
+      "body_hash": "5199aaae5afd7db36ad526380bce51335095095ca8a893f645bae729ce59f06f",
       "summary_state": "pending",
       "summary": null,
       "crux": null
@@ -1869,6 +2362,438 @@
       "target": "src/day07/index.ts#toEquations.column",
       "relation": "contains",
       "confidence": "extracted"
+    },
+    {
+      "source": "src/day08/index.ts",
+      "target": "src/day08/index.ts#extend",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "src/day08/index.ts",
+      "target": "src/day08/index.ts#lengthAfter",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "src/day08/index.ts",
+      "target": "src/day08/index.ts#letterAt",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "src/day08/index.ts",
+      "target": "src/day08/index.ts#parseInput",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "src/day08/index.ts",
+      "target": "src/day08/index.ts#part1",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "src/day08/index.ts",
+      "target": "src/day08/index.ts#part2",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "src/day08/index.ts",
+      "target": "aocrunner",
+      "relation": "imports",
+      "confidence": "extracted"
+    },
+    {
+      "source": "src/day08/index.ts#letterAt",
+      "target": "src/day08/index.ts#lengthAfter",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "src/day08/index.ts#part1",
+      "target": "src/day08/index.ts#extend",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "src/day08/index.ts#part1",
+      "target": "src/day08/index.ts#parseInput",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "src/day08/index.ts#part2",
+      "target": "src/day08/index.ts#letterAt",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "src/day08/index.ts#part2",
+      "target": "src/day08/index.ts#parseInput",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "src/day09/index.ts",
+      "target": "src/day09/index.ts#deduce",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "src/day09/index.ts",
+      "target": "src/day09/index.ts#fits",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "src/day09/index.ts",
+      "target": "src/day09/index.ts#Link",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "src/day09/index.ts",
+      "target": "src/day09/index.ts#parseInput",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "src/day09/index.ts",
+      "target": "src/day09/index.ts#part1",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "src/day09/index.ts",
+      "target": "src/day09/index.ts#part2",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "src/day09/index.ts",
+      "target": "src/day09/index.ts#printTime",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "src/day09/index.ts",
+      "target": "src/day09/index.ts#solveLoop",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "src/day09/index.ts",
+      "target": "src/day09/index.ts#State",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "src/day09/index.ts",
+      "target": "aocrunner",
+      "relation": "imports",
+      "confidence": "extracted"
+    },
+    {
+      "source": "src/day09/index.ts#deduce",
+      "target": "src/day09/index.ts#fits",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "src/day09/index.ts#part1",
+      "target": "src/day09/index.ts#deduce",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "src/day09/index.ts#part1",
+      "target": "src/day09/index.ts#parseInput",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "src/day09/index.ts#part1",
+      "target": "src/day09/index.ts#printTime",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "src/day09/index.ts#part2",
+      "target": "src/day09/index.ts#parseInput",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "src/day09/index.ts#part2",
+      "target": "src/day09/index.ts#printTime",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "src/day09/index.ts#part2",
+      "target": "src/day09/index.ts#solveLoop",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "src/day09/index.ts#solveLoop",
+      "target": "src/day09/index.ts#solveLoop.propagate",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "src/day09/index.ts#solveLoop",
+      "target": "src/day09/index.ts#solveLoop.setLink",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "src/day09/index.ts#solveLoop",
+      "target": "src/day09/index.ts#solveLoop.degree",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "src/day09/index.ts#solveLoop",
+      "target": "src/day09/index.ts#solveLoop.linkBetween",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "src/day09/index.ts#solveLoop",
+      "target": "src/day09/index.ts#solveLoop.propagate",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "src/day09/index.ts#solveLoop",
+      "target": "src/day09/index.ts#solveLoop.setLink",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "src/day09/index.ts#solveLoop.propagate",
+      "target": "src/day09/index.ts#solveLoop.setLink",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "src/day09/index.ts#solveLoop.setLink",
+      "target": "src/day09/index.ts#solveLoop.degree",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "src/day09/index.ts#solveLoop.setLink",
+      "target": "src/day09/index.ts#solveLoop.linkBetween",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "src/day09/index.ts#solveLoop.setLink",
+      "target": "src/day09/index.ts#solveLoop.setLink",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "src/day10/index.ts",
+      "target": "src/day10/index.ts#buildMazes",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "src/day10/index.ts",
+      "target": "src/day10/index.ts#fewestBroadcasts",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "src/day10/index.ts",
+      "target": "src/day10/index.ts#fewestInstructions",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "src/day10/index.ts",
+      "target": "src/day10/index.ts#groupsOf",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "src/day10/index.ts",
+      "target": "src/day10/index.ts#Maze",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "src/day10/index.ts",
+      "target": "src/day10/index.ts#parseInput",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "src/day10/index.ts",
+      "target": "src/day10/index.ts#part1",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "src/day10/index.ts",
+      "target": "src/day10/index.ts#part2",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "src/day10/index.ts",
+      "target": "src/day10/index.ts#stepsToGoalForGroup",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "src/day10/index.ts",
+      "target": "src/day10/index.ts#stepsToShelter",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "src/day10/index.ts",
+      "target": "aocrunner",
+      "relation": "imports",
+      "confidence": "extracted"
+    },
+    {
+      "source": "src/day10/index.ts",
+      "target": "src/utils/map.ts",
+      "relation": "imports",
+      "confidence": "extracted"
+    },
+    {
+      "source": "src/day10/index.ts#buildMazes",
+      "target": "src/utils/map.ts#AocMap.get",
+      "relation": "calls",
+      "confidence": "inferred"
+    },
+    {
+      "source": "src/day10/index.ts#buildMazes",
+      "target": "src/utils/map.ts#AocMap.tryGet",
+      "relation": "calls",
+      "confidence": "inferred"
+    },
+    {
+      "source": "src/day10/index.ts#fewestBroadcasts",
+      "target": "src/day10/index.ts#buildMazes",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "src/day10/index.ts#fewestBroadcasts",
+      "target": "src/day10/index.ts#fewestBroadcasts.lowerBound",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "src/day10/index.ts#fewestBroadcasts",
+      "target": "src/day10/index.ts#groupsOf",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "src/day10/index.ts#fewestBroadcasts",
+      "target": "src/day10/index.ts#stepsToGoalForGroup",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "src/day10/index.ts#fewestBroadcasts",
+      "target": "src/day10/index.ts#fewestBroadcasts.lowerBound",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "src/day10/index.ts#fewestInstructions",
+      "target": "src/day10/index.ts#stepsToShelter",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "src/day10/index.ts#fewestInstructions",
+      "target": "src/utils/map.ts#AocMap.get",
+      "relation": "calls",
+      "confidence": "inferred"
+    },
+    {
+      "source": "src/day10/index.ts#groupsOf",
+      "target": "src/day10/index.ts#groupsOf.pick",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "src/day10/index.ts#groupsOf",
+      "target": "src/day10/index.ts#groupsOf.pick",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "src/day10/index.ts#groupsOf.pick",
+      "target": "src/day10/index.ts#groupsOf.pick",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "src/day10/index.ts#parseInput",
+      "target": "src/utils/map.ts#AocMap",
+      "relation": "references",
+      "confidence": "extracted"
+    },
+    {
+      "source": "src/day10/index.ts#part1",
+      "target": "src/day10/index.ts#fewestInstructions",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "src/day10/index.ts#part1",
+      "target": "src/day10/index.ts#parseInput",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "src/day10/index.ts#part2",
+      "target": "src/day10/index.ts#fewestBroadcasts",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "src/day10/index.ts#part2",
+      "target": "src/day10/index.ts#parseInput",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "src/day10/index.ts#stepsToGoalForGroup",
+      "target": "src/day10/index.ts#stepsToGoalForGroup.encode",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "src/day10/index.ts#stepsToGoalForGroup",
+      "target": "src/day10/index.ts#stepsToGoalForGroup.encode",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "src/day10/index.ts#stepsToShelter",
+      "target": "src/utils/map.ts#AocMap.get",
+      "relation": "calls",
+      "confidence": "inferred"
+    },
+    {
+      "source": "src/day10/index.ts#stepsToShelter",
+      "target": "src/utils/map.ts#AocMap.tryGet",
+      "relation": "calls",
+      "confidence": "inferred"
     },
     {
       "source": "src/template/index.ts",
