@@ -145,16 +145,16 @@
     },
     {
       "part1": {
-        "solved": false,
-        "result": null,
+        "solved": true,
+        "result": "9104620",
         "attempts": [],
-        "time": null
+        "time": 0.089458
       },
       "part2": {
-        "solved": false,
-        "result": null,
+        "solved": true,
+        "result": "165945186121400",
         "attempts": [],
-        "time": null
+        "time": 2.592834
       }
     },
     {
